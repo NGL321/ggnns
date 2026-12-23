@@ -213,5 +213,74 @@ const draw=()=>{const I=[...s].sort((a,b)=>a-b),role={};
  $('#bx').textContent=t;document.querySelectorAll('#bp button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.s===I.join()));ST.s=I};
 $('#bg').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v==null)return;s.has(+v)?s.delete(+v):s.add(+v);draw()};$('#bp').onclick=e=>{const q=e.target.dataset.s;if(q){s=new Set(q.split(',').map(Number));draw()}};ST.setS=q=>{s=new Set(q);draw()};draw()}
 
-const H=window.claude?.hot,ids=['att','skew'];H?.snapshot?.(()=>({...Object.fromEntries(ids.map(i=>[i,$('#'+i).value])),th:ST.th,k:ST.k,s:ST.s}));const back=d=>{ids.forEach(i=>{if(d?.[i]!=null&&d[i]!==$('#'+i).value){$('#'+i).value=d[i];$('#'+i).dispatchEvent(new Event('input'))}});if(d?.th)ST.setTh(d.th);if(d?.k)ST.setK(d.k);if(d?.s)ST.setS(d.s)};H?.ready?H.ready(back):back(H?.data);
+/* chapter 2: dividing a block */
+const RG=(id,f)=>{const e=$('#'+id);e.addEventListener('input',f);return()=>+e.value};
+{const lay={chain:n=>[...Array(n)].map((_,i)=>[10+80*i/(n-1),32]),loop:n=>[...Array(n)].map((_,i)=>{const a=i/n*2*Math.PI-Math.PI/2;return[50+26*Math.cos(a),33+24*Math.sin(a)]}),
+ merge:n=>n===2?[[20,32],[80,32]]:n===3?[[16,42],[50,14],[84,42]]:[[12,32],...[...Array(n-2)].map((_,i)=>[50,8+48*(i+.5)/(n-2)]),[88,32]],fin:n=>[...[...Array(n-1)].map((_,i)=>[22,6+52*(i+.5)/(n-1)]),[78,32]],fout:n=>[[22,32],...[...Array(n-1)].map((_,i)=>[78,6+52*(i+.5)/(n-1)])],
+ tree:n=>[...Array(n)].map((_,i)=>{const d=Math.floor(Math.log2(i+1)),k=i+1-2**d;return[100*(k+.5)/2**d,8+16*d]})};
+const wr={chain:n=>[...Array(n-1)].map((_,i)=>[i,i+1]),loop:n=>[...Array(n)].map((_,i)=>[i,(i+1)%n]),merge:n=>n===2?[[0,1]]:n===3?[[0,1],[1,2],[0,2]]:[...Array(n-2)].flatMap((_,i)=>[[0,i+1],[i+1,n-1]]),fin:n=>[...Array(n-1)].map((_,i)=>[i,n-1]),fout:n=>[...Array(n-1)].map((_,i)=>[0,i+1]),tree:n=>[...Array(n-1)].map((_,i)=>[i+1,i>>1])};
+const cliq=M=>{const n=M.length,N=M.map((r,i)=>new Set(r.flatMap((v,j)=>v&&j!==i?[j]:[]))),o=[],bk=(R,P,X)=>{if(!P.length&&!X.length){o.push(R);return}for(const v of P.slice()){bk([...R,v],P.filter(u=>N[v].has(u)),X.filter(u=>N[v].has(u)));P=P.filter(u=>u!==v);X=[...X,v]}};bk([],[...Array(n).keys()],[]);return o.map(c=>c.sort((a,b)=>a-b)).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
+const hull=p=>{p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),h=q=>{const r=[];for(const x of q){while(r.length>1&&c(r.at(-2),r.at(-1),x)<=0)r.pop();r.push(x)}r.pop();return r};return p.length<3?p:[...h(p),...h(p.slice().reverse())]};
+let w='loop';const N=RG('spn',()=>draw());
+const draw=()=>{const n=N(),P=lay[w](n),E=wr[w](n),A=zeros(n,n);E.forEach(([u,v],i)=>A[v][u]=.5+.07*(i%4));const D=eye(n).map((r,i)=>r.map((x,j)=>x-A[i][j])),T=mm(tp(D),D),L=T.map(r=>r.map(x=>Math.abs(x)>1e-9)),C=cliq(L),cs=['var(--pos)','var(--neg)','var(--blk)'];
+ const both=(u,v)=>A[v][u]&&A[u][v];$('#spv').textContent=n;$('#spg').setAttribute('viewBox','0 -2 100 68');
+ S($('#spg'),`<defs><marker id="spa" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>`+C.map((c,i)=>`<g opacity=".3"><path d="M${hull(c.map(v=>P[v])).join('L')}Z" fill="${cs[i%3]}" stroke="${cs[i%3]}" stroke-width="${11-2*(i%3)}" stroke-linejoin="round"/></g>`).join('')+E.map(([u,v])=>{const[a,b]=P[u],[c,d]=P[v],q=Math.hypot(c-a,d-b),x=(c-a)/q,y=(d-b)/q,o=both(u,v)?1.4:0,r=3.8;return`<path d="M${a+x*r-y*o} ${b+y*r+x*o}L${c-x*r-y*o} ${d-y*r+x*o}" stroke="var(--ink)" stroke-width=".7" marker-end="url(#spa)"/>`}).join('')+P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.4" fill="var(--pane)" stroke="var(--ink)" stroke-width=".6"/><text x="${x}" y="${y+1.2}" font-size="3.4" font-weight="600" text-anchor="middle" fill="var(--ink)">${i+1}</text>`).join(''));
+ mat($('#spm'),{A:T,names:P.map((_,i)=>i+1),strips:false});let g=null;for(let i=0;i<n&&!g;i++)for(let j=i+1;j<n&&!g;j++)if(!L[i][j])g=[i+1,j+1];
+ $('#spx').textContent=g?`${C.length} irreducible blocks: ${C.map(c=>'{'+c.map(v=>v+1).join(', ')+'}').join(' ')}. It divides because, for one, neurons ${g[0]} and ${g[1]} have no direct link.`:'One irreducible block. Every pair of neurons is linked, so no boundary inside it separates anything.';
+ document.querySelectorAll('#spb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));ST.w=w};
+$('#spb').onclick=e=>{const q=e.target.dataset.w;if(q){w=q;draw()}};ST.setW=q=>{if(wr[q]){w=q;draw()}};draw()}
+
+/* predicting the inside from its boundary */
+{const w=.8,o=RG('pvo',()=>d1()),b=RG('pvb',()=>d1()),j=RG('pvj',()=>d2());
+const df=id=>`<defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>`,
+nd=(x,y,r,k,t,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${['var(--ink)','var(--blk)','var(--pane)'][k]}" stroke="var(--ink)" stroke-width=".7"/><text x="${x}" y="${y+s*.35}" font-size="${s}" font-weight="600" text-anchor="middle" fill="${['var(--bg)','var(--blki)','var(--ink)'][k]}">${t}</text>`,
+ln=(d,id)=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width=".9" marker-end="url(#${id})"/>`;
+const d1=()=>{const O=o(),B=b();$('#pvov').textContent=n0(O);$('#pvbv').textContent=n0(B);
+ $('#pv1').setAttribute('viewBox','0 0 100 40');S($('#pv1'),df('pva')+ln('M26 16H39.5','pva')+ln('M60 16H73.5','pva')+nd(16,16,9,2,n0(O),5.4)+nd(50,16,9,1,n0(B),5.4)+nd(84,16,9,0,'?',7)+`<g font-size="4.6" font-weight="600" text-anchor="middle" fill="var(--ink)"><text x="16" y="33">outside</text><text x="50" y="33">boundary</text><text x="84" y="33">inside</text></g>`);
+ const X=v=>67+v*7.3,R=[['Everything',w*B,1,'var(--pos)'],['Boundary only',w*B,1,'var(--pos)'],['Outside only',w*w*O,1+w*w,'var(--neg)']];
+ $('#pv2').setAttribute('viewBox','0 0 100 64');S($('#pv2'),R.map(([t,m,s,c],k)=>{const y=18+k*21,top=14/Math.sqrt(s);let d='';for(let q=0;q<=70;q++){const v=-4.2+8.4*q/70;d+=(q?'L':'M')+X(v)+' '+(y-top*Math.exp(-((v-m)**2)/2/s))}return`<path d="${d}L${X(4.2)} ${y}L${X(-4.2)} ${y}Z" fill="${c}" fill-opacity=".3"/><path d="${d}" fill="none" stroke="${c}" stroke-width=".9"/><path d="M${X(-4.2)} ${y}H${X(4.2)}" stroke="var(--mute)" stroke-width=".5"/><path d="M${X(m)} ${y}V${y-top}" stroke="${c}" stroke-width=".9"/><text x="1" y="${y-3}" font-size="4.3" font-weight="600" fill="var(--ink)">${t}</text>`}).join(''));
+ $('#pvx').textContent=`Told everything, the best guess is ${f2(w*B)}. Told only the boundary, it is still ${f2(w*B)}. Move the outside, and only the last curve follows.`};
+const d2=()=>{const v=j(),X=a=>50+a*13,Y=a=>82-a*13;$('#pvjv').textContent=n0(v);
+ [['#pv3',0,'pvb3'],['#pv4',w,'pvb4']].forEach(([id,c,mk])=>{const el=k=>'M'+Array.from({length:60},(_,q)=>{const t=q/60*2*Math.PI,x=k*Math.cos(t);return X(x)+' '+Y(c*x+k*Math.sin(t))}).join('L')+'Z',m=c*v;
+  $(id).setAttribute('viewBox','0 0 100 126');S($(id),df(mk)+ln('M44.5 12.5L35.5 20','' +mk)+ln('M55.5 12.5L64.5 20',mk)+(c?ln('M37.5 25H62',mk):'')+nd(50,8,6.5,1,'B',5.6)+nd(30,25,6.5,0,'1',5.6)+nd(70,25,6.5,0,'2',5.6)+
+   `<path d="M8 82H92M50 40V124" stroke="var(--mute)" stroke-width=".5"/><path d="${el(2)}" fill="var(--pos)" fill-opacity=".18"/><path d="${el(1)}" fill="var(--pos)" fill-opacity=".32"/><path d="M${X(v)} 40V124" stroke="var(--ink)" stroke-width=".6" stroke-dasharray="2 2"/><path d="M${X(v)} ${Y(m-1)}V${Y(m+1)}" stroke="var(--neg)" stroke-width="2.4"/><circle cx="${X(v)}" cy="${Y(m)}" r="3.4" fill="var(--neg)" stroke="var(--pane)" stroke-width="1"/><g font-size="5" font-weight="600" fill="var(--ink)" stroke="var(--pane)" stroke-width="1.4" paint-order="stroke"><text x="93" y="89" text-anchor="end">part 1</text><text x="48" y="44" text-anchor="end">part 2</text></g>`)});
+ $('#pvy').textContent=`With part 1 at ${n0(v)}, the best guess for part 2 is 0 when they aren\u2019t linked and ${f2(w*v)} when they are.`};d1();d2()}
+
+/* merge, copy, hold */
+{const a=RG('la',()=>d1()),b=RG('lb',()=>d1()),c=RG('lc',()=>d2()),g=RG('lw',()=>d3());
+const mk=(id,s)=>`<defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="${s}" markerHeight="${s}" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>`,
+/* a neuron holding a value; null means covered */
+nd=(x,y,v,r,fs,m,sw)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--pane)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${v===null?'var(--soft)':col(v)}" fill-opacity="${v===null?1:Math.abs(v)<.005?0:op(v,m)}" stroke="var(--ink)" stroke-width="${sw}" ${v===null?'stroke-dasharray="4 3"':''}/><text x="${x}" y="${y+fs*.35}" font-size="${fs}" font-weight="600" text-anchor="middle" fill="var(--ink)">${v===null?'?':n0(v)}</text>`,
+ln=(d,id,sw,x='')=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${sw}" marker-end="url(#${id})" ${x}/>`,
+set=(id,vb,h)=>{$(id).setAttribute('viewBox',vb);S($(id),h)};
+const d1=()=>{const p=a(),q=b(),s=p+q;$('#lav').textContent=n0(p);$('#lbv').textContent=n0(q);
+ [['a',p,q],['b',p-1,q+1],['c',p+.7,q-.7]].forEach(([k,u,v])=>set('#l1'+k,'0 0 120 90',mk('l1m'+k,7)+ln('M34 27L81 40','l1m'+k,1.6)+ln('M34 63L81 50','l1m'+k,1.6)+nd(19,22,u,15,11.5,4,1.3)+nd(19,68,v,15,11.5,4,1.3)+nd(99,45,s,17,11.5,4,3)));
+ $('#l1x').textContent=`${n0(p)} and ${n0(q)} are sent, and ${n0(s)} is heard.`;
+ $('#l1r').textContent=`Can the listener work out what was sent? No. It hears ${n0(s)} in all three networks, so the difference between them is lost for good.`};
+const d2=()=>{const v=c(),z=v>0?v-1.5:v+1.5;$('#lcv').textContent=n0(v);
+ [['a',v,''],['b',null,''],['c',z,'stroke-dasharray="4 3"']].forEach(([k,u,x])=>set('#l2'+k,'0 0 120 90',mk('l2m'+k,7)+ln('M36 40L85 26','l2m'+k,1.6,x)+ln('M36 50L85 64','l2m'+k,1.6,x)+nd(20,45,v,15,11.5,4,1.3)+nd(101,22,v,15,11.5,4,k==='b'?3:1.3)+nd(101,68,u,15,11.5,4,1.3)+(k==='c'?'<path d="M52 36L68 54M68 36L52 54" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>':'')));
+ $('#l2x').textContent=`The other still says ${n0(v)}, so you know what is hidden.`;
+ $('#l2r').textContent=`Can a receiver work out what was sent? Yes, either one alone can. The second copy of ${n0(v)} is no extra news.`};
+const d3=()=>{const w=g(),x=Array.from({length:6},(_,t)=>w**t);$('#lwv').textContent=f2(w);
+ set('#l3a','0 0 120 84',mk('l3ma',7)+ln('M50 43C14 4 106 4 70 43','l3ma',.5+1.6*w,w?'':'stroke-dasharray="4 3"')+nd(60,57,1,15,11.5,1.6,1.3)+`<text x="84" y="26" font-size="10" font-weight="600" fill="var(--ink)">\u00d7 ${n0(w)}</text>`);
+ set('#l3b','0 0 126 30',mk('l3mb',3.4)+x.map((v,t)=>(t?ln(`M${11+21*(t-1)+7.8} 11H${11+21*t-8}`,'l3mb',.8,w?'':'stroke-dasharray="1.5 1.5"'):'')+nd(11+21*t,11,v,7.3,5.2,1.6,.6)+`<text x="${11+21*t}" y="27" font-size="4.8" text-anchor="middle" fill="var(--ink)">${t?'step '+t:'start'}</text>`).join(''));
+ $('#l3x').textContent='Can the neuron work out where it started? '+(w===1?'Yes, at any later step. The wire hands it the same value every time.':w===0?'No. The wire carries nothing, so the value is gone after one step.':`Only for a while. After 5 steps ${Math.round(100*x[5])}% is left, and the fainter it gets, the more easily noise drowns it.`)};d1();d2();d3()}
+
+/* the switch */
+{const a=RG('sa',()=>draw()),s=RG('ss',()=>draw()),K=14;const draw=()=>{$('#sav').textContent=n0(a());$('#ssv').textContent=n0(s());
+[['#s1',(x,y)=>x+y,'B = A + S'],['#s2',(x,y)=>x*y,'B = A \u00d7 S']].forEach(([id,f,t])=>{let h='';for(let i=0;i<K;i++)for(let j=0;j<K;j++){const x=-2+4*i/(K-1),y=j/(K-1),v=f(x,y);h+=`<rect x="${12+i*6}" y="${4+(K-1-j)*3.4}" width="6.05" height="3.45" fill="${col(v)}" fill-opacity="${Math.abs(v)<1e-9?0:Math.min(1,Math.abs(v)/3*.9+.03)}"/>`}
+ const X=15+(a()+2)/4*(K-1)*6,Y=4+1.7+(1-s())*(K-1)*3.4;$(id).setAttribute('viewBox','0 0 98 60');S($(id),`<rect x="12" y="4" width="84" height="47.6" fill="var(--pane)" stroke="var(--ink)" stroke-width=".4"/>`+h+`<path d="M12 ${Y}H96" stroke="var(--ink)" stroke-width=".4" stroke-dasharray="1.5 1.5"/><circle cx="${X}" cy="${Y}" r="2.6" fill="var(--ink)" stroke="var(--pane)" stroke-width=".8"/><g font-size="3.8" font-weight="600" fill="var(--ink)"><text x="10" y="8" text-anchor="end">S 1</text><text x="10" y="51" text-anchor="end">S 0</text><text x="12" y="57">A \u22122</text><text x="96" y="57" text-anchor="end">A 2</text></g>`)});
+ $('#sx').textContent=`Hearing both gives ${n0(a()+s())}. Switched, it gives ${n0(a()*s())}. `+(s()===0?'The switch is off, so B can\u2019t tell what A is.':s()===1?'The switch is fully on, so B gets A unchanged.':`The switch lets ${Math.round(s()*100)}% of A through.`)};draw()}
+
+/* overlap */
+{const v=['oa','ob','op','oq'].map(i=>RG(i,()=>draw()));const draw=()=>{const[a,b,p,q]=v.map(f=>f());['oa','ob','op','oq'].forEach((i,k)=>$('#'+i+'v').textContent=n0([a,b,p,q][k]));const x=(p*a+q*b)/(p+q),e=.5*p*q/(p+q)*(a-b)**2,X=t=>100+t/2.2*90,cv=(m,pr,c)=>{let d='';for(let k=0;k<=80;k++){const t=-2.2+4.4*k/80;d+=(k?'L':'M')+X(t)+' '+(50-34*Math.sqrt(pr/8)*Math.exp(-pr*(t-m)**2/2))}return`<path d="${d}L${X(2.2)} 50L${X(-2.2)} 50Z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="1"/>`};
+ $('#os').setAttribute('viewBox','0 0 200 72');S($('#os'),cv(a,p,'var(--pos)')+cv(b,q,'var(--neg)')+cv(x,p+q,'var(--ink)')+`<path d="M8 50H192" stroke="var(--ink)" stroke-width=".7"/><g font-size="6" font-weight="600" text-anchor="middle"><text x="${X(a)}" y="59" fill="var(--pos)">left</text><text x="${X(b)}" y="59" fill="var(--neg)">right</text><text x="${X(x)}" y="68" fill="var(--ink)">settles at ${n0(x)}</text></g>`);
+ $('#ox').textContent=Math.abs(a-b)<.05?`Both sides agree on ${n0(a)}, so no tension is left.`:`The shared neuron settles at ${f2(x)}, ${Math.abs(p-q)<.05?'halfway':'closer to the '+(p>q?'left':'right')+' because that side is surer'}. Leftover tension: ${f2(e)}.`.replace(', halfway because that side is surer',', halfway between them')};draw()}
+
+/* chapters */
+{const ch=[...document.querySelectorAll('main.chap')],tabs=[...document.querySelectorAll('#toc a')];document.documentElement.classList.add('js');
+const go=first=>{const h=decodeURIComponent(location.hash.slice(1)),t=h?document.getElementById(h):null,c=t?.closest('main.chap')||ch[0];ch.forEach(m=>m.hidden=m!==c);tabs.forEach(a=>{const on=a.hash==='#'+c.id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(t&&t!==c)t.scrollIntoView();else if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());go(1)}
+
+const H=window.claude?.hot,ids=['att','pvo','pvb','pvj','skew','spn','la','lb','lc','lw','sa','ss','oa','ob','op','oq'];H?.snapshot?.(()=>({...Object.fromEntries(ids.map(i=>[i,$('#'+i).value])),th:ST.th,k:ST.k,s:ST.s,w:ST.w}));const back=d=>{ids.forEach(i=>{if(d?.[i]!=null&&d[i]!==$('#'+i).value){$('#'+i).value=d[i];$('#'+i).dispatchEvent(new Event('input'))}});if(d?.th)ST.setTh(d.th);if(d?.k)ST.setK(d.k);if(d?.s)ST.setS(d.s);if(d?.w)ST.setW(d.w)};H?.ready?H.ready(back):back(H?.data);
 }

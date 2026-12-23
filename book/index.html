@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networks as message passing</title>
-<meta name="claude:search" content="An interactive visual introduction that shows neural networks as message passing on a directed graph. Each network (MLP, RNN, Hopfield, ring attractor, convolution, attention, LSTM, linked modules) is drawn as a graph beside its adjacency matrix, and the reader steps, plays and pokes both. It ends with a parts list of atoms and wirings, and a Markov blanket explorer for defining blocks. Pale ice background with pink and blue weights. Similar to an explorable explanation.">
+<meta name="claude:search" content="An interactive book in four chapters about neural networks as message passing on a graph: the question, the atom, structures and composites. The reader steps small networks, divides them into irreducible blocks, moves sliders for merging, copying, switching and overlap, and sees each network as a graph beside its matrix. Pale ice background with pink and blue weights. Similar to an explorable textbook.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--blk:light-dark(#f5a800,#ffbf3f);--blki:#06222e}
@@ -23,17 +23,30 @@ label{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600;fo
 pre{background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:8px;font:14px/1.6 ui-monospace,Menlo,monospace;margin:0}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--soft);font-size:15px}
 .k{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin:0 .3em 0 .1em}.eq{font-size:1.1em;padding-block:4px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:10px max(5vw,16px);background:var(--ink);color:var(--bg)}.bar strong{font-family:"Space Grotesk",system-ui,sans-serif}#toc{display:flex;gap:4px;max-width:100%}#toc a{flex:none;text-decoration:none;padding:10px 12px;border-radius:7px;font-size:15px}#toc a[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}
+.js main[hidden]{display:none}.op{padding-bottom:0}.op .cn{margin:0 auto 6px;color:var(--mute);font-weight:600}.op .ld{font-size:19px;line-height:1.45}.op h1{padding-right:0}
+.pn{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:28px max(5vw,16px) 48px}.pn a{padding:12px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:600}.pn .fw{background:var(--ink);color:var(--bg)}
+.rl{padding-left:1.3em}.rl li,main ul li{margin-bottom:8px;max-width:72ch}main ul{padding-left:1.2em}
+.read+h3{margin-top:28px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header>
-<nav class="scroll" aria-label="Sections"><a href="#rule">The rule</a><a href="#axis">MLP and RNN</a><a href="#hop">Hopfield</a><a href="#ring">Ring</a><a href="#cnn">Convolution</a><a href="#family">Patterns</a><a href="#redraw">What survives</a><a href="#change">Changing A</a><a href="#nest">Modules</a><a href="#parts">Parts</a><a href="#blocks">Blocks</a><a href="#rules">Rules</a></nav>
-<h1>Networks as message passing</h1>
+<div class="bar"><strong>Networks as message passing</strong><nav id="toc" class="scroll" aria-label="Chapters"><a href="#question">1. The question</a><a href="#atom">2. The atom</a><a href="#structures">3. Structures</a><a href="#composites">4. Composites</a></nav></div>
+<main class="chap" id="question">
+<header class="op"><p class="cn">Chapter 1</p><h1>One language for networks</h1><p class="ld">Every network in this book is the same kind of object: neurons sending weighted messages. This chapter sets up that view and the rules for using it.</p></header>
+<section id="problem"><h2>The problem</h2>
+<p>An MLP, a Hopfield network and a transformer are usually taught with different diagrams, different words and different math. Yet each one is a set of simple units passing weighted signals to one another. If it is the same object every time, one language should be enough to describe them all, and the differences between them should show up as patterns in that object.</p>
+<p>That most architectures can be written as message passing on a graph is not new. <a href="https://arxiv.org/abs/2104.13478">Bronstein and colleagues 2021</a> say so directly. This book starts from there and asks what comes next:</p>
+<ol class="rl"><li><strong>What is the smallest piece,</strong> and what can it do? (Chapter 2)</li><li><strong>What patterns appear</strong> when familiar networks are drawn with those pieces? (Chapter 3)</li><li><strong>What happens when patterns are joined</strong> into larger ones? (Chapter 4)</li></ol>
+<p>It doesn't set out to test hypotheses. It looks for patterns clear enough to be worth testing later.</p>
+</section>
+
+<section id="object"><h2>Two pictures of one object</h2>
 <p>A neuron collects what its neighbors send, adds it up and responds. Write down who sends to whom, and you have a graph. Write the same thing as a grid of numbers, and you have a matrix. These are two pictures of one object.</p>
 <div id="hero" class="net"><div class="two"><figure><svg class="g" role="img" aria-label="Five neurons: two inputs feed two hidden neurons, which feed one output"></svg></figure><figure><svg class="m" role="img" aria-label="The same network as a five by five matrix"></svg></figure></div>
 <div class="ctl"><button class="go" data-a="play">Play</button><button data-a="step">Step</button><button data-a="reset">Reset</button></div>
 <p class="read" aria-live="polite"></p></div>
-<p class="note"><span class="k" style="background:var(--pos)"></span>positive <span class="k" style="background:var(--neg);margin-left:10px"></span>negative. In every matrix on this page a column is a sender and a row is a receiver. The strip on top holds the values now, and the strip on the right holds the values after the next step. Tap a cell to find its connection.</p>
-</header>
+<p class="note"><span class="k" style="background:var(--pos)"></span>positive <span class="k" style="background:var(--neg);margin-left:10px"></span>negative. In every matrix in this book a column is a sender and a row is a receiver. The strip on top holds the values now, and the strip on the right holds the values after the next step. Tap a cell to find its connection.</p>
+</section>
 
 <section id="rule"><h2>The rule underneath</h2>
 <p>Every network here runs the same step, over and over:</p>
@@ -61,7 +74,167 @@ x = phi(inbox + b)</pre><p class="note">6 stored connections. Best when most pai
 
 x = phi(A @ x + b)
 </pre><p class="note">25 stored numbers, 19 of them zero. Best for hardware, and for asking linear algebra questions.</p></div></div>
-<p>There is a third option, which the rest of the page leans on. When the matrix has a pattern, store the recipe for the pattern and generate the entries.</p>
+<p>There is a third option, which the rest of the book leans on. When the matrix has a pattern, store the recipe for the pattern and generate the entries.</p>
+</section>
+
+<section id="redraw"><h2>What survives a redraw</h2>
+<p>One computation can be drawn many ways, and much of what you can measure on a drawing belongs to the drawing. One redraw matters most here: a loop can be <strong>unrolled in time</strong>, giving every moment its own copy of the neurons. Take a loop of three neurons, tap the first one once, and listen to its third. Then redraw it and see which measurements hold.</p>
+<div class="ctl" id="rdt"><button data-r="0" aria-pressed="false">Relabel neurons</button><button data-r="1" aria-pressed="false">Flip one sign</button><button data-r="2" aria-pressed="false">Mix the neurons</button><button data-r="3" aria-pressed="true">Unroll in time</button></div>
+<div class="two" style="align-items:start"><figure><svg id="rd0" role="img" aria-label="Original three by three matrix" style="max-width:260px"></svg><figcaption>The original.</figcaption></figure><figure><svg id="rd1" role="img" aria-label="Redrawn matrix" style="max-width:260px"></svg><figcaption id="rdc"></figcaption></figure></div>
+<table id="rdtab"></table>
+<div class="two" style="align-items:start"><figure><svg id="rde" role="img" aria-label="Echo at the third neuron after each step, original and redrawn"></svg><figcaption>What the third neuron says at each step after the tap, with the tanh response. Bars: original. Dots: redrawn.</figcaption></figure>
+<figure><div class="two" style="gap:14px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))"><svg id="tr0" role="img" aria-label="Input tree in the original"></svg><svg id="tr1" role="img" aria-label="Input tree in the redrawing"></svg></div><figcaption>The third neuron's input tree: who it hears from, who they heard from, and so on. Left: original. Right: redrawn.</figcaption></figure></div>
+<h3>So are these topological invariants?</h3>
+<p>Not the usual ones. The basic topological fact about a graph is how many loops it has, and unrolling destroys every directed loop. What survives is the <strong>sum over paths</strong>. Each step multiplies by A once, so the echo after k steps adds up every path of length k from the tapped neuron to the listening one:</p>
+<div class="scroll eq" data-tex="\begin{gathered}y_k\;=\;\underbrace{\mathbf c^{\top}}_{\text{listen here}}\;\underbrace{A^{k}}_{k\text{ steps}}\;\underbrace{\mathbf b}_{\text{tap here}}\\[10pt] =\sum_{\substack{\text{paths of length }k\\ \mathbf b\,\to\,\mathbf c}}\;\underbrace{w_1w_2\cdots w_k}_{\text{weights along the path}}\end{gathered}"></div>
+<p>Topology does come back in a different place. Unrolling is a <strong>covering</strong>, like a staircase over a circle: walk once around the loop below and you climb one floor above. The loop isn't lost. It has become a symmetry, because every floor looks like the next one.</p>
+<p>With a nonlinear response the sum of paths is no longer enough, which is why mixing the neurons fails above even though its eigenvalues match. The stricter invariant is the input tree. Two drawings whose neurons have the same weighted input trees give every neuron the same messages when they start alike, whatever the response is. A sign flip changes signs in the tree too, and passes only because tanh treats positive and negative alike.</p>
+<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.1073/pnas.1914628117">Morone and colleagues 2020</a> (input trees in biological networks), <a href="https://doi.org/10.1016/S0012-365X%2800%2900455-6">Boldi and Vigna 2002</a> (graph fibrations, the theory behind input trees).</p>
+</section>
+
+<section id="rules"><h2>Ground rules</h2>
+<ol class="rl"><li><strong>One rule, three atoms.</strong> Everything is built from neurons, wires and gates, and runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
+<style>.rl{padding-left:1.3em;max-width:1120px!important}.rl li{margin-bottom:10px;max-width:68ch}#blocks ul{padding-left:1.2em}#blocks li{margin-bottom:8px;max-width:72ch}#blocks td,#blocks th{vertical-align:top;min-width:120px}</style>
+
+</section>
+<div class="pn"><span></span><a class="fw" href="#atom">Next: What is an atom?</a></div>
+</main>
+
+<main class="chap" id="atom">
+<header class="op"><p class="cn">Chapter 2</p><h1>What is an atom?</h1><p class="ld">What is the smallest piece of a network that still means something, and what does it do?</p></header>
+<section id="atoms3"><h2>Three parts</h2>
+<p>Everything in this book is built from three parts and run by the one step from Chapter 1. This is meant to be a small and useful set, not a final one.</p>
+<div class="three" id="atoms"></div>
+<div class="scroll eq" data-tex="A_{vu}(\mathbf x)=\begin{cases}\;w & \text{a wire: fixed strength}\\[4pt] \;w\cdot \underbrace{x_g}_{\text{gate signal}} & \text{a gated wire}\end{cases}"></div>
+<p class="note">w is the wire's strength, from neuron u to neuron v. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response and the gate go beyond that. A squaring response can imitate a gate, so the gate is a convenient part and maybe not a necessary one.</p>
+</section>
+
+<section id="blocks"><h2>Where does a piece end?</h2>
+<p>Call any group of neurons a block. It needs two answers: where it ends, and when two blocks count as the same.</p>
+<div class="two" style="align-items:start"><div><h3>Where it ends: its Markov blanket</h3><p style="margin:0">Pearl's boundary is the smallest set of neurons that, once known, makes the inside and the outside tell you nothing more about each other. It has three kinds of member: those that send in, those that receive, and those that share a receiver with the inside.</p></div><div><h3>What it is: its behavior</h3><p style="margin:0">Two blocks are the same if one can replace the other and nothing across the boundary changes. This is the property that survived the redraws. The boundary says what to compare, and the behavior says whether it matches.</p></div></div>
+<p>Tap neurons to move them in or out of the block. The page finds the blanket.</p>
+<div class="ctl" id="bp"><button data-s="0,1,2,3">Left loop</button><button data-s="7,8,9">Right loop</button><button data-s="1,6,9">Scattered</button></div>
+<div id="bk"><svg id="bg" role="img" aria-label="Twelve neurons colored as inside, blanket or outside" style="max-width:640px;margin-inline:auto"></svg>
+<p class="note" style="display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;max-width:none"><span><span class="k" style="background:var(--ink)"></span>inside</span><span><span class="k" style="background:var(--blk)"></span>blanket</span><span><span class="k" style="background:var(--pane);border:1.5px solid var(--ink)"></span>outside</span></p>
+<p class="read" id="bx" aria-live="polite"></p>
+<div class="two"><figure><svg id="ba" role="img" aria-label="Connection matrix sorted by inside, blanket and outside"></svg><figcaption>A, the wires, sorted into inside, blanket, outside. The two outlined corners are empty: no wire crosses directly.</figcaption></figure><figure><svg id="bt" role="img" aria-label="Dependence matrix sorted by inside, blanket and outside"></svg><figcaption>Θ, who depends directly on whom. Its colored cells in the inside rows mark the blanket exactly.</figcaption></figure></div></div>
+<h3>The graph view and the matrix view are the same view</h3>
+<p>Suppose each neuron's value should match what its wires predict, and measure the total mismatch. That energy has a matrix inside it, Θ, and the blanket can be read straight off its zeros:</p>
+<div class="scroll eq" data-tex="\begin{gathered}E=\tfrac12\lVert \mathbf x-A\mathbf x\rVert^2=\tfrac12\,\mathbf x^{\top}\Theta\,\mathbf x\\[10pt] \Theta=(I-A)^{\top}(I-A)\\[14pt] \Theta_{vu}=-\underbrace{A_{vu}}_{u\to v}-\underbrace{A_{uv}}_{v\to u}+\underbrace{\textstyle\sum_k A_{kv}A_{ku}}_{\text{shared receiver }k}\end{gathered}"></div>
+<p>I is the identity matrix, and the last line is for two different neurons u and v. Its three terms are Pearl's three kinds of blanket member. Sort the neurons into inside, blanket and outside, marked below as subscripts I, B and O, and a block shows up as two empty corners:</p>
+<div class="scroll eq" data-tex="\Theta=\begin{bmatrix}\Theta_{II}&\Theta_{IB}&\mathbf 0\\ \Theta_{BI}&\Theta_{BB}&\Theta_{BO}\\ \mathbf 0&\Theta_{OB}&\Theta_{OO}\end{bmatrix}"></div>
+<p>This is also the energy that linear predictive coding minimizes, and it has the same form, a matrix times its own transpose, as a sheaf Laplacian.</p>
+<h3>Where to be careful</h3>
+<ul>
+<li><strong>It takes noise.</strong> "Independent" only means something if values vary. The match above assumes a straight-line response and separate noise at each neuron, and it could miss a link in the rare case where the three terms cancel.</li>
+<li><strong>Loops need care.</strong> Pearl's definition is for graphs without loops. The version here describes a network that has settled. While it is still running, unroll it first, and then the boundary's whole history has to be known. In a test of this network, knowing only the boundary's present left a correlation of 0.09 between inside and outside. Knowing its history left none.</li>
+<li><strong>Every group has a blanket,</strong> even a scattered one. A blanket finds the boundary of a block you have chosen. It doesn't choose the block.</li>
+<li><strong>Gates move the boundary.</strong> When A changes with the values, a silenced wire drops out, so blocks can open and close as the network runs. The neuron that controls the gate then belongs in the blanket too.</li>
+</ul>
+<p class="note">Background, not read in full: <a href="https://doi.org/10.1016/C2009-0-27609-4">Pearl 1988</a> (Markov blankets), <a href="https://arxiv.org/abs/1311.3492">Loh and Bühlmann 2013</a> (causal networks and the inverse covariance matrix), <a href="https://doi.org/10.1017/S0140525X21002351">Bruineberg and colleagues 2021</a> and <a href="https://doi.org/10.3390/e23030293">Biehl and colleagues 2021</a> (critiques of how the free energy principle uses Markov blankets). Predictive coding as a sheaf: <a href="https://arxiv.org/abs/2511.11092">Seely 2025</a>.</p>
+</section>
+
+<section id="split"><h2>When can't a piece be divided?</h2>
+<p>Every group of neurons has a blanket, so having one says little. The useful question is whether a boundary drawn <em>inside</em> a block separates it into two sides. If one does, the block is <strong>reducible</strong>. If none does, it is <strong>irreducible</strong>, and the only boundary left is its outer one.</p>
+<p>Pick a wiring and change its size. Each shaded area is one irreducible block.</p>
+<div class="ctl" id="spb"><button data-w="chain">Chain</button><button data-w="loop">Loop</button><button data-w="merge">Split and merge</button><button data-w="fin">Many into one</button><button data-w="fout">One into many</button><button data-w="tree">Listening tree</button></div>
+<label for="spn">Neurons <input type="range" id="spn" min="2" max="9" step="1" value="3"><output id="spv">3</output></label>
+<div class="two"><figure><svg id="spg" role="img" aria-label="The chosen wiring with its irreducible blocks shaded"></svg></figure><figure><svg id="spm" role="img" aria-label="Dependence matrix of the chosen wiring" style="max-width:380px"></svg><figcaption>Θ, who depends directly on whom. A block can be divided exactly when its square has an empty cell.</figcaption></figure></div>
+<p class="read" id="spx" aria-live="polite"></p>
+<h3>The rule</h3>
+<p>If two neurons have no direct link, everything else in the block is a blanket between them, and the block splits. So a block is irreducible exactly when <strong>every pair is linked</strong>: one sends to the other, or both send to the same listener.</p>
+<h3>The unit</h3>
+<p>One wiring never splits, at any width: many into one. Sharing a listener links every sender to every other. So the smallest dependable piece is <strong>one listener together with everyone it hears</strong>. That is one row of the matrix, and it is the artificial neuron itself. A loop of three is also irreducible, but only until it is unrolled in time. The listener and its senders stay whole in either drawing.</p>
+<h3>Width binds, depth divides</h3>
+<p>Try the listening tree. Every layer is smaller than the one before, and still each listener forms its own block, because a neuron two layers up shares nothing directly with the leaves. A block can be endlessly wide, but it is only one layer of listening deep.</p>
+<h3>Broadcasting divides, unless someone is listening to both</h3>
+<p>One into many splits as soon as there are two receivers. Now try split and merge with four neurons. The two receivers in the middle are heard by the same listener, so they are bound again. Two blocks appear: a one-to-many and a many-to-one, overlapping in the middle.</p>
+<p class="note">Assumes the strengths don't happen to cancel. These blocks are the cliques of a graphical model, a long-established idea: <a href="https://doi.org/10.1111/j.2517-6161.1988.tb01721.x">Lauritzen and Spiegelhalter 1988</a> (not read in full).</p>
+</section>
+
+<section id="inside"><h2>With or without its boundary?</h2>
+<p>Is the blanket part of the block? Both answers are useful, so they get separate names. The <strong>inside</strong> leaves the boundary out. The <strong>closed block</strong> includes it.</p>
+<div class="two" style="align-items:start"><div><h3>The inside: a thing to predict</h3><p style="margin:0">The boundary holds everything the rest of the network could tell you about the inside. That doesn't make the prediction perfect. In the left loop of the explorer, the boundary accounts for 11% to 38% of each inside neuron's variation. Adding the whole rest of the network accounts for no more.</p></div><div><h3>The closed block: a thing to join</h3><p style="margin:0">With its boundary included, a block carries the neurons it shares with others. That is the version you can connect, because two closed blocks meet where their neurons overlap.</p></div></div>
+<p>The first statement is just the definition of a Markov blanket, and it is true of every block, reducible or not:</p>
+<div class="scroll eq" data-tex="\begin{gathered}p(\text{inside}\mid\text{everything else})\\=\;p(\text{inside}\mid\text{boundary})\end{gathered}"></div>
+<p>Take the smallest case, a chain where the outside feeds the boundary and the boundary feeds the inside. Set the two values you know, and watch the prediction for the one you don't.</p>
+<div class="two" style="gap:4px 32px;margin-bottom:0"><label for="pvo">Outside <input type="range" id="pvo" min="-2" max="2" step="0.1" value="1.5"><output id="pvov"></output></label><label for="pvb">Boundary <input type="range" id="pvb" min="-2" max="2" step="0.1" value="-1"><output id="pvbv"></output></label></div>
+<div class="two"><figure><svg id="pv1" role="img" aria-label="A chain of three neurons: outside, boundary, inside"></svg></figure><figure><svg id="pv2" role="img" aria-label="Three predictions for the inside neuron: told everything, told only the boundary, told only the outside"></svg><figcaption>Where the inside probably is, depending on what you are told.</figcaption></figure></div>
+<p class="read" id="pvx" aria-live="polite" style="margin-bottom:22px"></p>
+<p>What sets a reducible inside apart is that the job of predicting it can be shared out. If the inside falls into two parts with no link between them, each part can be predicted alone:</p>
+<div class="scroll eq" data-tex="\begin{gathered}p(\text{inside}\mid B)\;=\\[4pt]\underbrace{p(\text{part }1\mid B)}_{\text{one job}}\;\cdot\;\underbrace{p(\text{part }2\mid B)}_{\text{another job}}\end{gathered}"></div>
+<p>For an irreducible inside there is no such split. It is a prediction that has to be made all at once.</p>
+<p>Here are both kinds, with the boundary held fixed. The shaded area is where the two parts probably are. Suppose you now learn part 1. Does your prediction for part 2 move?</p>
+<label for="pvj">Part 1 turns out to be <input type="range" id="pvj" min="-2" max="2" step="0.1" value="1.5"><output id="pvjv"></output></label>
+<div class="two" style="align-items:start"><figure><svg id="pv3" role="img" aria-label="Two unlinked parts: the prediction for part 2 is the same for every value of part 1" style="max-width:340px;margin-inline:auto"></svg><figcaption><strong>Reducible: two jobs.</strong> The parts aren't linked, so the shape is round and part 1 says nothing new about part 2.</figcaption></figure><figure><svg id="pv4" role="img" aria-label="Two linked parts: the prediction for part 2 moves with part 1" style="max-width:340px;margin-inline:auto"></svg><figcaption><strong>Irreducible: one job.</strong> Part 1 feeds part 2, so the shape is tilted and the two have to be predicted together.</figcaption></figure></div>
+<p class="read" id="pvy" aria-live="polite"></p>
+<p class="note" style="margin-bottom:22px">Example numbers: in the chain each wire has strength 0.8, as does the link from part 1 to part 2. Every neuron adds its own noise of size 1. The blue bar spans one standard deviation either side of the best guess.</p>
+<p>In the unit, one listener and everyone it hears, the listener is the inside and its senders are the incoming part of its boundary.</p>
+<p class="note">p(a | b) reads "the probability of a, given b". B is the boundary.</p>
+</section>
+
+<section id="loss"><h2>Merge, copy, hold</h2>
+<p>Listening and broadcasting look like opposites, compression and expansion. They are, with one catch: only one of them changes how much is known. To see which, put yourself at the receiving end of each network and ask: <strong>from what arrived, can I work out what was sent?</strong></p>
+<style>#loss h3{margin-top:30px}#loss .three svg,#l3a{max-width:220px;margin-inline:auto}</style>
+<h3>Listening merges</h3>
+<p>Two neurons send, one listens and adds. Set what the two senders say.</p>
+<div class="two" style="gap:4px 32px;margin-block:0"><label for="la">Sender 1 <input type="range" id="la" min="-2" max="2" step="0.1" value="1.2"><output id="lav"></output></label><label for="lb">Sender 2 <input type="range" id="lb" min="-2" max="2" step="0.1" value="0.3"><output id="lbv"></output></label></div>
+<div class="three" style="align-items:start"><div><svg id="l1a" role="img" aria-label="Your two senders feeding one listener"></svg><p><strong>Your network.</strong> <span id="l1x"></span></p></div><div><svg id="l1b" role="img" aria-label="Different senders, same value at the listener"></svg><p><strong>Different senders.</strong> One says 1 less, the other 1 more.</p></div><div><svg id="l1c" role="img" aria-label="Another pair of senders, same value at the listener"></svg><p><strong>Different again.</strong> One says 0.7 more, the other 0.7 less.</p></div></div>
+<p class="read" id="l1r" aria-live="polite"></p>
+<h3>Broadcasting copies</h3>
+<p>Now one neuron sends, and two receive it through equal wires.</p>
+<label for="lc">Sender <input type="range" id="lc" min="-2" max="2" step="0.1" value="1.1"><output id="lcv"></output></label>
+<div class="three" style="align-items:start"><div><svg id="l2a" role="img" aria-label="One sender feeding two receivers the same value"></svg><p><strong>Your network.</strong> Both receivers get the same number.</p></div><div><svg id="l2b" role="img" aria-label="The same network with one receiver covered"></svg><p><strong>Cover one receiver.</strong> <span id="l2x"></span></p></div><div><svg id="l2c" role="img" aria-label="Two receivers holding different values, which cannot happen"></svg><p><strong>Never happens.</strong> One sender can't tell its two receivers different things.</p></div></div>
+<p class="read" id="l2r" aria-live="polite"></p>
+<h3>Looping holds</h3>
+<p>Here a neuron sends to itself. It starts at 1 and hears nothing else, so each step it receives its own last value, scaled by the loop.</p>
+<label for="lw">Loop strength <input type="range" id="lw" min="0" max="1" step="0.05" value="0.8"><output id="lwv">0.80</output></label>
+<div class="two"><figure><svg id="l3a" role="img" aria-label="One neuron with a wire back to itself"></svg><figcaption style="text-align:center">The network: one neuron, one wire.</figcaption></figure><figure><svg id="l3b" role="img" aria-label="The same neuron's value at the start and after each of five steps"></svg><figcaption>The same neuron, one step after another.</figcaption></figure></div>
+<p class="read" id="l3x" aria-live="polite"></p>
+<h3>Side by side</h3>
+<p>Listening ends with fewer numbers and less known. Broadcasting ends with more numbers and nothing more known. <strong>Broadcasting adds room, not information.</strong></p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Numbers in</th><th>Numbers out</th><th>Independent numbers kept</th></tr></thead><tbody><tr><td>Listening, two into one</td><td>2</td><td>1</td><td>1 of 2</td></tr><tr><td>Broadcasting, one into two</td><td>1</td><td>2</td><td>1 of 1</td></tr><tr><td>Looping, strength 1</td><td>1</td><td>1, at every later step</td><td>1 of 1, over time</td></tr></tbody></table></div>
+<p style="margin-top:14px">New information enters only from outside input or noise. What the room is good for is work: two copies can be treated differently and then compared. Memory is a third thing. Merging loses across space, while a weak loop loses over time.</p>
+<p>Listening and broadcasting are also mirror images as drawings. Reverse every wire and A becomes its transpose, which turns each listener into a broadcaster.</p>
+</section>
+
+<section id="switch"><h2>The switch</h2>
+<p>"Switch" is the everyday name for the gate, the third of the three parts. A sum answers "how much?". A switch answers "which wiring?". Compare what happens when neuron B hears A and S together, and when S controls the wire from A.</p>
+<div class="two" style="gap:20px"><div><label for="sa">A <input type="range" id="sa" min="-2" max="2" step="0.1" value="1.5"><output id="sav"></output></label></div><div><label for="ss">S <input type="range" id="ss" min="0" max="1" step="0.05" value="0"><output id="ssv"></output></label></div></div>
+<div class="two" style="align-items:start"><figure><svg id="s1" role="img" aria-label="B as the sum of A and S"></svg><figcaption>B hears both: B = A + S. Changing S slides everything up or down by the same amount.</figcaption></figure><figure><svg id="s2" role="img" aria-label="B as the product of A and S"></svg><figcaption>S is a switch: B = A × S. Along the bottom edge, where S is 0, A makes no difference.</figcaption></figure></div>
+<p class="read" id="sx" aria-live="polite"></p>
+<p>So one switch is two networks in one drawing. With S on, A is one of the neurons B listens to, and they share a block. With S off, that wire is gone and the block is smaller. <strong>A switch doesn't only send a value. It redraws the boundary.</strong></p>
+<p>In terms of merging, a listener always loses something. A switch chooses what. That is how an LSTM keeps one arrival and ignores the next, and how attention picks which tokens to merge.</p>
+</section>
+
+<section id="overlap"><h2>Where blocks overlap</h2>
+<p>Irreducible blocks share neurons. In the chain 1 → 2 → 3 the blocks are {1, 2} and {2, 3}, and the shared neuron is the blanket between the two ends. The overlap is the boundary, seen from both sides.</p>
+<p>What if the two blocks want different things from the neuron they share? Suppose the left block says it should be one value, the right block says another, and each is sure to some degree.</p>
+<div class="two" style="gap:4px 32px"><label for="oa">Left says <input type="range" id="oa" min="-2" max="2" step="0.1" value="1.5"><output id="oav"></output></label><label for="ob">Right says <input type="range" id="ob" min="-2" max="2" step="0.1" value="-1"><output id="obv"></output></label><label for="op">Left's certainty <input type="range" id="op" min="0.2" max="4" step="0.2" value="3"><output id="opv"></output></label><label for="oq">Right's certainty <input type="range" id="oq" min="0.2" max="4" step="0.2" value="1"><output id="oqv"></output></label></div>
+<svg id="os" role="img" aria-label="Number line with both claims and the settled value" style="max-width:760px"></svg>
+<p class="read" id="ox" aria-live="polite"></p>
+<div class="scroll eq" data-tex="\begin{gathered}x^{*}=\frac{\overbrace{p\,a}^{\text{left}}+\overbrace{q\,b}^{\text{right}}}{p+q}\\[14pt] E^{*}=\underbrace{\tfrac12\,\frac{p\,q}{p+q}\,(a-b)^2}_{\text{tension that can't be removed}}\end{gathered}"></div>
+<p>The result isn't random. It is a compromise, weighted by certainty, and the disagreement stays behind as leftover energy. In predictive coding, that leftover is the error a network learns from.</p>
+<h3>Overlaps that close a circle</h3>
+<p>When blocks overlap in a line or a tree, nothing forces them to conflict. In a circle, the last block has to agree with the first. Follow a value once around a loop and it comes back multiplied by every weight it passed. If that product is exactly 1, any value fits, and the loop can hold it. Otherwise only zero fits. <strong>Memory is agreement all the way around.</strong></p>
+<p class="note">a and b are what each side says, p and q how certain each is, x* where the shared neuron settles, and E* the energy left there. The circle case is for a straight-line response and no outside input.</p>
+</section>
+
+<section id="sofar"><h2>The atom, so far</h2>
+<ul><li><strong>The parts</strong> are the neuron, the wire and the gate, which acts as a switch.</li><li><strong>The smallest dependable piece</strong> is one listener and everyone it hears.</li><li><strong>Listening</strong> binds neurons into a block and loses information.</li><li><strong>Broadcasting</strong> divides blocks and makes room, without adding information.</li><li><strong>A switch</strong> chooses which boundary is in force.</li><li><strong>Overlaps</strong> are boundaries. Around a circle, they are memory.</li></ul>
+<h3>Still open</h3>
+<ul><li>Is a switch truly an atom, or a listener with a squaring response?</li><li>"Linked" is all or nothing here. How should a very faint link count?</li><li>When a switch is half open, where is the boundary?</li><li>Binding and losing arrive together in listening. Can a block be bound without losing anything?</li></ul>
+</section>
+<div class="pn"><a href="#question">Back to Chapter 1</a><a class="fw" href="#structures">Next: What do structures look like?</a></div>
+</main>
+
+<main class="chap" id="structures">
+<header class="op"><p class="cn">Chapter 3</p><h1>What do structures look like?</h1><p class="ld">Familiar networks, redrawn with the parts from Chapter 2. The step never changes. Only the pattern does.</p></header>
+<section id="parts"><h2>Wirings and cables</h2>
+<p>Two choices describe how groups of neurons join. The <strong>wiring</strong> says which groups connect. The <strong>cable</strong> says what the matrix between two groups looks like. Known networks are pairs of the two, and an empty pair is a question.</p>
+<div id="wir"></div>
+<style>#wir>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(12px,3vw,30px);align-items:center;padding-block:16px;border-top:1.5px solid var(--ink)}#wir h3{margin:0}#wir p{margin:0 0 10px;font-size:15px}.ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.ch div{font-size:14px;line-height:1.3}.ch svg{max-width:72px;margin-bottom:6px}.ch b{display:block}.ch .no{color:var(--mute)}@media(max-width:620px){#wir>div{grid-template-columns:84px minmax(0,1fr)}#wir>div>.ch{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+<p class="note">Placements are this page's own reading. "Open" means not placed yet, not that nobody has built one. Cables overlap: the ring attractor is both shifted and mirrored, and a Hopfield network is mirrored and, apart from its diagonal, low-rank. So treat a cable type as a property to check, not a box to sort into. Low-rank recurrent networks: <a href="https://doi.org/10.1016/j.neuron.2018.07.003">Mastrogiuseppe and Ostojic 2018</a>.</p>
 </section>
 
 <section id="axis"><h2>MLP and RNN: one river, two axes</h2>
@@ -72,6 +245,16 @@ x = phi(A @ x + b)
 <p>With W for the recurrent weights and S for the matrix that says "each moment feeds the next", the unrolled network is a grid of copies of W:</p>
 <div class="scroll eq" data-tex="A_{\text{unrolled}}=\underbrace{\begin{bmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{bmatrix}}_{S:\ \text{time passes}}\otimes\;\underbrace{W}_{\text{one step}}\;=\;\begin{bmatrix}0&0&0&0\\W&0&0&0\\0&W&0&0\\0&0&W&0\end{bmatrix}"></div>
 <p>Where the comparison stops: the MLP takes its input once, at the top. The RNN takes a new input at every step, so its outside input b has an entry for each moment.</p>
+</section>
+
+<section id="cnn"><h2>Convolution: one small pattern, repeated</h2>
+<p>A convolution is a feedforward layer in which every output neuron uses the same nine weights on a different patch. Flatten the image into a column of 36 pixels and the patches turn into stripes: three short runs per row, because a 3 × 3 patch touches three rows of the image.</p>
+<div class="two" style="align-items:start"><div><svg id="cimg" role="img" aria-label="Input image and output maps"></svg><p class="note">Left: the image, tap to draw. Right: the output, one map per filter. Tap an output to see its patch and its matrix row.</p></div>
+<figure><svg id="cm" role="img" aria-label="Convolution matrix"></svg><figcaption>Only the image-to-output block. In the full matrix it sits below the diagonal, as in the MLP.</figcaption></figure></div>
+<div class="ctl" id="cctl"><button class="go" id="cslide">Slide</button><button data-o="pad" aria-pressed="false">Pad the edges</button><button data-o="str" aria-pressed="false">Skip every other patch</button><button data-o="ch">Filters: 1</button></div>
+<h3>Does it reduce dimension?</h3><p class="read" id="cread" aria-live="polite"></p><div id="cbars"></div>
+<style>.br{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:10px;align-items:center;margin-block:5px;font-size:15px}.br i{display:block;height:24px;background:var(--ink);border-radius:3px}.br b{font-weight:600}.br span{display:flex;gap:8px;align-items:center}</style>
+<p class="note" style="margin-top:12px">Rank counts the independent directions of the image that survive the matrix. A nonlinear response can discard more afterward.</p>
 </section>
 
 <section id="hop"><h2>Hopfield network: every road runs both ways</h2>
@@ -93,40 +276,8 @@ x = phi(A @ x + b)
 <p>Lean the connections to one side and the matrix stops being symmetric. The bump starts to travel. Symmetry holds the memory still, and breaking it makes the memory move.</p><p class="note">N = 24 neurons; θ is each neuron's angle on the ring. Every neuron also receives a small constant input of 0.2, the same everywhere, which keeps the bump alive without telling it where to sit.</p>
 </section>
 
-<section id="cnn"><h2>Convolution: one small pattern, repeated</h2>
-<p>A convolution is a feedforward layer in which every output neuron uses the same nine weights on a different patch. Flatten the image into a column of 36 pixels and the patches turn into stripes: three short runs per row, because a 3 × 3 patch touches three rows of the image.</p>
-<div class="two" style="align-items:start"><div><svg id="cimg" role="img" aria-label="Input image and output maps"></svg><p class="note">Left: the image, tap to draw. Right: the output, one map per filter. Tap an output to see its patch and its matrix row.</p></div>
-<figure><svg id="cm" role="img" aria-label="Convolution matrix"></svg><figcaption>Only the image-to-output block. In the full matrix it sits below the diagonal, as in the MLP.</figcaption></figure></div>
-<div class="ctl" id="cctl"><button class="go" id="cslide">Slide</button><button data-o="pad" aria-pressed="false">Pad the edges</button><button data-o="str" aria-pressed="false">Skip every other patch</button><button data-o="ch">Filters: 1</button></div>
-<h3>Does it reduce dimension?</h3><p class="read" id="cread" aria-live="polite"></p><div id="cbars"></div>
-<style>.br{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:10px;align-items:center;margin-block:5px;font-size:15px}.br i{display:block;height:24px;background:var(--ink);border-radius:3px}.br b{font-weight:600}.br span{display:flex;gap:8px;align-items:center}</style>
-<p class="note" style="margin-top:12px">Rank counts the independent directions of the image that survive the matrix. A nonlinear response can discard more afterward.</p>
-</section>
-
-<section id="family"><h2>One step, different patterns</h2>
-<p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
-<div id="fam"></div>
-<style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
-<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. The next section asks what does carry over. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
-<p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
-</section>
-
-<section id="redraw"><h2>What survives a redraw</h2>
-<p>One computation can be drawn many ways, and most of what you can measure on a drawing belongs to the drawing. Take the three-neuron loop from earlier, tap its first neuron once, and listen to its third. Then redraw it and see which measurements hold.</p>
-<div class="ctl" id="rdt"><button data-r="0" aria-pressed="false">Relabel neurons</button><button data-r="1" aria-pressed="false">Flip one sign</button><button data-r="2" aria-pressed="false">Mix the neurons</button><button data-r="3" aria-pressed="true">Unroll in time</button></div>
-<div class="two" style="align-items:start"><figure><svg id="rd0" role="img" aria-label="Original three by three matrix" style="max-width:260px"></svg><figcaption>The original.</figcaption></figure><figure><svg id="rd1" role="img" aria-label="Redrawn matrix" style="max-width:260px"></svg><figcaption id="rdc"></figcaption></figure></div>
-<table id="rdtab"></table>
-<div class="two" style="align-items:start"><figure><svg id="rde" role="img" aria-label="Echo at the third neuron after each step, original and redrawn"></svg><figcaption>What the third neuron says at each step after the tap, with the tanh response. Bars: original. Dots: redrawn.</figcaption></figure>
-<figure><div class="two" style="gap:14px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))"><svg id="tr0" role="img" aria-label="Input tree in the original"></svg><svg id="tr1" role="img" aria-label="Input tree in the redrawing"></svg></div><figcaption>The third neuron's input tree: who it hears from, who they heard from, and so on. Left: original. Right: redrawn.</figcaption></figure></div>
-<h3>So are these topological invariants?</h3>
-<p>Not the usual ones. The basic topological fact about a graph is how many loops it has, and unrolling destroys every directed loop. What survives is the <strong>sum over paths</strong>. Each step multiplies by A once, so the echo after k steps adds up every path of length k from the tapped neuron to the listening one:</p>
-<div class="scroll eq" data-tex="\begin{gathered}y_k\;=\;\underbrace{\mathbf c^{\top}}_{\text{listen here}}\;\underbrace{A^{k}}_{k\text{ steps}}\;\underbrace{\mathbf b}_{\text{tap here}}\\[10pt] =\sum_{\substack{\text{paths of length }k\\ \mathbf b\,\to\,\mathbf c}}\;\underbrace{w_1w_2\cdots w_k}_{\text{weights along the path}}\end{gathered}"></div>
-<p>Topology does come back in a different place. Unrolling is a <strong>covering</strong>, like a staircase over a circle: walk once around the loop below and you climb one floor above. The loop isn't lost. It has become a symmetry, because every floor looks like the next one.</p>
-<p>With a nonlinear response the sum of paths is no longer enough, which is why mixing the neurons fails above even though its eigenvalues match. The stricter invariant is the input tree. Two drawings whose neurons have the same weighted input trees give every neuron the same messages when they start alike, whatever the response is. A sign flip changes signs in the tree too, and passes only because tanh treats positive and negative alike.</p>
-</section>
-
 <section id="change"><h2>Connections that change</h2>
-<p>So far the weights stayed put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
+<p>In the networks so far, the weights stayed put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
 <div class="scroll eq" data-tex="\begin{gathered}\underbrace{\mathbf x_k=A\,A\cdots A\,\mathbf x_0=A^{k}\mathbf x_0}_{\text{fixed: one pattern decides the long run}}\\[10pt] \underbrace{\mathbf x_k=A_k\cdots A_2\,A_1\,\mathbf x_0,\quad A_t=A(\mathbf x_{t-1})}_{\text{changing: the order and the history matter}}\end{gathered}"></div>
 <h3>Attention: whoever is alike, connects</h3>
 <p>Each token is an arrow. At every step it listens to the arrows pointing its way, turns toward what it hears, and the connections are then worked out again. Drag a token and the matrix answers at once.</p>
@@ -145,8 +296,32 @@ x = phi(A @ x + b)
 <div class="scroll eq" data-tex="\begin{gathered}c_t=\big[\;\underbrace{f_t}_{\text{keep}}\;\;\;\underbrace{i_t}_{\text{let in}}\;\big]\begin{bmatrix}c_{t-1}\\ v_t\end{bmatrix}\\[10pt] m_{t\leftarrow s}=\underbrace{f_t\,f_{t-1}\cdots f_{s+1}}_{\text{the thread}}\;i_s\end{gathered}"></div>
 <p>This is the path sum again, with one path. Each entry of "all paths" multiplies the valves between two moments. In the plain RNN the product shrinks by the same factor every step, so everything fades. In the LSTM the valves stay near 1 until something arrives that should replace the memory.</p>
 <p class="note">c is the memory cell and v the arriving value. The last line, m, is how much of moment s is still in memory at moment t. The gates here are computed from a "let in / ignore / wipe" tag on the input. A trained LSTM works them out from the input and its own previous output, and passes the new value through a tanh first.</p>
+<p class="note">Background, checked as references but not read in full: <a href="https://arxiv.org/abs/2305.05465">Geshkovski and colleagues 2023</a> (tokens clustering under attention), <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber 1997</a> (LSTM), <a href="https://doi.org/10.1162/089976600300015015">Gers and colleagues 2000</a> (the forget gate).</p>
 </section>
 
+<section id="family"><h2>One step, different patterns</h2>
+<p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
+<div id="fam"></div>
+<style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
+<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. Chapter 1 shows what does carry over. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
+<p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
+</section>
+
+<section id="count"><h2>Familiar networks, counted in blocks</h2>
+<p>Divide each network into its irreducible blocks and they stop looking alike. Some are many small pieces sharing edges. Others can't be divided at all.</p>
+<div class="scroll"><table><thead><tr><th>Network</th><th>Neurons</th><th>Irreducible blocks</th><th>What each block is</th></tr></thead><tbody>
+<tr><td><strong>Convolution,</strong> 6 × 6 image, one 3 × 3 filter</td><td>52</td><td>16</td><td>One patch and its output: a receptive field</td></tr>
+<tr><td><strong>Attention,</strong> 7 tokens, with A held fixed</td><td>14</td><td>7</td><td>One listener and every token</td></tr>
+<tr><td><strong>MLP,</strong> four layers of three</td><td>12</td><td>5</td><td>Two pairs of whole layers, then the third layer with each output</td></tr>
+<tr><td><strong>Ring attractor</strong></td><td>24</td><td>1</td><td>The whole ring</td></tr>
+<tr><td><strong>Hopfield</strong></td><td>25</td><td>1</td><td>The whole network</td></tr></tbody></table></div>
+<p style="margin-top:14px">The two memories here are the two that can't be divided. The CNN's blocks are small, equal and overlapping, which is its repeated pattern seen from another side.</p>
+</section>
+<div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#composites">Next: What happens when structures join?</a></div>
+</main>
+
+<main class="chap" id="composites">
+<header class="op"><p class="cn">Chapter 4</p><h1>What happens when structures join?</h1><p class="ld">Several networks in one matrix can do what none of them does alone. This chapter is the least finished.</p></header>
 <section id="nest"><h2>Networks inside networks</h2>
 <p>Put several networks in one matrix and each gets a block on the diagonal. The blocks off the diagonal are the cables between them. This one has four modules of 16 neurons: a cue, a ring memory, and two shifters that copy the memory and send it back one way or the other.</p>
 <div class="ctl" id="nz"><button data-z="0" aria-pressed="false">See modules</button><button data-z="1" aria-pressed="true">See neurons</button></div>
@@ -157,44 +332,12 @@ x = phi(A @ x + b)
 <p>I copies each neuron to its partner. R is the ring matrix from before. S₋ and S₊ send a bump back two neurons to the left or the right. In the ring section, moving the bump took a rewrite of the weights. Here no weight changes: an input wakes one shifter, and the combination does something none of the four modules can do alone. The fly's heading system appears to work in a similar way.</p>
 <p>The matrix reads at two zoom levels. From far away it is a 4 × 4 network whose nodes are whole modules. Up close, every block has its own pattern. All of the blocks here are shifted copies of one row, so the linear algebra nests as well: the 64 eigenvalues of the full matrix come from sixteen separate 4 × 4 matrices, one for each frequency around the ring.</p>
 <p>From the far view, a node holds 16 numbers and a connection holds a matrix. That is the kind of object a sheaf network works with.</p>
-<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.1073/pnas.1914628117">Morone and colleagues 2020</a> (input trees in biological networks), <a href="https://doi.org/10.1016/S0012-365X%2800%2900455-6">Boldi and Vigna 2002</a> (graph fibrations, the theory behind input trees), <a href="https://arxiv.org/abs/2305.05465">Geshkovski and colleagues 2023</a> (tokens clustering under attention), <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber 1997</a> (LSTM), <a href="https://doi.org/10.1162/089976600300015015">Gers and colleagues 2000</a> (the forget gate), <a href="https://doi.org/10.7554/eLife.23496">Turner-Evans and colleagues 2017</a> (the fly's heading circuit).</p>
-</section>
-<section id="parts"><h2>A parts list</h2>
-<p>To study how networks combine, fix the parts first. This set is meant to be small and useful. It is a starting proposal, open to change.</p>
-<h3>Three atoms</h3>
-<div class="three" id="atoms"></div>
-<div class="scroll eq" data-tex="A_{vu}(\mathbf x)=\begin{cases}\;w & \text{a wire: fixed strength}\\[4pt] \;w\cdot \underbrace{x_g}_{\text{gate signal}} & \text{a gated wire}\end{cases}"></div>
-<p class="note">w is the wire's strength, from neuron u to neuron v. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response and the gate go beyond that. A squaring response can imitate a gate, so the gate is a convenient atom and maybe not a necessary one.</p>
-<h3 style="margin-top:34px">Four wirings, five cables</h3>
-<p>Two choices describe how groups of neurons join. The <strong>wiring</strong> says which groups connect. The <strong>cable</strong> says what the matrix between two groups looks like. Known networks are pairs of the two, and an empty pair is a question.</p>
-<div id="wir"></div>
-<style>#wir>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(12px,3vw,30px);align-items:center;padding-block:16px;border-top:1.5px solid var(--ink)}#wir h3{margin:0}#wir p{margin:0 0 10px;font-size:15px}.ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.ch div{font-size:14px;line-height:1.3}.ch svg{max-width:72px;margin-bottom:6px}.ch b{display:block}.ch .no{color:var(--mute)}@media(max-width:620px){#wir>div{grid-template-columns:84px minmax(0,1fr)}#wir>div>.ch{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
-<p class="note">Placements are this page's own reading. "Open" means not placed yet, not that nobody has built one. Cables overlap: the ring attractor is both shifted and mirrored, and a Hopfield network is mirrored and, apart from its diagonal, low-rank. So treat a cable type as a property to check, not a box to sort into. Low-rank recurrent networks: <a href="https://doi.org/10.1016/j.neuron.2018.07.003">Mastrogiuseppe and Ostojic 2018</a>.</p>
+
+<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.7554/eLife.23496">Turner-Evans and colleagues 2017</a> (the fly's heading circuit).</p>
 </section>
 
-<section id="blocks"><h2>What is a block?</h2>
-<p>A block needs two answers: where it ends, and when two blocks count as the same.</p>
-<div class="two" style="align-items:start"><div><h3>Where it ends: its Markov blanket</h3><p style="margin:0">Pearl's boundary is the smallest set of neurons that, once known, makes the inside and the outside tell you nothing more about each other. It has three kinds of member: those that send in, those that receive, and those that share a receiver with the inside.</p></div><div><h3>What it is: its behavior</h3><p style="margin:0">Two blocks are the same if one can replace the other and nothing across the boundary changes. This is the property that survived the redraws. The boundary says what to compare, and the behavior says whether it matches.</p></div></div>
-<p>Tap neurons to move them in or out of the block. The page finds the blanket.</p>
-<div class="ctl" id="bp"><button data-s="0,1,2,3">Left loop</button><button data-s="7,8,9">Right loop</button><button data-s="1,6,9">Scattered</button></div>
-<div id="bk"><svg id="bg" role="img" aria-label="Twelve neurons colored as inside, blanket or outside" style="max-width:640px;margin-inline:auto"></svg>
-<p class="note" style="display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;max-width:none"><span><span class="k" style="background:var(--ink)"></span>inside</span><span><span class="k" style="background:var(--blk)"></span>blanket</span><span><span class="k" style="background:var(--pane);border:1.5px solid var(--ink)"></span>outside</span></p>
-<p class="read" id="bx" aria-live="polite"></p>
-<div class="two"><figure><svg id="ba" role="img" aria-label="Connection matrix sorted by inside, blanket and outside"></svg><figcaption>A, the wires, sorted into inside, blanket, outside. The two outlined corners are empty: no wire crosses directly.</figcaption></figure><figure><svg id="bt" role="img" aria-label="Dependence matrix sorted by inside, blanket and outside"></svg><figcaption>Θ, who depends directly on whom. Its colored cells in the inside rows mark the blanket exactly.</figcaption></figure></div></div>
-<h3>The graph view and the matrix view are the same view</h3>
-<p>Suppose each neuron's value should match what its wires predict, and measure the total mismatch. That energy has a matrix inside it, Θ, and the blanket can be read straight off its zeros:</p>
-<div class="scroll eq" data-tex="\begin{gathered}E=\tfrac12\lVert \mathbf x-A\mathbf x\rVert^2=\tfrac12\,\mathbf x^{\top}\Theta\,\mathbf x\\[10pt] \Theta=(I-A)^{\top}(I-A)\\[14pt] \Theta_{vu}=-\underbrace{A_{vu}}_{u\to v}-\underbrace{A_{uv}}_{v\to u}+\underbrace{\textstyle\sum_k A_{kv}A_{ku}}_{\text{shared receiver }k}\end{gathered}"></div>
-<p>I is the identity matrix, and the last line is for two different neurons u and v. Its three terms are Pearl's three kinds of blanket member. Sort the neurons into inside, blanket and outside, marked below as subscripts I, B and O, and a block shows up as two empty corners:</p>
-<div class="scroll eq" data-tex="\Theta=\begin{bmatrix}\Theta_{II}&\Theta_{IB}&\mathbf 0\\ \Theta_{BI}&\Theta_{BB}&\Theta_{BO}\\ \mathbf 0&\Theta_{OB}&\Theta_{OO}\end{bmatrix}"></div>
-<p>This is also the energy that linear predictive coding minimizes, and it has the same form, a matrix times its own transpose, as a sheaf Laplacian.</p>
-<h3>Where to be careful</h3>
-<ul>
-<li><strong>It takes noise.</strong> "Independent" only means something if values vary. The match above assumes a straight-line response and separate noise at each neuron, and it could miss a link in the rare case where the three terms cancel.</li>
-<li><strong>Loops need care.</strong> Pearl's definition is for graphs without loops. The version here describes a network that has settled. While it is still running, unroll it first, and then the boundary's whole history has to be known. In a test of this network, knowing only the boundary's present left a correlation of 0.09 between inside and outside. Knowing its history left none.</li>
-<li><strong>Every group has a blanket,</strong> even a scattered one. A blanket finds the boundary of a block you have chosen. It doesn't choose the block.</li>
-<li><strong>Gates move the boundary.</strong> When A changes with the values, a silenced wire drops out, so blocks can open and close as the network runs. The neuron that controls the gate then belongs in the blanket too.</li>
-</ul>
-<h3>What makes a block a good one</h3>
+<section id="good"><h2>What makes a good block?</h2>
+<p>Chapter 2 can find the boundary of any group you name. It doesn't say which groups are worth naming. Three tests help.</p>
 <div class="scroll"><table><thead><tr><th>Test</th><th>A good block</th><th>In the shifter network</th></tr></thead><tbody>
 <tr><td><strong>Thin blanket</strong></td><td>Few boundary neurons for its size</td><td>Memory and both shifters together: only the cue. Any one of them alone: everything else</td></tr>
 <tr><td><strong>Feedback</strong></td><td>Its neurons can all reach one another</td><td>Memory and both shifters form one group</td></tr>
@@ -202,12 +345,12 @@ x = phi(A @ x + b)
 <p style="margin-top:14px">The first two tests agree on the larger block. Only the third sees the parts inside it, so blocks nest, and different tests find different levels.</p>
 </section>
 
-<section id="rules"><h2>Ground rules</h2>
-<ol class="rl"><li><strong>One rule, three atoms.</strong> Everything is built from neurons, wires and gates, and runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
-<style>.rl{padding-left:1.3em;max-width:1120px!important}.rl li{margin-bottom:10px;max-width:68ch}#blocks ul{padding-left:1.2em}#blocks li{margin-bottom:8px;max-width:72ch}#blocks td,#blocks th{vertical-align:top;min-width:120px}</style>
-<p>A first experiment under these rules: take two loops, join them by each of the four wirings with a copy cable, and record what each pair can do that one loop cannot.</p>
-<p class="note">Background, not read in full: <a href="https://doi.org/10.1016/C2009-0-27609-4">Pearl 1988</a> (Markov blankets), <a href="https://arxiv.org/abs/1311.3492">Loh and Bühlmann 2013</a> (causal networks and the inverse covariance matrix), <a href="https://doi.org/10.1017/S0140525X21002351">Bruineberg and colleagues 2021</a> and <a href="https://doi.org/10.3390/e23030293">Biehl and colleagues 2021</a> (critiques of how the free energy principle uses Markov blankets). Predictive coding as a sheaf: <a href="https://arxiv.org/abs/2511.11092">Seely 2025</a>.</p>
+<section id="next"><h2>Where this chapter goes next</h2>
+<p>One composite isn't enough to see a pattern in how composites work. The next steps are to join the structures of Chapter 3 two at a time, in each of the four wirings, and to look at the overlaps, since that is where one block meets another.</p>
 </section>
+
+<div class="pn"><a href="#structures">Back to Chapter 3</a></div>
+</main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="net.js"></script>
 </body></html>
