@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networks as message passing</title>
+<meta name="claude:search" content="An interactive visual introduction that shows neural networks as message passing on a directed graph. Each network (MLP, RNN, Hopfield, ring attractor, convolution) is drawn as a graph beside its adjacency matrix, and the reader steps, plays and pokes both. Pale ice background with pink and blue weights. Similar to an explorable explanation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,5vw,60px) max(5vw,16px)}section>*,header>*{max-width:1120px;margin-inline:auto}
+section:nth-of-type(even){background:var(--pane)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin-block:0 14px}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:19px;margin-bottom:6px}
+p{margin-block:0 14px}section>p,header>p{padding-right:max(0px,calc(100% - 68ch))}a{color:inherit}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}figure{margin:0}figcaption,.note{font-size:14px;color:var(--mute);margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-block:18px}
+@media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:10px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+label{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600;font-size:15px}input[type=range]{width:min(260px,60vw);height:44px;accent-color:var(--pos)}
+.read{min-height:3.1em;font-weight:600;margin:6px auto 0}.scroll,pre{overflow-x:auto}
+pre{background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:8px;font:14px/1.6 ui-monospace,Menlo,monospace;margin:0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.k{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin:0 .3em 0 .1em}.eq{font-size:1.1em;padding-block:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<h1>Networks as message passing</h1>
+<p>A neuron collects what its neighbors send, adds it up and responds. Write down who sends to whom, and you have a graph. Write the same thing as a grid of numbers, and you have a matrix. These are two pictures of one object.</p>
+<div id="hero" class="net"><div class="two"><figure><svg class="g" role="img" aria-label="Five neurons: two inputs feed two hidden neurons, which feed one output"></svg></figure><figure><svg class="m" role="img" aria-label="The same network as a five by five matrix"></svg></figure></div>
+<div class="ctl"><button class="go" data-a="play">Play</button><button data-a="step">Step</button><button data-a="reset">Reset</button></div>
+<p class="read" aria-live="polite"></p></div>
+<p class="note"><span class="k" style="background:var(--pos)"></span>positive <span class="k" style="background:var(--neg);margin-left:10px"></span>negative. In every matrix on this page a column is a sender and a row is a receiver. The strip on top holds the values now, and the strip on the right holds the values after the next step. Tap a cell to find its connection.</p>
+</header>
+
+<section id="rule"><h2>The rule underneath</h2>
+<p>Every network here runs the same step, over and over:</p>
+<div class="scroll eq" data-tex="\mathbf{x}\;\leftarrow\;\underbrace{\varphi}_{\text{each neuron's response}}\Big(\underbrace{A(\mathbf{x})}_{\text{who sends to whom}}\;\underbrace{\mathbf{x}}_{\text{values now}}\;+\;\underbrace{\mathbf{b}}_{\text{outside input}}\Big)"></div>
+<p>The matrix A is the weighted adjacency matrix: the entry in row v, column u is the weight from neuron u to neuron v. Writing A(x) allows the connections themselves to depend on the values. A fixed matrix is the special case where they don't. Move the slider to change one neuron's value and see what each kind of network lets that change.</p>
+<label for="att">Second neuron's value <input type="range" id="att" min="-2" max="2" step="0.05" value="1"><output id="attv">1.00</output></label>
+<div class="three" id="kinds"></div>
+<style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);margin-block:14px}.three p{font-size:15px;margin:10px 0 0}@media(max-width:620px){.three{grid-template-columns:minmax(0,1fr)}.three>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.three p{margin:0}}</style>
+</section>
+
+<section id="store"><h2>Storing it and running it</h2>
+<p>The five-neuron network above can be kept as a list of connections or as a full grid. Both give the same answer, and the first hidden neuron shows why: its inbox receives 1 × 1 from the first input and 1 × 2 from the second, which makes 3. Row three of the matrix does exactly that sum.</p>
+<div class="two" style="align-items:start"><div><h3>As a list of messages</h3><pre>edges = [(x1,h1, 1), (x2,h1, 1),
+         (x1,h2, 1), (x2,h2,-1),
+         (h1,y , 2), (h2,y , 1)]
+
+for u, v, w in edges:
+    inbox[v] += w * x[u]
+x = phi(inbox + b)</pre><p class="note">6 stored connections. Best when most pairs are unconnected.</p></div>
+<div><h3>As a matrix</h3><pre>A = [[0, 0, 0, 0, 0],
+     [0, 0, 0, 0, 0],
+     [1, 1, 0, 0, 0],
+     [1,-1, 0, 0, 0],
+     [0, 0, 2, 1, 0]]
+
+x = phi(A @ x + b)
+</pre><p class="note">25 stored numbers, 19 of them zero. Best for hardware, and for asking linear algebra questions.</p></div></div>
+<p>There is a third option, which the rest of the page leans on. When the matrix has a pattern, store the recipe for the pattern and generate the entries.</p>
+</section>
+
+<section id="axis"><h2>MLP and RNN: one river, two axes</h2>
+<p>Unroll a recurrent network over time and it becomes a feedforward network whose layers are moments. The blocks sit in the same place in both matrices. In an MLP every block is different. In an RNN every block is the same one, copied down the diagonal.</p>
+<div class="ctl" id="axtabs"><button data-t="mlp" aria-pressed="true">MLP</button><button data-t="unr" aria-pressed="false">RNN, unrolled</button><button data-t="fold" aria-pressed="false">RNN, folded</button></div>
+<div id="ax" class="net"><div class="two"><figure><svg class="g" role="img" aria-label="Graph of the selected network"></svg></figure><figure><svg class="m" role="img" aria-label="Matrix of the selected network"></svg></figure></div>
+<div class="ctl"><button class="go" data-a="play">Play</button><button data-a="step">Step</button><button data-a="reset">Reset</button></div><p class="read" aria-live="polite"></p></div>
+<p>With W for the recurrent weights and S for the matrix that says "each moment feeds the next", the unrolled network is a grid of copies of W:</p>
+<div class="scroll eq" data-tex="A_{\text{unrolled}}=\underbrace{\begin{bmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{bmatrix}}_{S:\ \text{time passes}}\otimes\;\underbrace{W}_{\text{one step}}\;=\;\begin{bmatrix}0&0&0&0\\W&0&0&0\\0&W&0&0\\0&0&W&0\end{bmatrix}"></div>
+<p>Where the comparison stops: the MLP takes its input once, at the top. The RNN takes a new input at every step, so its outside input b has an entry for each moment.</p>
+</section>
+
+<section id="hop"><h2>Hopfield network: every road runs both ways</h2>
+<p>Connect every neuron to every other with equal weights in both directions, and the matrix becomes its own mirror image. There is no downstream any more. Activity settles instead. The weights are built from three stored pictures, and the network slides toward whichever one is nearest.</p>
+<div class="two"><div><div class="ctl" id="hopp"></div><svg id="hopimg" viewBox="0 0 100 100" role="img" aria-label="Twenty five neurons as a five by five picture; tap to flip" style="max-width:280px;margin-inline:auto"></svg><p class="note" style="text-align:center">Each square is a neuron. Tap squares to damage the picture.</p></div>
+<figure><svg id="hopm" role="img" aria-label="Symmetric Hopfield matrix, twenty five by twenty five"></svg></figure></div>
+<div class="two"><figure><svg id="hopg" role="img" aria-label="Hopfield network as a complete graph on a circle" style="max-width:340px;margin-inline:auto"></svg></figure>
+<figure><svg id="hope" role="img" aria-label="Energy after each update"></svg><figcaption>Energy after each update. With symmetric weights, no self-connections and one neuron updating at a time, it can never rise.</figcaption></figure></div>
+<div class="ctl"><button class="go" id="hplay">Recall</button><button id="hstep">Update one neuron</button><button id="hnoise">Flip 5 at random</button></div><p class="read" id="hread" aria-live="polite"></p>
+<div class="scroll eq" data-tex="A=\frac1N\sum_{k=1}^{3}\underbrace{\boldsymbol\xi^{k}(\boldsymbol\xi^{k})^{\top}}_{\text{stored picture }k}-\underbrace{\tfrac{3}{N}I}_{\text{no self-connection}}\qquad E=-\tfrac12\,\mathbf{x}^{\top}A\,\mathbf{x}"></div>
+<p class="note">N = 25 neurons, each +1 or −1; ξᵏ is the k-th picture written as a column. Damage a picture enough and it can settle on the wrong one.</p>
+</section>
+
+<section id="ring"><h2>Ring attractor: a memory you can point</h2>
+<p>Put the neurons on a circle. Each excites its close neighbors and suppresses the far side. Every row is the row above it, shifted by one. A bump of activity can now sit anywhere on the ring and stay there after the input that placed it is gone, which is how the model holds a direction.</p>
+<div id="rg"><div class="two"><figure><svg id="ringg" role="img" aria-label="Ring of twenty four neurons with a bump of activity" style="max-width:420px;margin-inline:auto"></svg><figcaption style="text-align:center">Tap a neuron to move the bump. Lines show what one neuron sends.</figcaption></figure><figure><svg id="ringm" role="img" aria-label="Circulant ring matrix, twenty four by twenty four"></svg></figure></div>
+<div class="ctl"><button class="go" id="rplay">Pause</button><label for="skew">Lean of the connections <input type="range" id="skew" min="-0.3" max="0.3" step="0.02" value="0"><output id="skewv">0.00</output></label></div><p class="read" id="rread" aria-live="polite"></p></div>
+<div class="scroll eq" data-tex="A_{vu}=\frac1N\Big(\underbrace{-4}_{\text{suppress everyone}}+\underbrace{8\cos(\theta_v-\theta_u-s)}_{\text{favor neighbors, leaning by }s}\Big)"></div>
+<p>Lean the connections to one side and the matrix stops being symmetric. The bump starts to travel. Symmetry holds the memory still, and breaking it makes the memory move.</p><p class="note">N = 24 neurons; θ is each neuron's angle on the ring. Every neuron also receives a small constant input of 0.2, the same everywhere, which keeps the bump alive without telling it where to sit.</p>
+</section>
+
+<section id="cnn"><h2>Convolution: one small pattern, repeated</h2>
+<p>A convolution is a feedforward layer in which every output neuron uses the same nine weights on a different patch. Flatten the image into a column of 36 pixels and the patches turn into stripes: three short runs per row, because a 3 × 3 patch touches three rows of the image.</p>
+<div class="two" style="align-items:start"><div><svg id="cimg" role="img" aria-label="Input image and output maps"></svg><p class="note">Left: the image, tap to draw. Right: the output, one map per filter. Tap an output to see its patch and its matrix row.</p></div>
+<figure><svg id="cm" role="img" aria-label="Convolution matrix"></svg><figcaption>Only the image-to-output block. In the full matrix it sits below the diagonal, as in the MLP.</figcaption></figure></div>
+<div class="ctl" id="cctl"><button class="go" id="cslide">Slide</button><button data-o="pad" aria-pressed="false">Pad the edges</button><button data-o="str" aria-pressed="false">Skip every other patch</button><button data-o="ch">Filters: 1</button></div>
+<h3>Does it reduce dimension?</h3><p class="read" id="cread" aria-live="polite"></p><div id="cbars"></div>
+<style>.br{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:10px;align-items:center;margin-block:5px;font-size:15px}.br i{display:block;height:24px;background:var(--ink);border-radius:3px}.br b{font-weight:600}.br span{display:flex;gap:8px;align-items:center}</style>
+<p class="note" style="margin-top:12px">Rank counts the independent directions of the image that survive the matrix. A nonlinear response can discard more afterward.</p>
+</section>
+
+<section id="family"><h2>One step, different patterns</h2>
+<p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
+<div id="fam"></div>
+<style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
+<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
+<p>LSTMs and transformers are missing on purpose. Their matrix is rewritten at every step, like the third kind at the top of the page, so they need a picture of a changing A.</p>
+<p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="net.js"></script>
+</body></html>
