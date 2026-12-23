@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networks as message passing</title>
-<meta name="claude:search" content="An interactive visual introduction that shows neural networks as message passing on a directed graph. Each network (MLP, RNN, Hopfield, ring attractor, convolution) is drawn as a graph beside its adjacency matrix, and the reader steps, plays and pokes both. Pale ice background with pink and blue weights. Similar to an explorable explanation.">
+<meta name="claude:search" content="An interactive visual introduction that shows neural networks as message passing on a directed graph. Each network (MLP, RNN, Hopfield, ring attractor, convolution, attention, LSTM, linked modules) is drawn as a graph beside its adjacency matrix, and the reader steps, plays and pokes both. Pale ice background with pink and blue weights. Similar to an explorable explanation.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2)}
@@ -26,6 +26,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header>
+<nav class="scroll" aria-label="Sections"><a href="#rule">The rule</a><a href="#axis">MLP and RNN</a><a href="#hop">Hopfield</a><a href="#ring">Ring</a><a href="#cnn">Convolution</a><a href="#family">Patterns</a><a href="#redraw">What survives</a><a href="#change">Changing A</a><a href="#nest">Modules</a></nav>
 <h1>Networks as message passing</h1>
 <p>A neuron collects what its neighbors send, adds it up and responds. Write down who sends to whom, and you have a graph. Write the same thing as a grid of numbers, and you have a matrix. These are two pictures of one object.</p>
 <div id="hero" class="net"><div class="two"><figure><svg class="g" role="img" aria-label="Five neurons: two inputs feed two hidden neurons, which feed one output"></svg></figure><figure><svg class="m" role="img" aria-label="The same network as a five by five matrix"></svg></figure></div>
@@ -106,9 +107,57 @@ x = phi(A @ x + b)
 <p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
 <div id="fam"></div>
 <style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
-<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
-<p>LSTMs and transformers are missing on purpose. Their matrix is rewritten at every step, like the third kind at the top of the page, so they need a picture of a changing A.</p>
+<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. The next section asks what does carry over. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
 <p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
+</section>
+
+<section id="redraw"><h2>What survives a redraw</h2>
+<p>One computation can be drawn many ways, and most of what you can measure on a drawing belongs to the drawing. Take the three-neuron loop from earlier, tap its first neuron once, and listen to its third. Then redraw it and see which measurements hold.</p>
+<div class="ctl" id="rdt"><button data-r="0" aria-pressed="false">Relabel neurons</button><button data-r="1" aria-pressed="false">Flip one sign</button><button data-r="2" aria-pressed="false">Mix the neurons</button><button data-r="3" aria-pressed="true">Unroll in time</button></div>
+<div class="two" style="align-items:start"><figure><svg id="rd0" role="img" aria-label="Original three by three matrix" style="max-width:260px"></svg><figcaption>The original.</figcaption></figure><figure><svg id="rd1" role="img" aria-label="Redrawn matrix" style="max-width:260px"></svg><figcaption id="rdc"></figcaption></figure></div>
+<table id="rdtab"></table>
+<div class="two" style="align-items:start"><figure><svg id="rde" role="img" aria-label="Echo at the third neuron after each step, original and redrawn"></svg><figcaption>What the third neuron says at each step after the tap, with the tanh response. Bars: original. Dots: redrawn.</figcaption></figure>
+<figure><div class="two" style="gap:14px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))"><svg id="tr0" role="img" aria-label="Input tree in the original"></svg><svg id="tr1" role="img" aria-label="Input tree in the redrawing"></svg></div><figcaption>The third neuron's input tree: who it hears from, who they heard from, and so on. Left: original. Right: redrawn.</figcaption></figure></div>
+<h3>So are these topological invariants?</h3>
+<p>Not the usual ones. The basic topological fact about a graph is how many loops it has, and unrolling destroys every directed loop. What survives is the <strong>sum over paths</strong>. Each step multiplies by A once, so the echo after k steps adds up every path of length k from the tapped neuron to the listening one:</p>
+<div class="scroll eq" data-tex="\begin{gathered}y_k\;=\;\underbrace{\mathbf c^{\top}}_{\text{listen here}}\;\underbrace{A^{k}}_{k\text{ steps}}\;\underbrace{\mathbf b}_{\text{tap here}}\\[10pt] =\sum_{\substack{\text{paths of length }k\\ \mathbf b\,\to\,\mathbf c}}\;\underbrace{w_1w_2\cdots w_k}_{\text{weights along the path}}\end{gathered}"></div>
+<p>Topology does come back in a different place. Unrolling is a <strong>covering</strong>, like a staircase over a circle: walk once around the loop below and you climb one floor above. The loop isn't lost. It has become a symmetry, because every floor looks like the next one.</p>
+<p>With a nonlinear response the sum of paths is no longer enough, which is why mixing the neurons fails above even though its eigenvalues match. The stricter invariant is the input tree. Two drawings whose neurons have the same weighted input trees give every neuron the same messages when they start alike, whatever the response is. A sign flip changes signs in the tree too, and passes only because tanh treats positive and negative alike.</p>
+</section>
+
+<section id="change"><h2>Connections that change</h2>
+<p>So far the weights stayed put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\mathbf x_k=A\,A\cdots A\,\mathbf x_0=A^{k}\mathbf x_0}_{\text{fixed: one pattern decides the long run}}\\[10pt] \underbrace{\mathbf x_k=A_k\cdots A_2\,A_1\,\mathbf x_0,\quad A_t=A(\mathbf x_{t-1})}_{\text{changing: the order and the history matter}}\end{gathered}"></div>
+<h3>Attention: whoever is alike, connects</h3>
+<p>Each token is an arrow. At every step it listens to the arrows pointing its way, turns toward what it hears, and the connections are then worked out again. Drag a token and the matrix answers at once.</p>
+<div id="at"><div class="two"><figure><svg id="atg" role="img" aria-label="Six tokens on a circle, joined by attention" style="max-width:380px;margin-inline:auto;touch-action:none"></svg></figure><figure><svg id="atm" role="img" aria-label="Current attention matrix" style="max-width:380px"></svg></figure></div>
+<div class="ctl"><button class="go" id="atp">Play</button><button id="ats">Step</button><button id="atr">Reset</button><button id="atf" aria-pressed="false">Freeze the connections</button></div>
+<p class="read" id="atx" aria-live="polite"></p>
+<div class="film" id="film"></div></div>
+<style>.film{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.film div{font-size:13px;color:var(--mute);text-align:center}@media(max-width:620px){.film{grid-template-columns:repeat(4,minmax(0,1fr))}}nav{display:flex;gap:18px;margin-bottom:18px!important;font-size:15px;padding-block:6px}nav a{flex:none}</style>
+<div class="scroll eq" data-tex="A_{vu}=\frac{\overbrace{e^{\,5\,\mathbf x_v\cdot\,\mathbf x_u}}^{\text{how alike are }v\text{ and }u}}{\underbrace{\textstyle\sum_{j}e^{\,5\,\mathbf x_v\cdot\,\mathbf x_j}}_{\text{so each row sums to 1}}}"></div>
+<p class="note">Here xᵥ is token v's arrow, and v listens to u. This is bare attention: one head, no learned weights. A trained transformer first passes tokens through learned query, key and value matrices, with a new set in each layer.</p>
+<h3 style="margin-top:34px">LSTM: a thread with valves</h3>
+<p>An LSTM keeps one connection that is meant to last, from each memory cell to itself one moment later. Gates set its strength at every step. Something arrives at every moment below. Moments without a label are ignored. Tap one to let it in, and again to wipe the memory.</p>
+<svg id="ls" role="img" style="max-width:760px" aria-label="Twelve moments of an LSTM memory thread above a plain recurrent thread"></svg>
+<p class="read" id="lsx" aria-live="polite"></p>
+<div class="three" id="lsm"></div>
+<div class="scroll eq" data-tex="\begin{gathered}c_t=\big[\;\underbrace{f_t}_{\text{keep}}\;\;\;\underbrace{i_t}_{\text{let in}}\;\big]\begin{bmatrix}c_{t-1}\\ v_t\end{bmatrix}\\[10pt] m_{t\leftarrow s}=\underbrace{f_t\,f_{t-1}\cdots f_{s+1}}_{\text{the thread}}\;i_s\end{gathered}"></div>
+<p>This is the path sum again, with one path. Each entry of "all paths" multiplies the valves between two moments. In the plain RNN the product shrinks by the same factor every step, so everything fades. In the LSTM the valves stay near 1 until something arrives that should replace the memory.</p>
+<p class="note">c is the memory cell and v the arriving value. The last line, m, is how much of moment s is still in memory at moment t. The gates here are computed from a "let in / ignore / wipe" tag on the input. A trained LSTM works them out from the input and its own previous output, and passes the new value through a tanh first.</p>
+</section>
+
+<section id="nest"><h2>Networks inside networks</h2>
+<p>Put several networks in one matrix and each gets a block on the diagonal. The blocks off the diagonal are the cables between them. This one has four modules of 16 neurons: a cue, a ring memory, and two shifters that copy the memory and send it back one way or the other.</p>
+<div class="ctl" id="nz"><button data-z="0" aria-pressed="false">See modules</button><button data-z="1" aria-pressed="true">See neurons</button></div>
+<div id="ne"><div class="two"><figure><svg id="neg" role="img" aria-label="Four interconnected modules"></svg><figcaption style="text-align:center">Tap a spot on the memory ring to place the bump.</figcaption></figure><figure><svg id="nem" role="img" aria-label="Block matrix of the four modules"></svg><figcaption>Tap a colored block to cut that cable or restore it.</figcaption></figure></div>
+<div class="ctl" id="nt"><button data-d="-1" aria-pressed="false">Turn left</button><button data-d="0" aria-pressed="true">Hold</button><button data-d="1" aria-pressed="false">Turn right</button><button id="nfix">Restore cables</button></div>
+<p class="read" id="nex" aria-live="polite"></p></div>
+<div class="scroll eq" data-tex="A=\begin{bmatrix}0&0&0&0\\[4pt] \underbrace{I}_{\text{cue}}&\underbrace{R}_{\text{ring}}&\underbrace{S_{-}}_{\text{left}}&\underbrace{S_{+}}_{\text{right}}\\[14pt] 0&I&0&0\\[4pt] 0&\underbrace{I}_{\text{to shifters}}&0&0\end{bmatrix}"></div>
+<p>I copies each neuron to its partner. R is the ring matrix from before. S₋ and S₊ send a bump back two neurons to the left or the right. In the ring section, moving the bump took a rewrite of the weights. Here no weight changes: an input wakes one shifter, and the combination does something none of the four modules can do alone. The fly's heading system appears to work in a similar way.</p>
+<p>The matrix reads at two zoom levels. From far away it is a 4 × 4 network whose nodes are whole modules. Up close, every block has its own pattern. All of the blocks here are shifted copies of one row, so the linear algebra nests as well: the 64 eigenvalues of the full matrix come from sixteen separate 4 × 4 matrices, one for each frequency around the ring.</p>
+<p>From the far view, a node holds 16 numbers and a connection holds a matrix. That is the kind of object a sheaf network works with.</p>
+<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.1073/pnas.1914628117">Morone and colleagues 2020</a> (input trees in biological networks), <a href="https://doi.org/10.1016/S0012-365X%2800%2900455-6">Boldi and Vigna 2002</a> (graph fibrations, the theory behind input trees), <a href="https://arxiv.org/abs/2305.05465">Geshkovski and colleagues 2023</a> (tokens clustering under attention), <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber 1997</a> (LSTM), <a href="https://doi.org/10.1162/089976600300015015">Gers and colleagues 2000</a> (the forget gate), <a href="https://doi.org/10.7554/eLife.23496">Turner-Evans and colleagues 2017</a> (the fly's heading circuit).</p>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="net.js"></script>
