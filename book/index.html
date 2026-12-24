@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networks as message passing</title>
-<meta name="claude:search" content="An interactive book in five chapters about neural networks as message passing on a graph: the question, the atom, joining, structures and composites. The reader steps small networks, divides them into irreducible blocks, builds polymers from four monomers, grows a block and its boundary, and sees each network as a graph beside its matrix. Pale ice background with pink and blue weights. Similar to an explorable textbook.">
+<meta name="claude:search" content="An interactive book in seven chapters about neural networks as message passing on a graph: the question, the atom, the monomer, joining, cables, known networks and composites. The reader divides wirings into monomers, builds an MLP, CNN, RNN, LSTM and Hopfield network one listener at a time, and walks through a 63-neuron transformer as a graph beside its matrix. Pale ice background with pink, blue, yellow and purple. Similar to an explorable textbook.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--blk:light-dark(#f5a800,#ffbf3f);--blki:#06222e}
@@ -30,13 +30,13 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px
 .read+h3{margin-top:28px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="bar"><strong>Networks as message passing</strong><nav id="toc" class="scroll" aria-label="Chapters"><a href="#question">1. The question</a><a href="#atom">2. The atom</a><a href="#joining">3. Joining</a><a href="#structures">4. Structures</a><a href="#composites">5. Composites</a></nav></div>
+<div class="bar"><strong>Networks as message passing</strong><nav id="toc" class="scroll" aria-label="Chapters"><a href="#question">1. The question</a><a href="#atom">2. The atom</a><a href="#monomer">3. Monomer</a><a href="#joining">4. Joining</a><a href="#cables">5. Cables</a><a href="#structures">6. Networks</a><a href="#composites">7. Composites</a></nav></div>
 <main class="chap" id="question">
 <header class="op"><p class="cn">Chapter 1</p><h1>One language for networks</h1><p class="ld">Every network in this book is the same kind of object: neurons sending weighted messages. This chapter sets up that view and the rules for using it.</p></header>
 <section id="problem"><h2>The problem</h2>
 <p>An MLP, a Hopfield network and a transformer are usually taught with different diagrams, different words and different math. Yet each one is a set of simple units passing weighted signals to one another. If it is the same object every time, one language should be enough to describe them all, and the differences between them should show up as patterns in that object.</p>
 <p>That most architectures can be written as message passing on a graph is not new. <a href="https://arxiv.org/abs/2104.13478">Bronstein and colleagues 2021</a> say so directly. This book starts from there and asks what comes next:</p>
-<ol class="rl"><li><strong>What is the smallest piece,</strong> and what can it do? (Chapter 2)</li><li><strong>How do pieces join,</strong> and what keeps them separate once they have? (Chapter 3)</li><li><strong>What patterns appear</strong> when familiar networks are drawn with those pieces? (Chapter 4)</li><li><strong>What happens when patterns are joined</strong> into larger ones? (Chapter 5)</li></ol>
+<ol class="rl"><li><strong>What are the parts,</strong> and what can each one do? (Chapter 2)</li><li><strong>What is the smallest whole,</strong> the group that can't be divided? (Chapter 3)</li><li><strong>How do wholes join,</strong> and through what kind of cable? (Chapters 4 and 5)</li><li><strong>How are familiar networks built</strong> from them? (Chapter 6)</li><li><strong>What happens when networks are joined</strong> into larger ones? (Chapter 7)</li></ol>
 <p>It doesn't set out to test hypotheses. It looks for patterns clear enough to be worth testing later.</p>
 </section>
 
@@ -226,33 +226,72 @@ x = phi(A @ x + b)
 <ul><li>Is a switch truly an atom, or a listener with a squaring response?</li><li>"Linked" is all or nothing here. How should a very faint link count?</li><li>When a switch is half open, where is the boundary?</li></ul>
 <p>One more question gets its own chapter: once two blocks are bound, what keeps them two?</p>
 </section>
-<div class="pn"><a href="#question">Back to Chapter 1</a><a class="fw" href="#joining">Next: How do blocks join?</a></div>
+<div class="pn"><a href="#question">Back to Chapter 1</a><a class="fw" href="#monomer">Next: What is a monomer?</a></div>
+</main>
+
+<main class="chap" id="monomer">
+<header class="op"><p class="cn">Chapter 3</p><h1>What is a monomer?</h1><p class="ld">Chemists build enormous molecules from a short list of small ones. This chapter looks for the short list.</p></header>
+<section id="kit"><h2>From atoms to polymers</h2>
+<p>Borrow three words from chemistry. A neuron plays the part of an <strong>atom</strong>. A <strong>monomer</strong> is a group of neurons that can't be divided, even when it is taken out of its network and looked at alone. A <strong>polymer</strong> is monomers joined together, and so are most familiar networks.</p>
+<div class="three" id="kits"></div>
+<p>"Looked at alone" matters. Inside a network, two neurons can seem inseparable only because something further on listens to both. Take them out, and if nothing holds them together, they were never one piece.</p>
+</section>
+
+
+<section id="four"><h2>Four elementary monomers</h2>
+<p>Every neuron that listens is the center of its own small group: itself and everyone it hears. What can that group be? Ask three questions about the listener.</p>
+<div class="four" id="monos"></div>
+<style>:root{--swi:light-dark(#6b3fd1,#b99cff)}.read{margin-bottom:22px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,32px);margin-block:14px}.four p{font-size:15px;margin:8px 0 0}@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<div class="scroll"><table><thead><tr><th>Question</th><th>If not</th><th>If so</th></tr></thead><tbody>
+<tr><td>Does it hear more than one neuron?</td><td>Relay</td><td>Mixer</td></tr>
+<tr><td>Does it hear itself?</td><td>It only passes things on</td><td>Keeper</td></tr>
+<tr><td>Can another neuron change what it hears?</td><td>Its wires are fixed</td><td>Switch</td></tr></tbody></table></div>
+<p style="margin-top:14px">The answers combine. The memory cell of an LSTM hears itself through a wire that another neuron controls, so it is a keeper and a switch at once. No listener falls outside these questions, which is the case for stopping at four.</p>
+<p>The switch is the odd one out. The other three can be read off a directed graph. A switch is a wire that ends on another wire, and an ordinary graph has no way to draw that. It comes from letting A depend on the values.</p>
+<p class="note">A bent response isn't a fifth monomer. It is something any of the four can carry, much as a side group hangs from a molecule. The list could even be shorter: a relay is a mixer that hears one neuron, and a keeper unrolled in time is a chain of relays.</p>
+</section>
+
+
+<section id="zoo"><h2>What about larger monomers?</h2>
+<p>There are many. Here is every loop-free monomer of up to four neurons. The colored neuron is the last listener.</p>
+<div id="zoos"></div>
+<style>#zoos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 18px;margin-block:14px 18px}#zoos p{font-size:14px;margin:4px 0 0;line-height:1.35}#zoos .on p{font-weight:600}#zoos .on svg{background:var(--soft);border-radius:8px}</style>
+<p>They multiply fast. There are 31 with five neurons, 302 with six and 5,984 with seven. But look at what they share: <strong>one listener hears everyone else.</strong> That is true of every loop-free monomer, whatever its size.</p>
+<h3>Why it has to be so</h3>
+<p>With no loops, some neuron comes last and sends to nobody in the group. The only way to be linked to it is to send to it. A monomer needs every pair linked, so everyone sends to the last one.</p>
+<p>So a large loop-free monomer is a mixer whose senders also talk among themselves. The four cover it: the mixer holds it together, and the extra wires inside are relays and mixers of their own.</p>
+<h3>What makes one elementary</h3>
+<p>In the shaded drawings, every wire is needed. Remove any one and the monomer falls apart. In the others, some wires could go and it would still be whole. That gives the word a test: <strong>a monomer is elementary when it has nothing to spare.</strong> Among loop-free monomers there is exactly one at each size, the plain mixer, and at size two it is the relay.</p>
+<p class="note">All wirings of two to five neurons were checked by computer. The counts for six and seven follow from the rule above: one listener, plus any loop-free wiring of the rest (<a href="https://oeis.org/A003087">sequence A003087</a>).</p>
+<h3>And with loops?</h3>
+<p>Loops allow others with nothing to spare: one with three neurons, three with four and sixteen with five.</p>
+<div class="four" id="zool"></div>
+<p>They are real, but they depend on the drawing. Unroll the loop in time, as in Chapter 1, and each comes apart into relays and mixers. By the second ground rule they are a fact about a settled network, not about the pieces it is built from. That is the reason to leave them off the list, and it is worth coming back to.</p>
+</section>
+
+
+<section id="monosofar"><h2>The monomer, so far</h2>
+<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li></ul>
+<h3>Still open</h3>
+<ul><li>Is the ring of three a fifth elementary monomer, or a keeper made of three neurons?</li><li>What is the smallest monomer with a switch in it, once the controlling neuron is counted?</li></ul>
+</section>
+
+<div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#joining">Next: How do monomers join?</a></div>
 </main>
 
 <main class="chap" id="joining">
-<header class="op"><p class="cn">Chapter 3</p><h1>How do blocks join?</h1><p class="ld">Chemists build enormous molecules from a short list of small ones. This chapter borrows their method: name the small pieces, find the ways they connect, and see what changes as they grow.</p></header>
-<section id="kit"><h2>From atoms to polymers</h2>
-<p>A neuron plays the part of an atom. One listener with everyone it hears plays the part of a <strong>monomer</strong>, a small molecule that can link to others. Link many and you have a <strong>polymer</strong>, which is what every familiar network turns out to be.</p>
-<div class="three" id="kits"></div>
-<h3>Four monomers to start with</h3>
-<p>Every neuron that listens is the center of exactly one monomer, so a network has as many monomers as listeners. They differ in what the listener hears.</p>
-<div class="four" id="monos"></div>
-<style>#joining .read{margin-bottom:22px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,32px);margin-block:14px}.four p{font-size:15px;margin:8px 0 0}@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-<p>With a straight-line response, the relay is the only one of the four that never loses anything. A bent response isn't a fifth monomer. It works more like a side group in chemistry, something any of the four can carry.</p>
-<p class="note">A working set, chosen because known networks can be built from it. It isn't proved to be the smallest one.</p>
-</section>
-
+<header class="op"><p class="cn">Chapter 4</p><h1>How do monomers join?</h1><p class="ld">Find the ways monomers connect, then see what stays separate, what fuses, and what the whole owes to its parts.</p></header>
 <section id="joints"><h2>Two ways to join</h2>
-<p>Monomers join by sharing a neuron. Since no two monomers have the same listener, there are only two ways to do it.</p>
+<p>Monomers join by sharing a neuron. Take the simplest kind, one listener and its senders. No two of those have the same listener, so there are only two ways to join them.</p>
 <div class="three" id="jts"></div>
 <p>A joint uses up a neuron. Two relays have four neurons apart and three once they're joined. Chemists see something similar when a peptide bond forms and a water molecule leaves, which is why a joined amino acid is called a residue.</p>
 <h3>Four shapes a polymer can take</h3>
-<p>Choose a shape and add monomers. Each shaded area is one irreducible block.</p>
+<p>Choose a shape and add listeners. Each shaded area is one monomer.</p>
 <div class="ctl" id="shb"><button data-w="straight">Straight</button><button data-w="branched">Branched</button><button data-w="ring">Ring</button><button data-w="cross">Cross-linked</button></div>
-<label for="shn">Monomers <input type="range" id="shn" min="2" max="9" step="1" value="6"><output id="shv">6</output></label>
-<svg id="shg" role="img" aria-label="The chosen polymer with its irreducible blocks shaded" style="max-width:620px;margin-inline:auto"></svg>
+<label for="shn">Listeners <input type="range" id="shn" min="2" max="9" step="1" value="6"><output id="shv">6</output></label>
+<svg id="shg" role="img" aria-label="The chosen polymer with its monomers shaded" style="max-width:620px;margin-inline:auto"></svg>
 <p class="read" id="shx" aria-live="polite"></p>
-<p>This separates two words that Chapter 2 let run together. A monomer is <strong>elementary</strong>: it is what you build with. A block is <strong>irreducible</strong> when it can't be divided. Joining enough monomers can fuse them, so an irreducible block may be large and made of many monomers. An MLP with four layers of three has nine monomers but only five irreducible blocks.</p>
+<p>In the first two shapes, every listener stays a separate monomer. A ring of four or more can still be divided too, though it has no loose end. Link everyone to everyone and the listeners <strong>fuse</strong>: nine of them make one large monomer, and nothing smaller inside it can be explained alone.</p>
 </section>
 
 <section id="apart"><h2>Bound, but still separate</h2>
@@ -294,46 +333,62 @@ x = phi(A @ x + b)
 </section>
 
 <section id="laws"><h2>What the whole is made of</h2>
-<p>Chemistry is useful because properties of a large molecule can often be worked out from its parts. Two quantities behave that way here. The first always does. The second has an exception, and the exception is the interesting part.</p>
+<p>A polymer should be explainable from its monomers. Is that so here? For any network without loops, yes, and exactly.</p>
 <h3>Mismatch adds up, always</h3>
 <p>The energy from Chapter 2 is a sum with one term for each neuron: half the squared gap between its value and what it hears. Move one neuron and see which terms change.</p>
 <label for="eh">Value of h1 <input type="range" id="eh" min="-1" max="3" step="0.1" value="0.5"><output id="ehv"></output></label>
 <div class="two"><figure><svg id="eg" role="img" aria-label="Five neurons with their values"></svg></figure><figure><svg id="eb" role="img" aria-label="Energy of each neuron and the total"></svg></figure></div>
 <p class="read" id="ex" aria-live="polite"></p>
-<div class="scroll eq" data-tex="\begin{gathered}E=\sum_{v}\underbrace{\tfrac12\Big(x_v-\sum_u A_{vu}x_u\Big)^{2}}_{\text{monomer }v\text{ alone}}\\[10pt] p(\mathbf x)\propto e^{-E}\end{gathered}"></div>
-<p>Each term involves one monomer and nothing else. This is why the comparison with chemistry goes deeper than a shared vocabulary: both describe a large system by adding up local energies, and in both, low-energy arrangements are the likely ones.</p>
-<h3>Information adds up, unless a ring closes</h3>
-<p>To count what a polymer holds, add up its irreducible blocks and take away what they share, so that nothing is counted twice:</p>
-<div class="scroll eq" data-tex="H(\text{whole})=\underbrace{\sum_{\text{blocks}}H}_{\text{every block}}-\underbrace{\sum_{\text{overlaps}}H}_{\text{counted twice}}"></div>
-<p>For straight and branched polymers this is exact. It is exact for the MLP as well. Close a ring of four or more and it fails, because each neuron now depends on itself all the way around, and no single block can see that.</p>
-<p>What matters is a ring of overlaps, not a loop of wire. A convolution has no loops, yet its patches overlap in rings, so its count is off too. A fully cross-linked network has plenty of loops, but it is one block, so there is nothing to miscount.</p>
+<div class="scroll eq" data-tex="\begin{gathered}E=\sum_{v}\underbrace{\tfrac12\Big(x_v-\sum_u A_{vu}x_u\Big)^{2}}_{\text{listener }v\text{ alone}}\\[10pt] p(\mathbf x)\propto e^{-E}\end{gathered}"></div>
+<p>Each term involves one listener and its senders. Chemistry works the same way: a large system is described by adding up local energies, and low-energy arrangements are the likely ones.</p>
+<h3>Behavior adds up, unless a loop closes</h3>
+<p>Without loops, the behavior of the whole is the behavior of each listener given its senders, multiplied together. Counted in bits, each monomer contributes what it holds beyond what its senders already told it:</p>
+<div class="scroll eq" data-tex="\begin{gathered}p(\mathbf x)=\prod_v\underbrace{p(x_v\mid \text{its senders})}_{\text{one listener's behavior}}\\[12pt] H(\text{whole})=\\[4pt] \sum_{v}\Big[\underbrace{H(\text{group }v)}_{\text{listener and senders}}-\underbrace{H(\text{senders})}_{\text{already counted}}\Big]\end{gathered}"></div>
+<p>This holds for a chain, a tree, an MLP and a convolution. Close a loop of four or more and it fails, because each neuron now depends on itself all the way around and no single monomer can see that.</p>
 <label for="sw2">Wire strength <input type="range" id="sw2" min="0.3" max="0.9" step="0.05" value="0.8"><output id="sw2v">0.80</output></label>
 <svg id="sg" role="img" aria-label="How far off the count is for rings of 4 to 12 neurons" style="max-width:640px"></svg>
 <p class="read" id="sgx" aria-live="polite"></p>
-<p>Small rings are furthest from the sum of their parts, loosely like the strain in a small chemical ring. <strong>So this is where to look for behavior that belongs to the whole: in closed rings.</strong> Chapter 2 reached the same place from another direction, when overlaps closed a circle and became memory.</p>
-<p class="note">The error is in bits. Rings of three are left out because they are a single block. The exact cases are known as decomposable graphical models. <a href="https://arxiv.org/abs/1309.2593">This paper on submodular functions</a> covers how their entropy splits (section 3; not read in full).</p>
+<p>So there are three cases, not two:</p>
+<ul><li><strong>A monomer</strong> can't be divided. It has to be explained all at once.</li><li><strong>A loop-free polymer</strong> can be divided, and its parts explain it.</li><li><strong>A ring polymer</strong> can be divided, and its parts still don't explain it. Something belongs only to the whole.</li></ul>
+<p>Small rings are furthest from the sum of their parts, loosely like the strain in a small chemical ring. Unroll the ring in time and the sum becomes exact again, with the missing piece showing up as history.</p>
+<p class="note">H is uncertainty in bits, and an input neuron counts as a listener with no senders. The product is the standard rule for a <a href="https://doi.org/10.1016/C2009-0-27609-4">Bayesian network</a> (Pearl 1988, not read in full). Checked on 500 random loop-free networks and on the 52-neuron convolution, with straight-line responses and noise at every neuron. Rings of three are left out because they are a single monomer.</p>
 </section>
 
+
 <section id="breaks"><h2>Where the comparison breaks</h2>
-<ul><li><strong>No limit on bonds.</strong> Carbon forms four. A neuron can take any number of wires, so nothing in the drawing says how large a monomer may be. The nearest thing to a limit is that a listener still has only one number to say, however many it hears.</li><li><strong>Wires point one way.</strong> A chemical bond is mutual. Some polymers do have a direction, as DNA and proteins have, and that is the better comparison.</li><li><strong>No fixed alphabet.</strong> Proteins draw on about twenty amino acids. Weights vary continuously, so every monomer can differ slightly from every other. Sharing weights is what creates an alphabet, and a convolution uses just one letter per filter.</li><li><strong>Something else decides what forms.</strong> Molecules form because of energy and chance. A network's shape is chosen by a designer or by learning.</li></ul>
+<ul><li><strong>No valence.</strong> Carbon forms four bonds. A neuron can take any number of wires, and that is why there are so many large monomers. Chapter 5 looks at what is limited instead: how much a joint can carry.</li><li><strong>Wires point one way.</strong> A chemical bond is mutual. Some polymers do have a direction, as DNA and proteins have, and that is the better comparison.</li><li><strong>No fixed alphabet.</strong> Proteins draw on about twenty amino acids. Weights vary continuously, so every monomer can differ slightly from every other. Sharing weights is what creates an alphabet, and a convolution uses just one letter per filter.</li><li><strong>Something else decides what forms.</strong> Molecules form because of energy and chance. A network's shape is chosen by a designer or by learning.</li></ul>
 </section>
 
 <section id="joined"><h2>Joining, so far</h2>
-<ul><li><strong>A monomer</strong> is one listener and everyone it hears. A network has one for each listener.</li><li><strong>There are two joints:</strong> listener to sender, and a shared sender.</li><li><strong>Elementary and irreducible are different.</strong> Cross-linking fuses many monomers into one block.</li><li><strong>Blocks stay separate</strong> because their boundary hides something.</li><li><strong>Blocks become more separate as they grow,</strong> if the boundary grows more slowly than the inside.</li><li><strong>The whole is the sum of its parts</strong> until a ring closes.</li></ul>
+<ul><li><strong>There are two joints:</strong> listener to sender, and a shared sender.</li><li><strong>Cross-linking fuses</strong> many listeners into one monomer.</li><li><strong>Blocks stay separate</strong> because their boundary hides something.</li><li><strong>Blocks become more separate as they grow,</strong> if the boundary grows more slowly than the inside.</li><li><strong>A polymer is the sum of its monomers</strong> until a loop closes.</li></ul>
 <h3>Still open</h3>
-<ul><li>What takes the place of valence? Something should limit how many senders a useful monomer has.</li><li>Does a switch join monomers in a third way, since it acts on a wire and not on a neuron?</li><li>Proteins fold: parts far apart along the chain end up side by side. Is a skip connection a fold?</li></ul>
+<ul><li>Does a switch join monomers in a third way, since it acts on a wire and not on a neuron?</li><li>Proteins fold: parts far apart along the chain end up side by side. Is a skip connection a fold?</li></ul>
 </section>
-<div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#structures">Next: What do structures look like?</a></div>
+<div class="pn"><a href="#monomer">Back to Chapter 3</a><a class="fw" href="#cables">Next: What runs between groups?</a></div>
 </main>
 
-<main class="chap" id="structures">
-<header class="op"><p class="cn">Chapter 4</p><h1>What do structures look like?</h1><p class="ld">Familiar networks, read as polymers built from the monomers of Chapter 3. The step never changes. Only the pattern does.</p></header>
+<main class="chap" id="cables">
+<header class="op"><p class="cn">Chapter 5</p><h1>What runs between groups?</h1><p class="ld">When whole groups of neurons connect, the weights between them form a matrix. Call it a cable. Its pattern decides what gets through and what the network can do.</p></header>
 <section id="parts"><h2>Wirings and cables</h2>
-<p>Two choices describe how groups of neurons join. The <strong>wiring</strong> says which groups connect. The <strong>cable</strong> says what the matrix between two groups looks like. Known networks are pairs of the two, and an empty pair is a question.</p>
+<p>Two choices describe how groups of neurons join. The <strong>wiring</strong> says which groups connect. The <strong>cable</strong> says what the matrix between two groups looks like. Known networks are pairs of the two, and an empty pair is a question. Chapter 6 builds the networks themselves.</p>
 <div id="wir"></div>
 <style>#wir>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(12px,3vw,30px);align-items:center;padding-block:16px;border-top:1.5px solid var(--ink)}#wir h3{margin:0}#wir p{margin:0 0 10px;font-size:15px}.ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.ch div{font-size:14px;line-height:1.3}.ch svg{max-width:72px;margin-bottom:6px}.ch b{display:block}.ch .no{color:var(--mute)}@media(max-width:620px){#wir>div{grid-template-columns:84px minmax(0,1fr)}#wir>div>.ch{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <p class="note">Placements are this page's own reading. "Open" means not placed yet, not that nobody has built one. Cables overlap: the ring attractor is both shifted and mirrored, and a Hopfield network is mirrored and, apart from its diagonal, low-rank. So treat a cable type as a property to check, not a box to sort into. Low-rank recurrent networks: <a href="https://doi.org/10.1016/j.neuron.2018.07.003">Mastrogiuseppe and Ostojic 2018</a>.</p>
 </section>
+
+<section id="through"><h2>How much gets through?</h2>
+<p>A chemist would ask about valence: how many bonds can this piece form? A neuron has no such limit, since it can take any number of wires. What is limited is how much news a joint can carry, and that belongs to the cable, not to the monomer.</p>
+<p>Here is a direct test. Four neurons send, some neurons listen, and the last column is the best reconstruction of what was sent using only what was heard.</p>
+<div class="ctl" id="thb"><button data-c="copy">Copy</button><button data-c="shifted">Shifted</button><button data-c="mirrored">Mirrored</button><button data-c="low-rank">Low-rank</button><button data-c="dense">Dense</button></div>
+<label for="thn">Listeners <input type="range" id="thn" min="1" max="4" step="1" value="4"><output id="thv">4</output></label>
+<div class="two"><figure><svg id="thg" role="img" aria-label="Four senders, the listeners, and the reconstruction"></svg></figure><figure><svg id="thm" role="img" aria-label="The cable as a matrix" style="max-width:240px;margin-inline:auto"></svg><figcaption style="text-align:center">The cable: one row for each listener.</figcaption></figure></div>
+<p class="read" id="thx" aria-live="polite"></p>
+<p>One listener can say one number, however many neurons it hears. So information can be divided among several listeners and put back together, as long as there are at least as many <em>different</em> mixes as there were independent numbers. The count of different mixes is the cable's <strong>rank</strong>:</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\operatorname{rank}(A_{\text{cable}})}_{\text{independent numbers that cross}}\\[6pt] \le\;\min\big(\underbrace{m}_{\text{listeners}},\;\underbrace{n}_{\text{senders}}\big)\end{gathered}"></div>
+<p>This replaces valence with something softer. It isn't a fixed number attached to a neuron. It is a ceiling on each joint, and the pattern of the cable decides how close the joint comes to it.</p>
+<p class="note">Straight-line responses, no noise. With noise, mixes that are nearly alike also lose, so the ceiling is approached gradually.</p>
+</section>
+
 
 <section id="axis"><h2>MLP and RNN: one river, two axes</h2>
 <p>Unroll a recurrent network over time and it becomes a feedforward network whose layers are moments. The blocks sit in the same place in both matrices. In an MLP every block is different. In an RNN every block is the same one, copied down the diagonal.</p>
@@ -374,8 +429,42 @@ x = phi(A @ x + b)
 <p>Lean the connections to one side and the matrix stops being symmetric. The bump starts to travel. Symmetry holds the memory still, and breaking it makes the memory move.</p><p class="note">N = 24 neurons; θ is each neuron's angle on the ring. Every neuron also receives a small constant input of 0.2, the same everywhere, which keeps the bump alive without telling it where to sit.</p>
 </section>
 
+<section id="family"><h2>The patterns side by side</h2>
+<p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
+<div id="fam"></div>
+<style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
+<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. Chapter 1 shows what does carry over. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
+<p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
+</section>
+<div class="pn"><a href="#joining">Back to Chapter 4</a><a class="fw" href="#structures">Next: How are known networks built?</a></div>
+</main>
+
+<main class="chap" id="structures">
+<header class="op"><p class="cn">Chapter 6</p><h1>How are known networks built?</h1><p class="ld">The same four elementary monomers, put together in different ways, up to a small transformer.</p></header>
+<section id="build"><h2>Built from monomers</h2>
+<p>Choose a network and add its listeners one at a time. The color shows what each one does, and a listener that does several things has several colors.</p>
+<div class="ctl" id="bdb"><button data-n="mlp">MLP</button><button data-n="conv">Convolution</button><button data-n="res">Residual</button><button data-n="rnn">RNN</button><button data-n="lstm">LSTM</button><button data-n="hop">Hopfield</button></div>
+<label for="bdn">Listeners built <input type="range" id="bdn" min="1" max="6" step="1" value="6"><output id="bdv">6</output></label>
+<svg id="bdg" role="img" aria-label="The network so far, each listener colored by its elementary monomers" style="max-width:640px;margin-inline:auto"></svg>
+<p class="note key" style="display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;max-width:none"><span><span class="k" style="background:var(--neg)"></span>relay</span><span><span class="k" style="background:var(--pos)"></span>mixer</span><span><span class="k" style="background:var(--blk)"></span>keeper</span><span><span class="k" style="background:var(--swi)"></span>switch</span><span><span class="k" style="background:var(--pane);border:1.5px solid var(--ink)"></span>input</span></p>
+<p class="read" id="bdx" aria-live="polite"></p>
+<h3>The recipes</h3>
+<div class="scroll"><table><thead><tr><th>Network</th><th>Listeners</th><th>Monomers</th><th style="min-width:190px">Made of</th></tr></thead><tbody>
+<tr><td><strong>MLP,</strong> four layers of three</td><td>9</td><td>9</td><td>Mixers, all different</td></tr>
+<tr><td><strong>Convolution,</strong> 6 × 6 image, 3 × 3 filter</td><td>16</td><td>16</td><td>One mixer, repeated</td></tr>
+<tr><td><strong>Residual block,</strong> 2-3-2</td><td>5</td><td>5</td><td>Mixers, two of them with an extra wire of strength 1</td></tr>
+<tr><td><strong>LSTM,</strong> one cell</td><td>6</td><td>6</td><td>Four mixers, a keeper with switches, a relay with a switch</td></tr>
+<tr><td><strong>RNN,</strong> 2-3-1</td><td>4</td><td>2</td><td>Three mixers that are also keepers, fused, then one mixer</td></tr>
+<tr><td><strong>Ring attractor</strong></td><td>24</td><td>1</td><td>One mixer that is also a keeper, repeated and fused</td></tr>
+<tr><td><strong>Hopfield</strong></td><td>25</td><td>1</td><td>Mixers, fused</td></tr></tbody></table></div>
+<p style="margin-top:14px">Two patterns stand out.</p>
+<ul><li><strong>Fusing is a sign of memory.</strong> Wherever there are fewer monomers than listeners, the network settles or holds a state. The LSTM shows the other way to remember: one keeper does it alone, and nothing has to fuse.</li><li><strong>Sharing weights repeats a monomer.</strong> Chemists call a chain of one repeated monomer a homopolymer and a chain of different ones a copolymer. A convolution is the first kind and an MLP the second.</li></ul>
+<p class="note">A monomer here is the largest group that is still whole on its own. In the LSTM the controlling neurons count as senders.</p>
+</section>
+
+
 <section id="change"><h2>Connections that change</h2>
-<p>In the networks so far, the weights stayed put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
+<p>In a network without switches, the weights stay put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
 <div class="scroll eq" data-tex="\begin{gathered}\underbrace{\mathbf x_k=A\,A\cdots A\,\mathbf x_0=A^{k}\mathbf x_0}_{\text{fixed: one pattern decides the long run}}\\[10pt] \underbrace{\mathbf x_k=A_k\cdots A_2\,A_1\,\mathbf x_0,\quad A_t=A(\mathbf x_{t-1})}_{\text{changing: the order and the history matter}}\end{gathered}"></div>
 <h3>Attention: whoever is alike, connects</h3>
 <p>Each token is an arrow. At every step it listens to the arrows pointing its way, turns toward what it hears, and the connections are then worked out again. Drag a token and the matrix answers at once.</p>
@@ -397,30 +486,30 @@ x = phi(A @ x + b)
 <p class="note">Background, checked as references but not read in full: <a href="https://arxiv.org/abs/2305.05465">Geshkovski and colleagues 2023</a> (tokens clustering under attention), <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber 1997</a> (LSTM), <a href="https://doi.org/10.1162/089976600300015015">Gers and colleagues 2000</a> (the forget gate).</p>
 </section>
 
-<section id="family"><h2>One step, different patterns</h2>
-<p>The step never changed. Only the pattern in the matrix did. Each spectrum shows the matrix's eigenvalues on the complex plane, with the unit circle for scale: outside it, repeating the linear step makes activity grow; inside, it fades.</p>
-<div id="fam"></div>
-<style>#fam>div{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:clamp(14px,3vw,34px);align-items:center;padding-block:18px;border-top:1.5px solid var(--ink)}#fam p{margin:0 0 6px;font-size:15px}@media(max-width:480px){#fam>div{grid-template-columns:84px minmax(0,1fr)}#fam>div>svg:last-child{grid-column:1;width:84px}#fam>div>div{grid-row:1/3;grid-column:2}}</style>
-<p>Two connections worth noticing. Unrolling an RNN erases its spectrum, although the computation is identical: every eigenvalue becomes zero because the river no longer loops. Chapter 1 shows what does carry over. And a ring attractor is a one-dimensional convolution wrapped into a circle and fed back into itself.</p>
-<p class="note">Background: <a href="https://doi.org/10.1073/pnas.79.8.2554">Hopfield 1982</a> (associative memory), <a href="https://doi.org/10.1073/pnas.92.9.3844">Ben-Yishai and colleagues 1995</a> (ring model), <a href="https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996">Zhang 1996</a> (moving the bump with asymmetric weights), <a href="https://arxiv.org/abs/2007.06559">You and colleagues 2020</a> (MLPs and CNNs as message exchange on graphs).</p>
+<section id="tiny"><h2>A small transformer</h2>
+<p>Three tokens with two numbers each, one attention head, and a hidden layer of four. Each token hears itself and the tokens before it. Move down the stages, or look at the whole in two other ways.</p>
+<div class="ctl" id="tfb"><button data-m="stage">Stage by stage</button><button data-m="cross">Wires between tokens</button><button data-m="cut">Cut every switch</button></div>
+<label for="tfn">Stage <input type="range" id="tfn" min="1" max="8" step="1" value="3"><output id="tfv">3</output></label>
+<svg id="tfg" role="img" aria-label="A one-block transformer as a graph of sixty three neurons in three columns" style="max-width:760px;margin-inline:auto"></svg>
+<p class="note" style="display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;max-width:none"><span><span class="k" style="background:var(--neg)"></span>relay</span><span><span class="k" style="background:var(--pos)"></span>mixer</span><span><span class="k" style="background:var(--swi)"></span>switch, and any wire under its control</span><span><span class="k" style="background:var(--pane);border:1.5px solid var(--ink)"></span>input</span></p>
+<p class="read" id="tfx" aria-live="polite"></p>
+<div class="two" style="align-items:start"><figure><svg id="tfm" role="img" aria-label="The transformer's sixty three by sixty three matrix, divided by stage"></svg><figcaption>The same network as a matrix, sorted by stage. Purple cells are set by switches and the rest are fixed weights. The band is the current stage.</figcaption></figure><div><div class="scroll"><table><tbody id="tft"></tbody></table></div></div></div>
+<h3>What stands out</h3>
+<ul>
+<li><strong>Tokens speak only through switches.</strong> 18 wires run from one token to another, and every one of them is switched. Everything else stays in its own column. Cut the switches and the transformer falls into three separate residual networks that have never met.</li>
+<li><strong>There is no keeper.</strong> What carries a token from top to bottom is a plain wire of strength 1 past each stage. A keeper unrolled in time is a chain of such wires. So the transformer does hold something, but over depth and not over time, and with no valve on it.</li>
+<li><strong>Few recipes, used many times.</strong> 57 listeners share 17 recipes, because each token gets the same ones. A longer text adds copies, not new kinds.</li>
+<li><strong>Almost nothing fuses.</strong> The 57 listeners make 56 monomers, because token 1's total sits wholly inside its share. There is no loop, so every monomer is built around one listener, and by the rule in Chapter 4 its parts explain the whole. The surprise in a transformer isn't in how it is held together. It is in the switches, which redraw the graph for every input.</li>
+</ul>
+<p>Two known ideas meet in the second point. The carrying wire is usually called the <a href="https://transformer-circuits.pub/2021/framework/">residual stream</a>, and residual networks have been described as <a href="https://arxiv.org/abs/1612.07771">an LSTM cell unrolled</a>.</p>
+<p class="note">Checked by running it: computed one listener at a time by the rule in Chapter 1, the network gives the same output as the textbook formula to 15 decimal places. The responses are exponential for scores, one over the input for totals, and ReLU for the hidden layer. Layer normalization is left out of the drawing. Adding it makes 99 neurons and needs no new monomer: an average is a mixer, a square is a neuron switched by itself. The same held for six tokens of eight numbers, 576 neurons. Both papers were read in part.</p>
 </section>
 
-<section id="count"><h2>Familiar networks, read as polymers</h2>
-<p>Count the monomers in each network, then the irreducible blocks they form. Where the two numbers match, the monomers have stayed separate. Where the second is much smaller, they have fused.</p>
-<div class="scroll"><table><thead><tr><th>Network</th><th>Neurons</th><th>Monomers</th><th>Irreducible blocks</th><th>What kind of polymer</th></tr></thead><tbody>
-<tr><td><strong>Convolution,</strong> 6 × 6 image, one 3 × 3 filter</td><td>52</td><td>16</td><td>16</td><td>One mixer repeated, overlapping its neighbors. Each block is a patch and its output</td></tr>
-<tr><td><strong>Attention,</strong> 7 tokens, with A held fixed</td><td>14</td><td>7</td><td>7</td><td>Seven mixers sharing every sender. Switches set their weights</td></tr>
-<tr><td><strong>MLP,</strong> four layers of three</td><td>12</td><td>9</td><td>5</td><td>Nine different mixers, partly fused where a layer is heard together</td></tr>
-<tr><td><strong>Ring attractor</strong></td><td>24</td><td>24</td><td>1</td><td>One mixer repeated, fully cross-linked</td></tr>
-<tr><td><strong>Hopfield</strong></td><td>25</td><td>25</td><td>1</td><td>Different mixers, fully cross-linked</td></tr></tbody></table></div>
-<p style="margin-top:14px">Chemists call a chain of one repeated monomer a <strong>homopolymer</strong> and a chain of different ones a <strong>copolymer</strong>. Sharing weights is what makes a network the first kind. An unrolled RNN qualifies too, repeating one set of monomers at every step.</p>
-<p>The two memories here are the two that have fused completely.</p>
-</section>
-<div class="pn"><a href="#joining">Back to Chapter 3</a><a class="fw" href="#composites">Next: What happens when structures join?</a></div>
+<div class="pn"><a href="#cables">Back to Chapter 5</a><a class="fw" href="#composites">Next: What happens when networks join?</a></div>
 </main>
 
 <main class="chap" id="composites">
-<header class="op"><p class="cn">Chapter 5</p><h1>What happens when structures join?</h1><p class="ld">Several networks in one matrix can do what none of them does alone. This chapter is the least finished.</p></header>
+<header class="op"><p class="cn">Chapter 7</p><h1>What happens when networks join?</h1><p class="ld">Several networks in one matrix can do what none of them does alone. This chapter is the least finished.</p></header>
 <section id="nest"><h2>Networks inside networks</h2>
 <p>Put several networks in one matrix and each gets a block on the diagonal. The blocks off the diagonal are the cables between them. This one has four modules of 16 neurons: a cue, a ring memory, and two shifters that copy the memory and send it back one way or the other.</p>
 <div class="ctl" id="nz"><button data-z="0" aria-pressed="false">See modules</button><button data-z="1" aria-pressed="true">See neurons</button></div>
@@ -442,14 +531,14 @@ x = phi(A @ x + b)
 <tr><td><strong>Feedback</strong></td><td>Its neurons can all reach one another</td><td>Memory and both shifters form one group</td></tr>
 <tr><td><strong>Shared switch</strong></td><td>One signal turns all of it on or off</td><td>Separates the left shifter from the right</td></tr></tbody></table></div>
 <p style="margin-top:14px">The first two tests agree on the larger block. Only the third sees the parts inside it, so blocks nest, and different tests find different levels.</p>
-<p>Chapter 3 puts a number on the first test: how much the boundary shows for each neuron inside.</p>
+<p>Chapter 4 puts a number on the first test: how much the boundary shows for each neuron inside.</p>
 </section>
 
 <section id="next"><h2>Where this chapter goes next</h2>
-<p>One composite isn't enough to see a pattern in how composites work. The next steps are to join the structures of Chapter 4 two at a time, in each of the four wirings, and to look at the overlaps, since that is where one block meets another.</p>
+<p>One composite isn't enough to see a pattern in how composites work. The next steps are to join the networks of Chapter 6 two at a time, in each of the four wirings, and to look at the overlaps, since that is where one block meets another.</p>
 </section>
 
-<div class="pn"><a href="#structures">Back to Chapter 4</a></div>
+<div class="pn"><a href="#structures">Back to Chapter 6</a></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="net.js"></script>
