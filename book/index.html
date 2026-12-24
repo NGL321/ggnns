@@ -266,14 +266,43 @@ x = phi(A @ x + b)
 <h3>And with loops?</h3>
 <p>Loops allow others with nothing to spare: one with three neurons, three with four and sixteen with five.</p>
 <div class="four" id="zool"></div>
-<p>They are real, but they depend on the drawing. Unroll the loop in time, as in Chapter 1, and each comes apart into relays and mixers. By the second ground rule they are a fact about a settled network, not about the pieces it is built from. That is the reason to leave them off the list, and it is worth coming back to.</p>
+<p>They are real, but they depend on the drawing. Unroll the loop in time, as in Chapter 1, and each comes apart into relays and mixers. By the second ground rule they are a fact about a settled network, not about the pieces it is built from. That is the reason to leave them off the list. The next section looks at what they can do that the four can't.</p>
 </section>
 
 
+<section id="fold"><h2>Folding and unfolding</h2>
+<p>The same network can be drawn small or large. An RNN is a small drawing with a loop. Give every step its own copy of the neurons and the loop is gone, leaving a long drawing that looks like an MLP with every layer the same. Going one way is <strong>unfolding</strong>. Going back is <strong>folding</strong>.</p>
+<p>Choose how many steps to unfold. Then let the copies drift apart, so that each layer's weights are a little different.</p>
+<div class="two" style="gap:4px 32px;margin-block:0"><label for="fds">Steps <input type="range" id="fds" min="1" max="5" step="1" value="4"><output id="fdsv"></output></label><label for="fdd">Drift <input type="range" id="fdd" min="0" max="1" step="0.05" value="0"><output id="fddv"></output></label></div>
+<div class="fdg"><figure><svg id="fd1" role="img" aria-label="Two neurons that hear themselves and each other"></svg><figcaption>Folded</figcaption></figure><figure><svg id="fd2" role="img" aria-label="The same two neurons, copied once for each step"></svg><figcaption>Unfolded</figcaption></figure></div>
+<style>.fdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(12px,3vw,32px);align-items:end;margin-block:14px}.fdg figcaption{text-align:center}@media(max-width:620px){.fdg{grid-template-columns:minmax(0,1fr)}.fdg figure:first-child svg{max-width:170px;margin-inline:auto}}</style>
+<p class="read" id="fdx" aria-live="polite"></p>
+<p>With no drift, the two drawings are the same network, and either can be turned into the other. With any drift at all, no single loop reproduces the layers. That is an ordinary MLP.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Folded</th><th>Unfolded</th></tr></thead><tbody>
+<tr><td><strong>Shows</strong></td><td>The loop, so where memory lives</td><td>Every step, so what happens when</td></tr>
+<tr><td><strong>Weights</strong></td><td>Each appears once</td><td>Repeated, with room to differ</td></tr>
+<tr><td><strong>Its parts</strong></td><td>Don't explain the whole (Chapter 4)</td><td>Explain it exactly</td></tr></tbody></table></div>
+<p style="margin-top:14px">Neither is the true drawing. <strong>Fold to name a thing. Unfold to explain it.</strong> Unfolding is also a way to grow: make copies, then let them become different. Genes do the same when one is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9306413/">duplicated and the copies diverge</a>. So two forces pull on a network's size. Folding pulls toward the fewest pieces, and drifting copies pull toward more.</p>
+<h3>When can neurons be folded together?</h3>
+<p>Two neurons are twins if they hear the same things at the same strengths, so they always say the same number. Twins can become one neuron. Whoever listened to both adds the two weights together.</p>
+<div class="two"><figure><svg id="tw1" role="img" aria-label="A sender of 2 feeding two twins that both say 1, heard with weights 0.3 and 0.5 to give 0.8"></svg><figcaption style="text-align:center">Two twins, heard at 0.3 and 0.5</figcaption></figure><figure><svg id="tw2" role="img" aria-label="The twins folded into one neuron, heard with weight 0.8"></svg><figcaption style="text-align:center">Folded into one, heard at 0.8</figcaption></figure></div>
+<p>This works for any response, bent or straight. It is the input tree from Chapter 1 put to work: neurons with the same input tree can share a drawing.</p>
+<p>A straight-line response allows a more drastic fold. Three straight layers in a row do exactly what one layer can, so all that depth folds away. <strong>The bent response is what makes depth worth having.</strong></p>
+<h3>Does the ring of three fold?</h3>
+<p>It looks like a keeper stretched over three neurons, so it ought to fold into one. Step it forward and see.</p>
+<label for="r3s">Step <input type="range" id="r3s" min="0" max="6" step="1" value="0"><output id="r3v">0</output></label>
+<div class="two"><figure><svg id="r31" role="img" aria-label="Three neurons in a ring passing their values along" style="max-width:300px;margin-inline:auto"></svg><figcaption style="text-align:center">The ring. Each neuron passes its number on.</figcaption></figure><figure><svg id="r32" role="img" aria-label="The same three numbers as one average that stays and an arrow that turns" style="max-width:300px;margin-inline:auto"></svg><figcaption style="text-align:center">The same numbers, seen as an average and a turning arrow.</figcaption></figure></div>
+<p class="read" id="r3x" aria-live="polite"></p>
+<p>It doesn't. A keeper holds one number, and the ring holds three. What it can do is come apart under the "mix the neurons" redraw into one keeper, which holds the average, and a <strong>pair that turns</strong>, which holds everything else:</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}}_{\text{ring of three}}\\[8pt] \cong\;\begin{bmatrix}\underbrace{1}_{\text{keeper}}&0&0\\[4pt] 0&-0.5&-0.87\\ 0&\underbrace{0.87}_{\text{turning pair}}&-0.5\end{bmatrix}\end{gathered}"></div>
+<p>The turning pair is something new. With a response that only ever rises, a neuron listening to itself has three fates: its value fades, it holds, or it flips back and forth. Any longer rhythm needs at least two neurons.</p>
+<p class="note">The sign ≅ means "the same up to mixing the neurons", which needs a straight-line response. Checked by computer: no network of fewer than three neurons reproduces the ring's echoes, and four bent neurons made of two pairs of twins match their two-neuron fold to rounding error. Folding by input trees is the idea of a graph fibration, cited in Chapter 1. <a href="https://arxiv.org/abs/2608.25598">Boldi and colleagues 2026</a> extend it to weighted graphs and use it to compress trained networks (read in summary).</p>
+</section>
+
 <section id="monosofar"><h2>The monomer, so far</h2>
-<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li></ul>
+<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
 <h3>Still open</h3>
-<ul><li>Is the ring of three a fifth elementary monomer, or a keeper made of three neurons?</li><li>What is the smallest monomer with a switch in it, once the controlling neuron is counted?</li></ul>
+<ul><li>Is the turning pair a fifth elementary monomer? Nothing smaller can turn. But cut one of its wires and what is left is still whole, so the test in this chapter says no.</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li><li>What is the smallest monomer with a switch in it, once the controlling neuron is counted?</li></ul>
 </section>
 
 <div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#joining">Next: How do monomers join?</a></div>
