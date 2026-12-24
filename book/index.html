@@ -114,7 +114,7 @@ x = phi(A @ x + b)
 </section>
 
 <section id="rules"><h2>Ground rules</h2>
-<ol class="rl"><li><strong>One rule, two parts.</strong> Everything is built from neurons, which add and respond, and wires, which scale. It all runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
+<ol class="rl"><li><strong>One rule, two parts.</strong> Everything is built from neurons, which add and respond, and wires, which excite or inhibit. It all runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
 <style>.rl{padding-left:1.3em;max-width:1120px!important}.rl li{margin-bottom:10px;max-width:68ch}#blocks ul{padding-left:1.2em}#blocks li{margin-bottom:8px;max-width:72ch}#blocks td,#blocks th{vertical-align:top;min-width:120px}</style>
 
 </section>
@@ -127,8 +127,8 @@ x = phi(A @ x + b)
 <p>Everything in this book is built from two parts and run by the one step from Chapter 1. This is meant to be a small and useful set, not a final one.</p>
 <div class="two" id="atoms"></div>
 <div class="scroll eq" data-tex="x_v\leftarrow\underbrace{\varphi}_{\text{responds}}\Big(\underbrace{\sum_u}_{\text{adds}}\underbrace{A_{vu}\,x_u}_{\text{wire scales}}+b_v\Big)"></div>
-<p>The response matters more than it looks. Adding and scaling alone only ever give straight lines. The bend in the response is what lets a group of neurons choose, as a switch does. Chapter 3 builds one.</p>
-<p class="note">A<sub>vu</sub> is the strength of the wire from neuron u to neuron v, φ is the response and b<sub>v</sub> what arrives from outside. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response goes beyond that.</p>
+<p>Two details do most of the work. The response bends: with ReLU, a neuron stops at zero. And a wire has a sign: it can <strong>excite</strong> its listener or <strong>inhibit</strong> it. Inhibition is what pushes a neuron down to the bend. Together they let one neuron silence another, and Chapter 3 builds a switch out of that.</p>
+<p class="note">A<sub>vu</sub> is the weight of the wire from neuron u to neuron v, positive if it excites and negative if it inhibits. φ is the response and b<sub>v</sub> what arrives from outside. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response goes beyond that.</p>
 </section>
 
 <section id="blocks"><h2>Where does a piece end?</h2>
@@ -243,7 +243,7 @@ x = phi(A @ x + b)
 </section>
 
 <section id="sofar"><h2>The atom, so far</h2>
-<ul><li><strong>The parts</strong> are the neuron, which adds and responds, and the wire, which scales.</li><li><strong>The smallest dependable piece</strong> is one listener and everyone it hears.</li><li><strong>Listening</strong> binds neurons into a block and loses information.</li><li><strong>Broadcasting</strong> divides blocks and makes room, without adding information.</li><li><strong>A switch</strong> chooses which boundary is in force.</li><li><strong>Overlaps</strong> are boundaries. Around a circle, they are memory.</li></ul>
+<ul><li><strong>The parts</strong> are the neuron, which adds and responds, and the wire, which excites or inhibits.</li><li><strong>The smallest dependable piece</strong> is one listener and everyone it hears.</li><li><strong>Listening</strong> binds neurons into a block and loses information.</li><li><strong>Broadcasting</strong> divides blocks and makes room, without adding information.</li><li><strong>A switch</strong> chooses which boundary is in force.</li><li><strong>Overlaps</strong> are boundaries. Around a circle, they are memory.</li></ul>
 <h3>Still open</h3>
 <ul><li>"Linked" is all or nothing here. How should a very faint link count?</li><li>When a switch is half open, where is the boundary?</li></ul>
 <p>One more question gets its own chapter: once two blocks are bound, what keeps them two?</p>
@@ -269,24 +269,28 @@ x = phi(A @ x + b)
 <tr><td>Does it hear itself?</td><td>It only passes things on</td><td>Keeper</td></tr>
 <tr><td>Can another neuron change what it hears?</td><td>Its wires are fixed</td><td>Switch</td></tr></tbody></table></div>
 <p style="margin-top:14px">The answers combine. The memory cell of an LSTM hears itself through a wire that another neuron controls, so it is a keeper and a switch at once. No listener falls outside these questions, which is the case for stopping at four.</p>
-<p>The switch looks like the odd one out: a wire that ends on another wire. That drawing is a shorthand. Built in full, it is an ordinary listener with a strong bend, as the next section shows.</p>
+<p>The switch looks like the odd one out: a wire that ends on another wire. That drawing is a shorthand. Built in full, it is an ordinary listener with one strong inhibitory wire, as the next section shows.</p>
 <p class="note">A bent response isn't a fifth monomer. It is something any of the four can carry, much as a side group hangs from a molecule. The list could even be shorter: a relay is a mixer that hears one neuron, and a keeper unrolled in time is a chain of relays.</p>
 </section>
 
 
 <section id="buildswitch"><h2>Building a switch</h2>
-<p>A switch needs no new part. Neuron B hears the signal A, and it hears the switch S through a strong wire. It also carries a push downward that only S can cancel.</p>
-<div class="scroll eq" data-tex="B=\underbrace{\operatorname{ReLU}}_{\text{bends}}\big(\underbrace{1\cdot A}_{\text{signal}}+\underbrace{5\cdot S}_{\text{lifts}}-\underbrace{5}_{\text{push}}\big)"></div>
-<div class="two" style="gap:4px 32px"><label for="bsa">A <input type="range" id="bsa" min="0" max="5" step="0.5" value="3"><output id="bsav"></output></label><label for="bss">S <input type="range" id="bss" min="0" max="1" step="0.1" value="1"><output id="bssv"></output></label></div>
-<div class="two" id="bsw"><figure><svg id="bsg" role="img" aria-label="Two senders, A and S, and the listener B"></svg></figure><figure><svg id="bsm" role="img" aria-label="Three by three matrix of the switch" style="max-width:300px"></svg><figcaption>All of it is one fixed matrix. Nothing in it changes when the switch flips.</figcaption></figure></div>
+<p>A switch needs no new part, only an inhibitory wire. Neuron B hears the signal A. Neuron C can close the switch, by pushing B down harder than A can push it up.</p>
+<div class="scroll eq" data-tex="B=\underbrace{\operatorname{ReLU}}_{\text{stops at }0}\big(\underbrace{1\cdot A}_{\text{excites}}\;-\;\underbrace{5\cdot C}_{\text{inhibits}}\big)"></div>
+<div class="two" style="gap:4px 32px"><label for="bsa">A <input type="range" id="bsa" min="0" max="5" step="0.5" value="3"><output id="bsav"></output></label><label for="bss">C <input type="range" id="bss" min="0" max="1" step="0.1" value="0"><output id="bssv"></output></label></div>
+<div class="two" id="bsw"><figure><svg id="bsg" role="img" aria-label="A excites the listener B and C inhibits it"></svg></figure><figure><svg id="bsm" role="img" aria-label="Three by three matrix of the switch" style="max-width:300px"></svg><figcaption>All of it is one fixed matrix. Nothing in it changes when the switch flips.</figcaption></figure></div>
 <p class="read" id="bsx" aria-live="polite"></p>
-<p>Three neurons around one listener. Cut either wire and it falls apart, so <strong>the switch is an elementary monomer</strong>. It is a mixer whose bend does the work, much as a transistor is a junction that responds unevenly.</p>
-<p>The bend can't be left out. Without it, doubling A and S would double B. A product would grow fourfold.</p>
+<h3>Why inhibition is what it takes</h3>
+<p>Suppose every wire excites and no signal is negative. Then no total ever drops below zero, so ReLU never bends, and raising one neuron can never quiet another. The bend is there, but nothing reaches it. An inhibitory wire does.</p>
+<p>Not every inhibitory wire makes a switch. A weak one only subtracts, and its listener is still a mixer. <strong>A switch is a listener that one sender can silence, whatever the others say.</strong> Here A never exceeds 5, so a wire of −5 is just strong enough.</p>
+<p>Cut either wire and that behavior is gone, so the switch is an elementary monomer. It has the outline of a mixer, but it does something else, and at this level what a group does is what counts.</p>
+<h3>Turned around</h3>
+<p>This switch is open until C closes it. For one that stays shut until S opens it, inhibit B all the time and let S cancel that: B = ReLU(A + 5S − 5). A bend moved up to 5 does the same thing. In a common account of the brain, the thalamus works this way: steady inhibition holds it back, and a pause lets it speak (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3855885">review</a>).</p>
 <h3>Other gates are polymers</h3>
 <div class="three" id="bsp"></div>
-<p>A dial can also be built from the first kind alone, approximately. Give many switches the same signal and let each open at its own level of S. With 16 of them the worst error is 0.16 for signals up to 5, and with 64 it is 0.04. A cell membrane works in a similar way: each ion channel is open or shut, and together they act as a dial.</p>
+<p>A dial can also be built from the first kind alone, approximately. Give many switches the same signal and let each open at its own level. With 16 of them the worst error is 0.16 for signals up to 5, and with 64 it is 0.04. A cell membrane works in a similar way: each ion channel is open or shut, and together they act as a dial.</p>
 <p>From here on, a switch is drawn folded, as a purple dot on the wire it controls. Then A seems to change with the values, which we write as A(x). Unfold every switch and A is fixed again, at the price of more neurons and more steps.</p>
-<p class="note">The push must be at least as strong as the largest signal, here 5. The dial uses A × S = ((A + S)² − (A − S)²) / 4.</p>
+<p class="note">The dial multiplies A by its setting S, using A × S = ((A + S)² − (A − S)²) / 4. The review was read in part.</p>
 </section>
 
 <section id="zoo"><h2>What about larger monomers?</h2>
@@ -337,9 +341,9 @@ x = phi(A @ x + b)
 </section>
 
 <section id="monosofar"><h2>The monomer, so far</h2>
-<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>A switch</strong> is a mixer whose bend does the choosing. On/off is one monomer. A dial is a polymer.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
+<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>A switch</strong> is a listener that one sender can silence, through strong inhibition. On/off is one monomer. A dial is a polymer.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
 <h3>Still open</h3>
-<ul><li>Is the turning pair a fifth elementary monomer? Nothing smaller can turn. But cut one of its wires and what is left is still whole, so the test in this chapter says no.</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li><li>A switch has the wiring of a mixer and differs only in its response. Should the list be three wirings and a choice of responses?</li></ul>
+<ul><li>Is the turning pair a fifth elementary monomer? Nothing smaller can turn. But cut one of its wires and what is left is still whole, so the test in this chapter says no.</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li></ul>
 </section>
 
 <div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#joining">Next: How do monomers join?</a></div>
@@ -562,7 +566,7 @@ x = phi(A @ x + b)
 <h3>A hypernetwork</h3>
 <p>Let a second network set the switches. Its output decides what weights the first one has. Both below get the same input, 2 and 1. Change only the context.</p>
 <div class="ctl" id="hyb"><button data-z="0" aria-pressed="true">Context 0</button><button data-z="1" aria-pressed="false">Context 1</button></div>
-<div class="two" id="hyp"><figure><svg id="hyg" role="img" aria-label="A context neuron sets two switches in a small network"></svg><figcaption>Purple sets the switches. The rest is the network it steers.</figcaption></figure><figure><svg id="hym" role="img" aria-label="Both networks as one thirteen by thirteen matrix"></svg><figcaption>Both networks unfolded, as one fixed matrix. Neurons p1 to p4 are the two switches.</figcaption></figure></div>
+<div class="two" id="hyp"><figure><svg id="hyg" role="img" aria-label="A context neuron sets two switches in a small network"></svg><figcaption>Purple sets the switches. The rest is the network it steers.</figcaption></figure><figure><svg id="hym" role="img" aria-label="Both networks as one thirteen by thirteen matrix"></svg><figcaption>Both networks unfolded, as one fixed matrix. Neurons p1 to p4 are the two switches, of the kind that stays shut until opened.</figcaption></figure></div>
 <p class="read" id="hyx" aria-live="polite"></p>
 <div class="scroll eq" data-tex="W(\mathbf z)=U\;\operatorname{diag}\big(\underbrace{H(\mathbf z)}_{\text{the hypernetwork}}\big)\;V"></div>
 <p>With k on/off switches, one fixed matrix holds up to 2ᵏ different networks. The context picks which one runs.</p>
