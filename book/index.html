@@ -51,10 +51,31 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px
 <section id="rule"><h2>The rule underneath</h2>
 <p>Every network here runs the same step, over and over:</p>
 <div class="scroll eq" data-tex="\mathbf{x}\;\leftarrow\;\underbrace{\varphi}_{\text{each neuron's response}}\Big(\underbrace{A(\mathbf{x})}_{\text{who sends to whom}}\;\underbrace{\mathbf{x}}_{\text{values now}}\;+\;\underbrace{\mathbf{b}}_{\text{outside input}}\Big)"></div>
-<p>The matrix A is the weighted adjacency matrix: the entry in row v, column u is the weight from neuron u to neuron v. Writing A(x) allows the connections themselves to depend on the values. A fixed matrix is the special case where they don't. Move the slider to change one neuron's value and see what each kind of network lets that change.</p>
+<p>The matrix A is the weighted adjacency matrix: the entry in row v, column u is the weight from neuron u to neuron v. Writing A(x) lets the connections seem to depend on the values, which is a handy shorthand. Chapter 3 shows how to build such a connection from a matrix that never changes. Move the slider to change one neuron's value and see what each kind of network lets that change.</p>
 <label for="att">Second neuron's value <input type="range" id="att" min="-2" max="2" step="0.05" value="1"><output id="attv">1.00</output></label>
 <div class="three" id="kinds"></div>
 <style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);margin-block:14px}.three p{font-size:15px;margin:10px 0 0}@media(max-width:620px){.three{grid-template-columns:minmax(0,1fr)}.three>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.three p{margin:0}}</style>
+</section>
+
+<section id="laplacian"><h2>Rows, columns and the Laplacian</h2>
+<p>This book uses the linear algebra convention: the values stand in a column on the right of the matrix. Each row then belongs to a listener, and each column to a sender. Take three neurons with four wires of strength 1:</p>
+<div class="scroll eq" data-tex="\underbrace{\begin{bmatrix}x_2+x_3\\ x_1\\ x_2\end{bmatrix}}_{\text{what arrives}}=\underbrace{\begin{bmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{bmatrix}}_{A}\;\underbrace{\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}}_{\text{values now}}"></div>
+<p>Add up a row and you get how much a neuron hears, its <strong>in-degree</strong>: 2, 1 and 1. Add up a column and you get how much it sends, its <strong>out-degree</strong>: 1, 2 and 1. Texts on Markov chains often put the values in a row on the left, which swaps the two.</p>
+<h3>Building the Laplacian</h3>
+<p>Put the in-degrees on the diagonal of an empty matrix and subtract A. The result is the graph Laplacian, L.</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\begin{bmatrix}2&-1&-1\\ -1&1&0\\ 0&-1&1\end{bmatrix}}_{L}\\[10pt] =\underbrace{\begin{bmatrix}2&0&0\\ 0&1&0\\ 0&0&1\end{bmatrix}}_{D:\ \text{row sums of }A}-\underbrace{\begin{bmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{bmatrix}}_{A}\end{gathered}"></div>
+<p>Multiply it by the values and each neuron reports how far it is from those it hears:</p>
+<div class="scroll eq" data-tex="(L\,\mathbf x)_v=\sum_u\underbrace{A_{vu}}_{\text{wire}}\;\underbrace{(x_v-x_u)}_{\text{disagreement}}"></div>
+<p>So moving against L brings a neuron closer to its senders. One small step of that is an ordinary step of the network, with a wire from each neuron to itself:</p>
+<div class="scroll eq" data-tex="\mathbf x\;\leftarrow\;\mathbf x-\varepsilon L\,\mathbf x\;=\;\underbrace{(I-\varepsilon L)}_{\text{drawn below}}\,\mathbf x"></div>
+<div class="ctl" id="lpb"><button data-m="row" aria-pressed="true">Balance the rows</button><button data-m="col" aria-pressed="false">Balance the columns</button></div>
+<label for="lpk">Steps taken <input type="range" id="lpk" min="0" max="40" step="1" value="0"><output id="lpv">0</output></label>
+<div class="two" id="lap"><figure><svg id="lpg" role="img" aria-label="Three neurons with their wires and self-wires"></svg></figure><figure><svg id="lpm" role="img" aria-label="The matrix of one small step" style="max-width:340px"></svg></figure></div>
+<p class="read" id="lpx" aria-live="polite"></p>
+<h3>What it is good for</h3>
+<ul><li><strong>It measures bending.</strong> Along a chain, −L gives left neighbor minus twice yourself plus right neighbor, which is a second derivative. For the values 0, 1, 4, 9 it gives 2 at every inner neuron.</li><li><strong>It lets time run smoothly.</strong> Make the steps ever smaller and they become a flow: the rate of change is −L times the values.</li></ul>
+<p>It is not a new object, though. It is a choice of diagonal, made from A when a question calls for it. It also assumes positive weights. With mixed signs a row can add up to zero while the neuron hears plenty, and "degree" stops meaning much.</p>
+<p class="note">ε is the size of one step, here 0.25. I is the identity matrix, which passes every value along unchanged. Balancing the columns uses the column sums for D instead.</p>
 </section>
 
 <section id="store"><h2>Storing it and running it</h2>
@@ -93,7 +114,7 @@ x = phi(A @ x + b)
 </section>
 
 <section id="rules"><h2>Ground rules</h2>
-<ol class="rl"><li><strong>One rule, three atoms.</strong> Everything is built from neurons, wires and gates, and runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
+<ol class="rl"><li><strong>One rule, two parts.</strong> Everything is built from neurons, which add and respond, and wires, which scale. It all runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
 <style>.rl{padding-left:1.3em;max-width:1120px!important}.rl li{margin-bottom:10px;max-width:68ch}#blocks ul{padding-left:1.2em}#blocks li{margin-bottom:8px;max-width:72ch}#blocks td,#blocks th{vertical-align:top;min-width:120px}</style>
 
 </section>
@@ -102,11 +123,12 @@ x = phi(A @ x + b)
 
 <main class="chap" id="atom">
 <header class="op"><p class="cn">Chapter 2</p><h1>What is an atom?</h1><p class="ld">What is the smallest piece of a network that still means something, and what does it do?</p></header>
-<section id="atoms3"><h2>Three parts</h2>
-<p>Everything in this book is built from three parts and run by the one step from Chapter 1. This is meant to be a small and useful set, not a final one.</p>
-<div class="three" id="atoms"></div>
-<div class="scroll eq" data-tex="A_{vu}(\mathbf x)=\begin{cases}\;w & \text{a wire: fixed strength}\\[4pt] \;w\cdot \underbrace{x_g}_{\text{gate signal}} & \text{a gated wire}\end{cases}"></div>
-<p class="note">w is the wire's strength, from neuron u to neuron v. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response and the gate go beyond that. A squaring response can imitate a gate, so the gate is a convenient part and maybe not a necessary one.</p>
+<section id="atoms3"><h2>Two parts</h2>
+<p>Everything in this book is built from two parts and run by the one step from Chapter 1. This is meant to be a small and useful set, not a final one.</p>
+<div class="two" id="atoms"></div>
+<div class="scroll eq" data-tex="x_v\leftarrow\underbrace{\varphi}_{\text{responds}}\Big(\underbrace{\sum_u}_{\text{adds}}\underbrace{A_{vu}\,x_u}_{\text{wire scales}}+b_v\Big)"></div>
+<p>The response matters more than it looks. Adding and scaling alone only ever give straight lines. The bend in the response is what lets a group of neurons choose, as a switch does. Chapter 3 builds one.</p>
+<p class="note">A<sub>vu</sub> is the strength of the wire from neuron u to neuron v, φ is the response and b<sub>v</sub> what arrives from outside. For linear systems, <a href="https://arxiv.org/abs/1405.6881">Baez and Erbele 2015</a> give a complete short list of parts such as add, scale and duplicate. The nonlinear response goes beyond that.</p>
 </section>
 
 <section id="blocks"><h2>Where does a piece end?</h2>
@@ -129,7 +151,7 @@ x = phi(A @ x + b)
 <li><strong>It takes noise.</strong> "Independent" only means something if values vary. The match above assumes a straight-line response and separate noise at each neuron, and it could miss a link in the rare case where the three terms cancel.</li>
 <li><strong>Loops need care.</strong> Pearl's definition is for graphs without loops. The version here describes a network that has settled. While it is still running, unroll it first, and then the boundary's whole history has to be known. In a test of this network, knowing only the boundary's present left a correlation of 0.09 between inside and outside. Knowing its history left none.</li>
 <li><strong>Every group has a blanket,</strong> even a scattered one. A blanket finds the boundary of a block you have chosen. It doesn't choose the block.</li>
-<li><strong>Gates move the boundary.</strong> When A changes with the values, a silenced wire drops out, so blocks can open and close as the network runs. The neuron that controls the gate then belongs in the blanket too.</li>
+<li><strong>Switches move the boundary.</strong> A closed switch silences a wire, so blocks can open and close as the network runs. The neuron that controls the switch then belongs in the blanket too.</li>
 </ul>
 <p class="note">Background, not read in full: <a href="https://doi.org/10.1016/C2009-0-27609-4">Pearl 1988</a> (Markov blankets), <a href="https://arxiv.org/abs/1311.3492">Loh and Bühlmann 2013</a> (causal networks and the inverse covariance matrix), <a href="https://doi.org/10.1017/S0140525X21002351">Bruineberg and colleagues 2021</a> and <a href="https://doi.org/10.3390/e23030293">Biehl and colleagues 2021</a> (critiques of how the free energy principle uses Markov blankets). Predictive coding as a sheaf: <a href="https://arxiv.org/abs/2511.11092">Seely 2025</a>.</p>
 </section>
@@ -199,7 +221,7 @@ x = phi(A @ x + b)
 </section>
 
 <section id="switch"><h2>The switch</h2>
-<p>"Switch" is the everyday name for the gate, the third of the three parts. A sum answers "how much?". A switch answers "which wiring?". Compare what happens when neuron B hears A and S together, and when S controls the wire from A.</p>
+<p>Some neurons decide whether others are heard. That is a switch, often called a gate. It isn't a third part, since Chapter 3 builds it from the two we have, but it behaves unlike a plain sum. A sum answers "how much?". A switch answers "which wiring?". Compare what happens when neuron B hears A and S together, and when S controls the wire from A.</p>
 <div class="two" style="gap:20px"><div><label for="sa">A <input type="range" id="sa" min="-2" max="2" step="0.1" value="1.5"><output id="sav"></output></label></div><div><label for="ss">S <input type="range" id="ss" min="0" max="1" step="0.05" value="0"><output id="ssv"></output></label></div></div>
 <div class="two" style="align-items:start"><figure><svg id="s1" role="img" aria-label="B as the sum of A and S"></svg><figcaption>B hears both: B = A + S. Changing S slides everything up or down by the same amount.</figcaption></figure><figure><svg id="s2" role="img" aria-label="B as the product of A and S"></svg><figcaption>S is a switch: B = A × S. Along the bottom edge, where S is 0, A makes no difference.</figcaption></figure></div>
 <p class="read" id="sx" aria-live="polite"></p>
@@ -221,9 +243,9 @@ x = phi(A @ x + b)
 </section>
 
 <section id="sofar"><h2>The atom, so far</h2>
-<ul><li><strong>The parts</strong> are the neuron, the wire and the gate, which acts as a switch.</li><li><strong>The smallest dependable piece</strong> is one listener and everyone it hears.</li><li><strong>Listening</strong> binds neurons into a block and loses information.</li><li><strong>Broadcasting</strong> divides blocks and makes room, without adding information.</li><li><strong>A switch</strong> chooses which boundary is in force.</li><li><strong>Overlaps</strong> are boundaries. Around a circle, they are memory.</li></ul>
+<ul><li><strong>The parts</strong> are the neuron, which adds and responds, and the wire, which scales.</li><li><strong>The smallest dependable piece</strong> is one listener and everyone it hears.</li><li><strong>Listening</strong> binds neurons into a block and loses information.</li><li><strong>Broadcasting</strong> divides blocks and makes room, without adding information.</li><li><strong>A switch</strong> chooses which boundary is in force.</li><li><strong>Overlaps</strong> are boundaries. Around a circle, they are memory.</li></ul>
 <h3>Still open</h3>
-<ul><li>Is a switch truly an atom, or a listener with a squaring response?</li><li>"Linked" is all or nothing here. How should a very faint link count?</li><li>When a switch is half open, where is the boundary?</li></ul>
+<ul><li>"Linked" is all or nothing here. How should a very faint link count?</li><li>When a switch is half open, where is the boundary?</li></ul>
 <p>One more question gets its own chapter: once two blocks are bound, what keeps them two?</p>
 </section>
 <div class="pn"><a href="#question">Back to Chapter 1</a><a class="fw" href="#monomer">Next: What is a monomer?</a></div>
@@ -232,7 +254,7 @@ x = phi(A @ x + b)
 <main class="chap" id="monomer">
 <header class="op"><p class="cn">Chapter 3</p><h1>What is a monomer?</h1><p class="ld">Chemists build enormous molecules from a short list of small ones. This chapter looks for the short list.</p></header>
 <section id="kit"><h2>From atoms to polymers</h2>
-<p>Borrow three words from chemistry. A neuron plays the part of an <strong>atom</strong>. A <strong>monomer</strong> is a group of neurons that can't be divided, even when it is taken out of its network and looked at alone. A <strong>polymer</strong> is monomers joined together, and so are most familiar networks.</p>
+<p>Borrow three words from chemistry. A neuron plays the part of an <strong>atom</strong>, and a wire is the bond between two. A <strong>monomer</strong> is a group of neurons that can't be divided, even when it is taken out of its network and looked at alone. A <strong>polymer</strong> is monomers joined together, and so are most familiar networks.</p>
 <div class="three" id="kits"></div>
 <p>"Looked at alone" matters. Inside a network, two neurons can seem inseparable only because something further on listens to both. Take them out, and if nothing holds them together, they were never one piece.</p>
 </section>
@@ -247,10 +269,25 @@ x = phi(A @ x + b)
 <tr><td>Does it hear itself?</td><td>It only passes things on</td><td>Keeper</td></tr>
 <tr><td>Can another neuron change what it hears?</td><td>Its wires are fixed</td><td>Switch</td></tr></tbody></table></div>
 <p style="margin-top:14px">The answers combine. The memory cell of an LSTM hears itself through a wire that another neuron controls, so it is a keeper and a switch at once. No listener falls outside these questions, which is the case for stopping at four.</p>
-<p>The switch is the odd one out. The other three can be read off a directed graph. A switch is a wire that ends on another wire, and an ordinary graph has no way to draw that. It comes from letting A depend on the values.</p>
+<p>The switch looks like the odd one out: a wire that ends on another wire. That drawing is a shorthand. Built in full, it is an ordinary listener with a strong bend, as the next section shows.</p>
 <p class="note">A bent response isn't a fifth monomer. It is something any of the four can carry, much as a side group hangs from a molecule. The list could even be shorter: a relay is a mixer that hears one neuron, and a keeper unrolled in time is a chain of relays.</p>
 </section>
 
+
+<section id="buildswitch"><h2>Building a switch</h2>
+<p>A switch needs no new part. Neuron B hears the signal A, and it hears the switch S through a strong wire. It also carries a push downward that only S can cancel.</p>
+<div class="scroll eq" data-tex="B=\underbrace{\operatorname{ReLU}}_{\text{bends}}\big(\underbrace{1\cdot A}_{\text{signal}}+\underbrace{5\cdot S}_{\text{lifts}}-\underbrace{5}_{\text{push}}\big)"></div>
+<div class="two" style="gap:4px 32px"><label for="bsa">A <input type="range" id="bsa" min="0" max="5" step="0.5" value="3"><output id="bsav"></output></label><label for="bss">S <input type="range" id="bss" min="0" max="1" step="0.1" value="1"><output id="bssv"></output></label></div>
+<div class="two" id="bsw"><figure><svg id="bsg" role="img" aria-label="Two senders, A and S, and the listener B"></svg></figure><figure><svg id="bsm" role="img" aria-label="Three by three matrix of the switch" style="max-width:300px"></svg><figcaption>All of it is one fixed matrix. Nothing in it changes when the switch flips.</figcaption></figure></div>
+<p class="read" id="bsx" aria-live="polite"></p>
+<p>Three neurons around one listener. Cut either wire and it falls apart, so <strong>the switch is an elementary monomer</strong>. It is a mixer whose bend does the work, much as a transistor is a junction that responds unevenly.</p>
+<p>The bend can't be left out. Without it, doubling A and S would double B. A product would grow fourfold.</p>
+<h3>Other gates are polymers</h3>
+<div class="three" id="bsp"></div>
+<p>A dial can also be built from the first kind alone, approximately. Give many switches the same signal and let each open at its own level of S. With 16 of them the worst error is 0.16 for signals up to 5, and with 64 it is 0.04. A cell membrane works in a similar way: each ion channel is open or shut, and together they act as a dial.</p>
+<p>From here on, a switch is drawn folded, as a purple dot on the wire it controls. Then A seems to change with the values, which we write as A(x). Unfold every switch and A is fixed again, at the price of more neurons and more steps.</p>
+<p class="note">The push must be at least as strong as the largest signal, here 5. The dial uses A × S = ((A + S)² − (A − S)²) / 4.</p>
+</section>
 
 <section id="zoo"><h2>What about larger monomers?</h2>
 <p>There are many. Here is every loop-free monomer of up to four neurons. The colored neuron is the last listener.</p>
@@ -300,9 +337,9 @@ x = phi(A @ x + b)
 </section>
 
 <section id="monosofar"><h2>The monomer, so far</h2>
-<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
+<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire in it is needed.</li><li><strong>Four elementary behaviors</strong> cover every listener: relay, mixer, keeper and switch. They can be combined.</li><li><strong>A switch</strong> is a mixer whose bend does the choosing. On/off is one monomer. A dial is a polymer.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
 <h3>Still open</h3>
-<ul><li>Is the turning pair a fifth elementary monomer? Nothing smaller can turn. But cut one of its wires and what is left is still whole, so the test in this chapter says no.</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li><li>What is the smallest monomer with a switch in it, once the controlling neuron is counted?</li></ul>
+<ul><li>Is the turning pair a fifth elementary monomer? Nothing smaller can turn. But cut one of its wires and what is left is still whole, so the test in this chapter says no.</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li><li>A switch has the wiring of a mixer and differs only in its response. Should the list be three wirings and a choice of responses?</li></ul>
 </section>
 
 <div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#joining">Next: How do monomers join?</a></div>
@@ -389,9 +426,9 @@ x = phi(A @ x + b)
 </section>
 
 <section id="joined"><h2>Joining, so far</h2>
-<ul><li><strong>There are two joints:</strong> listener to sender, and a shared sender.</li><li><strong>Cross-linking fuses</strong> many listeners into one monomer.</li><li><strong>Blocks stay separate</strong> because their boundary hides something.</li><li><strong>Blocks become more separate as they grow,</strong> if the boundary grows more slowly than the inside.</li><li><strong>A polymer is the sum of its monomers</strong> until a loop closes.</li></ul>
+<ul><li><strong>There are two joints:</strong> listener to sender, and a shared sender. A switch needs no third, because it is a monomer that joins like any other.</li><li><strong>Cross-linking fuses</strong> many listeners into one monomer.</li><li><strong>Blocks stay separate</strong> because their boundary hides something.</li><li><strong>Blocks become more separate as they grow,</strong> if the boundary grows more slowly than the inside.</li><li><strong>A polymer is the sum of its monomers</strong> until a loop closes.</li></ul>
 <h3>Still open</h3>
-<ul><li>Does a switch join monomers in a third way, since it acts on a wire and not on a neuron?</li><li>Proteins fold: parts far apart along the chain end up side by side. Is a skip connection a fold?</li></ul>
+<ul><li>Proteins fold: parts far apart along the chain end up side by side. Is a skip connection a fold?</li></ul>
 </section>
 <div class="pn"><a href="#monomer">Back to Chapter 3</a><a class="fw" href="#cables">Next: What runs between groups?</a></div>
 </main>
@@ -488,12 +525,12 @@ x = phi(A @ x + b)
 <tr><td><strong>Hopfield</strong></td><td>25</td><td>1</td><td>Mixers, fused</td></tr></tbody></table></div>
 <p style="margin-top:14px">Two patterns stand out.</p>
 <ul><li><strong>Fusing is a sign of memory.</strong> Wherever there are fewer monomers than listeners, the network settles or holds a state. The LSTM shows the other way to remember: one keeper does it alone, and nothing has to fuse.</li><li><strong>Sharing weights repeats a monomer.</strong> Chemists call a chain of one repeated monomer a homopolymer and a chain of different ones a copolymer. A convolution is the first kind and an MLP the second.</li></ul>
-<p class="note">A monomer here is the largest group that is still whole on its own. In the LSTM the controlling neurons count as senders.</p>
+<p class="note">A monomer here is the largest group that is still whole on its own. Switches are folded into the wires they control, and in the LSTM the controlling neurons count as senders.</p>
 </section>
 
 
 <section id="change"><h2>Connections that change</h2>
-<p>In a network without switches, the weights stay put. Now let A be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
+<p>In a network without switches, the weights stay put. Now fold each switch into the wire it controls, and A seems to be rebuilt at every step from the values it is acting on. Running the network is no longer one matrix applied again and again:</p>
 <div class="scroll eq" data-tex="\begin{gathered}\underbrace{\mathbf x_k=A\,A\cdots A\,\mathbf x_0=A^{k}\mathbf x_0}_{\text{fixed: one pattern decides the long run}}\\[10pt] \underbrace{\mathbf x_k=A_k\cdots A_2\,A_1\,\mathbf x_0,\quad A_t=A(\mathbf x_{t-1})}_{\text{changing: the order and the history matter}}\end{gathered}"></div>
 <h3>Attention: whoever is alike, connects</h3>
 <p>Each token is an arrow. At every step it listens to the arrows pointing its way, turns toward what it hears, and the connections are then worked out again. Drag a token and the matrix answers at once.</p>
@@ -515,6 +552,29 @@ x = phi(A @ x + b)
 <p class="note">Background, checked as references but not read in full: <a href="https://arxiv.org/abs/2305.05465">Geshkovski and colleagues 2023</a> (tokens clustering under attention), <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber 1997</a> (LSTM), <a href="https://doi.org/10.1162/089976600300015015">Gers and colleagues 2000</a> (the forget gate).</p>
 </section>
 
+<section id="arrays"><h2>Many switches, few decisions</h2>
+<p>Suppose one signal turns a whole group of wires up or down together. A switch on every wire would work, but it repeats the same decision. Gather the signal into one neuron, switch that, and spread it out again.</p>
+<div class="two" id="arp" style="align-items:start"></div>
+<p>With more than one decision, use one middle neuron for each:</p>
+<div class="scroll eq" data-tex="\mathbf y=\underbrace{U}_{\text{spread}}\;\underbrace{\begin{bmatrix}s_1& &\\ &\ddots&\\ & &s_k\end{bmatrix}}_{k\text{ switches}}\;\underbrace{V\,\mathbf x}_{\text{gather}}"></div>
+<p>In a test with eight senders, six listeners and two decisions, a switch for every wire and decision came to 96. Two did the same job. The saving depends on how simple each decision is. Two arbitrary patterns of weights over those 48 wires need up to 12.</p>
+<p>The smallest number of multiplications of this kind is known as the <strong>rank</strong> of the map (<a href="https://arxiv.org/abs/math/0407224">Landsberg 2004</a>). It is the cable rank of Chapter 5, now counting something new: <strong>in how many independent ways can one part of a network rewire another?</strong></p>
+<h3>A hypernetwork</h3>
+<p>Let a second network set the switches. Its output decides what weights the first one has. Both below get the same input, 2 and 1. Change only the context.</p>
+<div class="ctl" id="hyb"><button data-z="0" aria-pressed="true">Context 0</button><button data-z="1" aria-pressed="false">Context 1</button></div>
+<div class="two" id="hyp"><figure><svg id="hyg" role="img" aria-label="A context neuron sets two switches in a small network"></svg><figcaption>Purple sets the switches. The rest is the network it steers.</figcaption></figure><figure><svg id="hym" role="img" aria-label="Both networks as one thirteen by thirteen matrix"></svg><figcaption>Both networks unfolded, as one fixed matrix. Neurons p1 to p4 are the two switches.</figcaption></figure></div>
+<p class="read" id="hyx" aria-live="polite"></p>
+<div class="scroll eq" data-tex="W(\mathbf z)=U\;\operatorname{diag}\big(\underbrace{H(\mathbf z)}_{\text{the hypernetwork}}\big)\;V"></div>
+<p>With k on/off switches, one fixed matrix holds up to 2ᵏ different networks. The context picks which one runs.</p>
+<h3>You have met two already</h3>
+<ul><li><strong>LSTM.</strong> Its gates are a small network that sets one switch for each wire in the memory thread.</li><li><strong>Attention.</strong> The scores set the switches between tokens. With several heads, each pair of tokens gets one number per head, and together those numbers pick the operation applied to that pair (<a href="https://arxiv.org/abs/2406.05816">Schug and colleagues 2024</a>).</li></ul>
+<h3>Computing it in blocks</h3>
+<p>One matrix is the way to think about it, not the only way to run it. Any group of rows can be computed on its own, as long as every group reads the same previous values. The switch rows then turn into a plain product, entry by entry:</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\mathbf s=H(\mathbf z)}_{\text{context block}}\qquad\underbrace{\mathbf h=V\mathbf x}_{\text{gather block}}\\[12pt] \underbrace{\mathbf p=\mathbf s\odot\mathbf h}_{\text{switch block}}\qquad\underbrace{\mathbf y=U\mathbf p}_{\text{spread block}}\end{gathered}"></div>
+<p>That form is faster, works for dials as well as on/off switches, and has no largest signal. So a switch has two faces: a product when you run it, and a monomer when you study it.</p>
+<p class="note">x is the input, y the output, z the context, s the switch settings, h the middle neurons and p what gets past the switches. U, V and H hold fixed weights, W is the matrix the context produces, and ⊙ multiplies entry by entry. Both papers were read in part.</p>
+</section>
+
 <section id="tiny"><h2>A small transformer</h2>
 <p>Three tokens with two numbers each, one attention head, and a hidden layer of four. Each token hears itself and the tokens before it. Move down the stages, or look at the whole in two other ways.</p>
 <div class="ctl" id="tfb"><button data-m="stage">Stage by stage</button><button data-m="cross">Wires between tokens</button><button data-m="cut">Cut every switch</button></div>
@@ -531,7 +591,7 @@ x = phi(A @ x + b)
 <li><strong>Almost nothing fuses.</strong> The 57 listeners make 56 monomers, because token 1's total sits wholly inside its share. There is no loop, so every monomer is built around one listener, and by the rule in Chapter 4 its parts explain the whole. The surprise in a transformer isn't in how it is held together. It is in the switches, which redraw the graph for every input.</li>
 </ul>
 <p>Two known ideas meet in the second point. The carrying wire is usually called the <a href="https://transformer-circuits.pub/2021/framework/">residual stream</a>, and residual networks have been described as <a href="https://arxiv.org/abs/1612.07771">an LSTM cell unrolled</a>.</p>
-<p class="note">Checked by running it: computed one listener at a time by the rule in Chapter 1, the network gives the same output as the textbook formula to 15 decimal places. The responses are exponential for scores, one over the input for totals, and ReLU for the hidden layer. Layer normalization is left out of the drawing. Adding it makes 99 neurons and needs no new monomer: an average is a mixer, a square is a neuron switched by itself. The same held for six tokens of eight numbers, 576 neurons. Both papers were read in part.</p>
+<p class="note">Checked by running it: computed one listener at a time by the rule in Chapter 1, the network gives the same output as the textbook formula to 15 decimal places. The responses are exponential for scores, one over the input for totals, and ReLU for the hidden layer. Layer normalization is left out of the drawing. Adding it makes 99 neurons and needs no new monomer: an average is a mixer, a square is a neuron switched by itself. The same held for six tokens of eight numbers, 576 neurons. Switches are drawn folded. Unfolded into squaring neurons, the 42 switched wires would add 84 neurons and some extra steps. Both papers were read in part.</p>
 </section>
 
 <div class="pn"><a href="#cables">Back to Chapter 5</a><a class="fw" href="#composites">Next: What happens when networks join?</a></div>
