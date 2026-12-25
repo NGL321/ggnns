@@ -10,6 +10,7 @@ What a user would notice, newest first. The reasons are in the commit messages.
 - `parse` finds blocks that are made of smaller versions of themselves, and calls them `A level 0`, `A level 1`, and so on.
 - The viewer says how many levels deep a network contains itself.
 - Example: a fractal network.
+- An experiment with every polymer of two and three monomers, sorted into families, with an atlas page. See [Simple polymers](research/simple_polymers/README.md).
 - The book, with its earlier versions in the history.
 
 ### Changed

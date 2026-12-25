@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas of simple polymers</title>
+<meta name="claude:search" content="Interactive atlas of every distinct two-monomer polymer in a neural network, sorted into families by behavior: holders, ringers, clocks, gates, change detectors, choosers and more. Pick a signal and compare all responses at once.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header,main,footer{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:36px}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(30px,6vw,46px);margin:0 0 12px}
+h2{font-size:26px;margin:0}
+header p,footer p{max-width:66ch;margin:0 0 12px}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 18px;padding:0;font-size:15px}
+#legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#controls{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(4vw,16px);background:var(--ink);color:var(--bg)}
+#controls label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+select{font:inherit;min-height:40px;border-radius:7px;border:0;padding:0 8px;background:var(--bg);color:var(--ink);max-width:62vw}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+section{padding:30px 0 6px}
+section>p{margin:6px 0 14px;max-width:66ch}
+@media(max-width:560px){#controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}#controls label:first-child{grid-column:1/-1}#controls label{gap:6px}select{max-width:none;font-size:15px;flex:1;min-height:42px}#controls label:not(:first-child){font-size:0}}
+.count{color:var(--mute);font-weight:500;font-size:18px;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:var(--pane);border-radius:9px;padding:8px 8px 6px}
+.card svg{display:block;width:100%;height:auto}
+.card text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.card .port{font-size:9px}
+.card .range{font:500 10px Inter,system-ui,sans-serif;fill:var(--mute)}
+footer{padding-block:30px 50px;font-size:15px;color:var(--mute)}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Atlas of simple polymers</h1>
+<p>Every way to join two monomers that does something no single monomer does. Pick a signal, and each one shows its answer.</p>
+<ul id="legend" aria-label="Monomers"></ul>
+</header>
+<div id="controls">
+<label>Signal <select id="signal"></select></label>
+<label>Shape <select id="shape" aria-label="Shape"><option value="">All shapes</option><option>line</option><option>two routes</option><option>loop</option></select></label>
+<label>Contains <select id="monomer" aria-label="Contains"><option value="">Any monomer</option><option>relay</option><option>mixer</option><option>switch</option><option>keeper</option><option>turner</option></select></label>
+</div>
+<main id="families"></main>
+<footer>
+<p>Pink wires excite and blue wires inhibit. A wire that ends in a purple dot closes a switch. “On” is a steady push of 1. The ringed monomer is the one that is read out, and a turner’s second neuron is marked 2.</p>
+<p>All weights are 1 or −1, except a control, which is −20. Every wire takes one step. Only switches bend: they stop at zero.</p>
+</footer>
+<script>const POLYMERS = [{"kinds":["keeper","keeper"],"wires":[[[1,0],0,1],["A",1,1]],"family":"Growers","shape":"line"},{"kinds":["keeper","mixer"],"wires":[[[1,0],0,1],["A",1,1],["B",1,1]],"family":"Holders","shape":"line"},{"kinds":["keeper","mixer"],"wires":[[[1,0],0,1],["A",1,1],["B",1,-1]],"family":"Holders","shape":"line"},{"kinds":["keeper","switch"],"wires":[[[1,0],0,1],["A",1,1],["B",1,"control"]],"family":"Gated holders","shape":"line"},{"kinds":["keeper","switch"],"wires":[[[1,0],0,1],["on",1,1],["A",1,"control"]],"family":"Holders","shape":"line"},{"kinds":["keeper","turner"],"wires":[[[1,0],0,1],["A",1,1]],"family":"Echoes","shape":"line"},{"kinds":["mixer","keeper"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1]],"family":"Holders","shape":"line"},{"kinds":["mixer","keeper"],"wires":[["A",0,1],[[1,0],0,-1],["B",1,1]],"family":"Holders","shape":"line"},{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1]],"family":"Combiners","shape":"line"},{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["B",1,-1]],"family":"Combiners","shape":"line"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["on",1,1],["B",1,"control"]],"family":"Combiners","shape":"line"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["on",1,1],["B",1,"control"]],"family":"Combiners","shape":"line"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,-1],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,1],0,1],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,1],0,-1],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","keeper"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1]],"family":"Holders","shape":"line"},{"kinds":["switch","keeper"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1]],"family":"Gated holders","shape":"line"},{"kinds":["switch","keeper"],"wires":[[[1,0],0,1],["on",0,"control"],["A",1,1]],"family":"Combiners","shape":"line"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],["on",1,-1]],"family":"Combiners","shape":"line"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,-1],["on",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","mixer"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1],["B",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","mixer"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1],["B",1,-1]],"family":"Combiners","shape":"line"},{"kinds":["switch","mixer"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,-1],["on",1,1]],"family":"Combiners","shape":"line"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1],["on",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,-1],["on",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","relay"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","relay"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,-1]],"family":"Combiners","shape":"line"},{"kinds":["switch","relay"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,-1]],"family":"Combiners","shape":"line"},{"kinds":["switch","relay"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1]],"family":"Gates","shape":"line"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["on",1,1],["B",1,"control"]],"family":"Gates","shape":"line"},{"kinds":["switch","switch"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1],["B",1,"control"]],"family":"Gates","shape":"line"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["on",1,1],["B",1,"control"]],"family":"Gates","shape":"line"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,0],0,"control"],["on",1,1]],"family":"Combiners","shape":"line"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,1],0,"control"],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,1],0,"control"],["on",1,1]],"family":"Combiners","shape":"line"},{"kinds":["switch","turner"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","turner"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","turner"],"wires":[[[1,0],0,1],["A",0,"control"],["on",1,1]],"family":"Clocks","shape":"line"},{"kinds":["switch","turner"],"wires":[[[1,1],0,1],["A",0,"control"],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["switch","turner"],"wires":[[[1,1],0,1],["A",0,"control"],["on",1,1]],"family":"Clocks","shape":"line"},{"kinds":["turner","mixer"],"wires":[[[1,0],0,1],["A",1,1],["B",1,1]],"family":"Ringers","shape":"line"},{"kinds":["turner","mixer"],"wires":[[[1,0],0,1],["A",1,1],["B",1,-1]],"family":"Ringers","shape":"line"},{"kinds":["turner","switch"],"wires":[[[1,0],0,1],["A",1,1],["B",1,"control"]],"family":"Ringers","shape":"line"},{"kinds":["turner","switch"],"wires":[[[1,0],0,1],["on",1,1],["A",1,"control"]],"family":"Clocks","shape":"line"},{"kinds":["turner","turner"],"wires":[[[1,0],0,1],["A",1,1]],"family":"Growers","shape":"line"},{"kinds":["mixer","keeper"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1]],"family":"Holders","shape":"two routes"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1],["B",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1],["B",1,-1]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["A",1,-1],["B",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1],["B",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["A",1,-1]],"family":"Change detectors","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1],["B",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1],["A",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["on",1,1],["A",1,"control"]],"family":"Change detectors","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1],["B",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["B",1,1],["A",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["on",1,1],["A",1,"control"]],"family":"Combiners","shape":"two routes"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,1],0,1],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","keeper"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","keeper"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1]],"family":"Holders","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],["B",1,1]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],["B",1,-1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,-1],["B",1,1]],"family":"Gates","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],["on",1,-1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,-1],["on",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],["B",1,1]],"family":"Gates","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],["B",1,-1]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,-1],["B",1,1]],"family":"Gates","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],["on",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,-1],["on",1,1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","relay"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","relay"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,-1]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","relay"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],["B",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],["A",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["on",1,1],["A",1,"control"]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],["B",1,"control"]],"family":"Change detectors","shape":"two routes"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1],["A",1,"control"]],"family":"Gates","shape":"two routes"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["on",1,1],["A",1,"control"]],"family":"Combiners","shape":"two routes"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,1],0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","turner"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","turner"],"wires":[[[1,0],0,1],[[1,1],0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","turner"],"wires":[[[1,1],0,1],["A",0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["switch","turner"],"wires":[[[1,1],0,1],[[1,0],0,"control"],["A",1,1]],"family":"Ringers","shape":"two routes"},{"kinds":["keeper","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["keeper","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,-1]],"family":"Ringers","shape":"loop"},{"kinds":["keeper","switch"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Holders","shape":"loop"},{"kinds":["mixer","keeper"],"wires":[["A",0,1],[[1,0],0,1],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["mixer","keeper"],"wires":[["A",0,1],[[1,0],0,-1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1],[[0,0],1,-1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["A",1,-1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1],[[0,0],1,1]],"family":"Echoes","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1],[[0,0],1,-1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,1],["B",1,-1],[[0,0],1,1]],"family":"Echoes","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","mixer"],"wires":[["A",0,1],[[1,0],0,-1],["B",1,1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["B",1,1],[[0,0],1,"control"]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],["on",1,1],[[0,0],1,"control"]],"family":"Clocks","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],[[0,0],1,1],["A",1,"control"]],"family":"Ringers","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,1],[[0,0],1,1],["B",1,"control"]],"family":"Echoes","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1],[[0,0],1,"control"]],"family":"Run away","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],["B",1,1],[[0,0],1,"control"]],"family":"Run away","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],[[0,0],1,1],["A",1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,1],[[1,0],0,-1],[[0,0],1,1],["B",1,"control"]],"family":"Gates","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,-1],[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,-1],[[1,0],0,1],["B",1,1],[[0,0],1,"control"]],"family":"Gates","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["A",0,-1],[[1,0],0,1],["on",1,1],[[0,0],1,"control"]],"family":"Clocks","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["on",0,1],[[1,0],0,1],[[0,0],1,1],["A",1,"control"]],"family":"Echoes","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["on",0,1],[[1,0],0,-1],[[0,0],1,1],["A",1,"control"]],"family":"Clocks","shape":"loop"},{"kinds":["mixer","switch"],"wires":[["on",0,-1],[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Clocks","shape":"loop"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,1],[[0,0],1,1]],"family":"Combiners","shape":"loop"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,0],0,-1],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,1],0,1],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["mixer","turner"],"wires":[["A",0,1],[[1,1],0,-1],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["relay","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,1]],"family":"Echoes","shape":"loop"},{"kinds":["relay","switch"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["relay","switch"],"wires":[[[1,0],0,-1],["A",1,1],[[0,0],1,"control"]],"family":"Run away","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],[[0,0],1,1]],"family":"Change detectors","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],[[0,0],1,-1]],"family":"Run away","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,-1],[[0,0],1,1]],"family":"Combiners","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],[[0,0],1,-1]],"family":"Run away","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,-1],[[0,0],1,1]],"family":"Gates","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,1],[[0,0],1,1]],"family":"Clocks","shape":"loop"},{"kinds":["switch","mixer"],"wires":[["on",0,1],[[1,0],0,"control"],["A",1,-1],[[0,0],1,1]],"family":"Clocks","shape":"loop"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],[[0,0],1,1]],"family":"Ringers","shape":"loop"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],[[0,0],1,-1]],"family":"Change detectors","shape":"loop"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1],[[0,0],1,1]],"family":"Echoes","shape":"loop"},{"kinds":["switch","mixer"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1],[[0,0],1,-1]],"family":"Gates","shape":"loop"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["A",1,1],[[0,0],1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],[[0,0],1,"control"]],"family":"Choosers","shape":"loop"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],[[0,0],1,1],["A",1,"control"]],"family":"Combiners","shape":"loop"},{"kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],[[0,0],1,1],["B",1,"control"]],"family":"Gates","shape":"loop"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["A",1,1],[[0,0],1,"control"]],"family":"Change detectors","shape":"loop"},{"kinds":["switch","switch"],"wires":[[[1,0],0,1],["A",0,"control"],["B",1,1],[[0,0],1,"control"]],"family":"Gates","shape":"loop"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,0],0,"control"],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["switch","turner"],"wires":[["A",0,1],[[1,1],0,"control"],[[0,0],1,1]],"family":"Run away","shape":"loop"},{"kinds":["turner","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,-1]],"family":"Run away","shape":"loop"},{"kinds":["turner","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,1],1,1]],"family":"Run away","shape":"loop"},{"kinds":["turner","mixer"],"wires":[[[1,0],0,1],["A",1,1],[[0,1],1,-1]],"family":"Run away","shape":"loop"},{"kinds":["turner","switch"],"wires":[[[1,0],0,1],["A",1,1],[[0,0],1,"control"]],"family":"Run away","shape":"loop"},{"kinds":["turner","switch"],"wires":[[[1,0],0,1],["A",1,1],[[0,1],1,"control"]],"family":"Run away","shape":"loop"}];</script>
+<script>
+const STEPS = 28;
+const STRONG = 20;
+const between = (from, to) => (step) => (step >= from && step < to ? 1 : 0);
+const never = () => 0;
+const always = () => 1;
+
+/* name: [signal A, signal B] */
+const SIGNALS = {
+  "Tap A": [between(3, 4), never],
+  "Hold A": [between(3, 99), never],
+  "Tap B": [never, between(3, 4)],
+  "Hold B": [never, between(3, 99)],
+  "Tap A while B is on": [between(8, 9), always],
+  "Hold A while B is on": [between(8, 99), always],
+  "A first, then B as well": [between(3, 99), between(12, 99)],
+  "B first, then A as well": [between(12, 99), between(3, 99)],
+  "No signal": [never, never],
+};
+
+/* What the polymer says at every step. A turner is two neurons, and the others are one. */
+function simulate(polymer, [a, b]) {
+  const { kinds, wires } = polymer;
+  let now = kinds.map(() => [0, 0]);
+  const said = [];
+  for (let step = 0; step < STEPS; step++) {
+    const outside = { A: a(step), B: b(step), on: 1 };
+    const next = kinds.map((kind, place) => {
+      if (kind === "keeper") return [now[place][0], 0];
+      if (kind === "turner") return [-now[place][1], now[place][0]];
+      return [0, 0];
+    });
+    for (const [source, listener, does] of wires) {
+      const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+      next[listener][0] += value * (does === "control" ? -STRONG : does);
+    }
+    kinds.forEach((kind, place) => {
+      if (kind === "switch") next[place][0] = Math.max(0, next[place][0]);
+    });
+    now = next;
+    said.push(now[0][0]);
+  }
+  return said;
+}
+
+const PLACES = { A: [14, 22], B: [14, 50], on: [14, 78] };
+const MONOMERS = [[132, 50], [74, 50]]; /* the one that is read out sits on the right */
+const RADIUS = 11;
+
+const color = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+
+/* A curved wire from one place to another. `bend` moves its middle sideways. */
+function wire(from, to, does, bend, fromRadius) {
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  const length = Math.hypot(dx, dy);
+  const side = [-dy / length, dx / length];
+  const middle = [(from[0] + to[0]) / 2 + side[0] * bend, (from[1] + to[1]) / 2 + side[1] * bend];
+  const toward = (point, radius) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y);
+    return [point[0] + (x / away) * radius, point[1] + (y / away) * radius];
+  };
+  const start = toward(from, fromRadius);
+  const end = toward(to, RADIUS + 3);
+  const path = `<path d="M${start}Q${middle} ${end}" fill="none" stroke="${color(does)}" stroke-width="1.8"/>`;
+  if (does === "control") return path + `<circle cx="${end[0]}" cy="${end[1]}" r="3.4" fill="var(--switch)"/>`;
+  const angle = (Math.atan2(end[1] - middle[1], end[0] - middle[0]) * 180) / Math.PI;
+  return path + `<path d="M4 0L-3.5 -3.6V3.6z" fill="${color(does)}" transform="translate(${end}) rotate(${angle})"/>`;
+}
+
+function drawWires({ wires }) {
+  const inner = wires.filter(([source]) => typeof source !== "string");
+  const both = new Set(inner.map(([, listener]) => listener)).size > 1;
+  let twice = 0;
+  return wires.map(([source, listener, does]) => {
+    if (typeof source !== "string") {
+      const parallel = inner.length > 1 && !both ? (twice++ ? 14 : -14) : 0;
+      return wire(MONOMERS[source[0]], MONOMERS[listener], does, both ? 16 : parallel, RADIUS + 1)
+        + (source[1] ? `<text class="port" x="103" y="${both ? (listener ? 78 : 27) : parallel < 0 ? 38 : parallel ? 69 : 63}" text-anchor="middle">2</text>` : "");
+    }
+    const past = listener === 0 ? { A: -20, B: 34, on: 20 }[source] : 0; /* around the middle monomer */
+    return wire(PLACES[source], MONOMERS[listener], does, past, 8);
+  }).join("");
+}
+
+function drawPolymer(polymer) {
+  const outside = [...new Set(polymer.wires.map(([source]) => source).filter((source) => typeof source === "string"))];
+  const names = outside.map((name) => `<text x="${PLACES[name][0]}" y="${PLACES[name][1] + 4}" text-anchor="middle">${name}</text>`);
+  const circles = polymer.kinds.map((kind, place) => {
+    const [x, y] = MONOMERS[place];
+    const ring = place ? "" : `<circle cx="${x}" cy="${y}" r="${RADIUS + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+    return ring + `<circle cx="${x}" cy="${y}" r="${RADIUS}" fill="var(--${kind})"/>`;
+  });
+  return `<svg viewBox="0 0 154 98" aria-hidden="true">${circles.join("")}${drawWires(polymer)}${names.join("")}</svg>`;
+}
+
+function drawResponse(said) {
+  const [low, high] = [Math.min(0, ...said), Math.max(0, ...said)];
+  const size = Math.max(high - low, 1);
+  const x = (step) => 4 + (step / (STEPS - 1)) * 146;
+  const y = (value) => 48 - ((value - low) / size) * 30;
+  const line = said.map((value, step) => `${step ? "H" + x(step).toFixed(1) : "M" + x(0)}${step ? "V" : " "}${y(value).toFixed(1)}`).join("");
+  const top = Math.abs(high) >= Math.abs(low) ? high : low;
+  const largest = Math.abs(top) >= 1000 ? "over 1000" : String(top).replace("-", "−");
+  return `<svg viewBox="0 0 154 54" role="img" aria-label="Largest value ${largest}, last value ${said.at(-1)}">
+    <path d="M4 ${y(0)}H150" stroke="var(--soft)"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <text class="range" x="150" y="10" text-anchor="end">${largest}</text></svg>`;
+}
+
+const FAMILIES = {
+  Holders: "A tap leaves something behind that stays the same.",
+  "Gated holders": "They hold, and a second signal decides what gets stored or read.",
+  Echoes: "A tap goes round and round, and a signal that stays on piles up.",
+  Growers: "A tap keeps growing, by the same amount every time.",
+  Ringers: "A tap leaves something that goes back and forth, and nothing piles up.",
+  Clocks: "They go back and forth on their own, as long as they get a steady push.",
+  "Change detectors": "They answer when a signal comes on, and go quiet while it stays on.",
+  Choosers: "With both signals on, whichever came first wins.",
+  Gates: "One signal decides whether the other is heard.",
+  Combiners: "Signals pass through, get added up, and are gone.",
+  "Run away": "A single tap keeps growing, faster and faster.",
+};
+const element = (id) => document.getElementById(id);
+
+for (const kind of ["relay", "mixer", "switch", "keeper", "turner"]) {
+  element("legend").insertAdjacentHTML("beforeend", `<li><i style="background:var(--${kind})"></i>${kind}</li>`);
+}
+for (const name of Object.keys(SIGNALS)) element("signal").add(new Option(name));
+
+function describe({ kinds, shape }) {
+  return `${kinds[1]} and ${kinds[0]}, ${shape}`;
+}
+
+function show() {
+  const signal = SIGNALS[element("signal").value];
+  const [shape, monomer] = [element("shape").value, element("monomer").value];
+  const fits = (one) => (!shape || one.shape === shape) && (!monomer || one.kinds.includes(monomer));
+  const sections = Object.entries(FAMILIES).map(([family, about]) => {
+    const members = POLYMERS.filter((one) => one.family === family && fits(one));
+    if (!members.length) return "";
+    const cards = members.map((one) => `<div class="card" role="group" aria-label="${describe(one)}">${drawPolymer(one)}${drawResponse(simulate(one, signal))}</div>`);
+    return `<section><h2>${family}<span class="count">${members.length}</span></h2><p>${about}</p><div class="cards">${cards.join("")}</div></section>`;
+  });
+  element("families").innerHTML = sections.join("") || "<section><p>No polymer fits both choices.</p></section>";
+}
+
+for (const id of ["signal", "shape", "monomer"]) element(id).addEventListener("change", show);
+show();
+
+</script>
+</body>
+</html>

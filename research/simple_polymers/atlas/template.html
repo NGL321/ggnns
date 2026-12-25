@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas of simple polymers</title>
+<meta name="claude:search" content="Interactive atlas of every distinct two-monomer polymer in a neural network, sorted into families by behavior: holders, ringers, clocks, gates, change detectors, choosers and more. Pick a signal and compare all responses at once.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Atlas of simple polymers</h1>
+<p>Every way to join two monomers that does something no single monomer does. Pick a signal, and each one shows its answer.</p>
+<ul id="legend" aria-label="Monomers"></ul>
+</header>
+<div id="controls">
+<label>Signal <select id="signal"></select></label>
+<label>Shape <select id="shape" aria-label="Shape"><option value="">All shapes</option><option>line</option><option>two routes</option><option>loop</option></select></label>
+<label>Contains <select id="monomer" aria-label="Contains"><option value="">Any monomer</option><option>relay</option><option>mixer</option><option>switch</option><option>keeper</option><option>turner</option></select></label>
+</div>
+<main id="families"></main>
+<footer>
+<p>Pink wires excite and blue wires inhibit. A wire that ends in a purple dot closes a switch. “On” is a steady push of 1. The ringed monomer is the one that is read out, and a turner’s second neuron is marked 2.</p>
+<p>All weights are 1 or −1, except a control, which is −20. Every wire takes one step. Only switches bend: they stop at zero.</p>
+</footer>
+<script>const POLYMERS = /*DATA*/;</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
