@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 *.html
 !polymer/viewing/page/*.html
+!book/**
