@@ -59,9 +59,11 @@ parsed
 
 ## Step 2: blocks
 
-A block is worth finding if it repeats. There are two ways to repeat.
+A block is worth finding if it repeats. There are three ways to repeat.
 
 **Side by side.** Rows that split into equal parts become copies, if the copies mostly keep to themselves: at least twice as many wires inside a copy as across its boundary. The largest block goes first, and then the same search runs inside it. So modules made of modules come out nested, as deep as they go.
+
+**Inside itself.** If a block is made of smaller versions of itself, the levels are called `A level 0`, `A level 1`, and so on. [Recursion](recursion.md) explains what counts, and how to use the same rule at another depth.
 
 **Somewhere else.** Take the pair of neighbors that appears most often, and join each such pair into a block. Do that again with the blocks, and again, until nothing appears twice. This is how blocks grow step by step, the way a molecule grows bond by bond. Two rules keep it honest:
 

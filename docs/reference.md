@@ -47,8 +47,22 @@ Everything below comes from `from polymer import ...`.
 | `count(shape)` | `{"neurons", "wires", "learned"}`, without unrolling |
 | `run(flat, inputs, steps=1, start=None)` | values after each step, one row per step |
 | `parse(flat, name="parsed", blocks=True)` | `Flat` to shape; without `blocks`, only rows and cables |
+| `find_recursions(shape)` | the rule behind every shape that contains itself; see [Recursion](recursion.md) |
+| `with_levels(shape, levels)` | the same network with another number of levels |
 | `monomers(flat)` | a tuple of monomer names per neuron |
 | `view(networks, path="network.html", flat=None)` | write an interactive page; see [Viewing](viewing.md) |
+
+## Recursion
+
+What `find_recursions` returns, one per rule:
+
+| | |
+|---|---|
+| `.levels` | how many levels there are above the base |
+| `.holes` | how many smaller levels are in each level |
+| `.shapes` | the shape of every level, the largest first |
+| `.base` | the shape at the bottom |
+| `.at(level)` | the recursive shape at any level, as a new shape |
 
 ## Ready-made shapes
 

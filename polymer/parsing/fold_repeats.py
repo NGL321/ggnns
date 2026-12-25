@@ -10,14 +10,15 @@ from .group import Group
 from .row import Row
 
 
-def fold_repeats(block, cables):
+def fold_repeats(block, cables, known):
     """Fold neighbors that keep appearing together, again and again, so blocks grow step by step.
 
     Sizes don't have to match: two blocks are alike if the same kinds of neurons are joined by
-    the same kinds of cables. Returns {block: kind}.
+    the same kinds of cables. `known` is {block: kind} for blocks that are there already. Returns
+    the same for the new ones.
     """
     kinds = {}
-    while pairs := _most_common(_find_pairs(block, cables, kinds)):
+    while pairs := _most_common(_find_pairs(block, cables, known | kinds)):
         for pair in pairs:
             kinds[block.fold(pair.parts)] = pair.kind
     return kinds

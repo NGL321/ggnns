@@ -51,7 +51,7 @@ def test_modules_inside_modules():
     while blocks(parsed):
         found.append(blocks(parsed))
         parsed = parsed.vertices["part"].shape
-    assert found == [{"part": "4 x C"}, {"part": "4 x B"}, {"part": "4 x A"}]
+    assert found == [{"part": f"4 x A level {level}"} for level in (2, 1, 0)]
     assert {name: vertex.size for name, vertex in parsed.vertices.items()} == {"hub": (), "cells": (8,)}
 
 

@@ -12,6 +12,7 @@ polymer/
   unrolling/   shape -> blueprint -> Flat, and counting
   running/     responses, the order of computation, run
   parsing/     Flat -> rows and cables -> blocks -> shape, and the monomers
+  recursion/   shapes with holes, and the rule behind shapes that contain themselves
   shapes/      ready-made networks
   viewing/     the graph viewer; its page is plain JavaScript in viewing/page/
 docs/          these pages
@@ -21,7 +22,7 @@ tests/         one file per folder above, plus the docs and the examples
 
 Between a shape and a flat graph sits the *blueprint*: every layer, cable and weight has its place, but no wires are written out. `unroll`, `count` and `view` all start from it.
 
-Parsing works on a small tree: a `Row` is a group of neurons, a `Block` holds rows and other blocks, and a `RowCable` joins two rows. Folding only moves rows into blocks. It never touches the cables, and that is why nothing can get lost.
+Parsing works on a small tree: a `Row` is a group of neurons, a `Block` holds rows and other blocks, and a `RowCable` joins two rows. Folding only moves rows into blocks. It never touches the cables, and that is why nothing can get lost. The search for recursion goes one step further back: a `Level` is only a plan for a block, and levels may overlap, until the best ones are chosen and folded.
 
 ## Add a rule
 
@@ -46,3 +47,7 @@ pytest
 ```
 
 The tests also run every Python sample in the docs, compare its output with the text block below it, and check that the [reference](reference.md) names everything public. If a change makes the docs wrong, the tests fail.
+
+## Commits
+
+One commit per change, with the reason in the message. A bug fix comes with a test that fails without it. Everything a user would notice also gets a line in [CHANGELOG.md](../CHANGELOG.md).

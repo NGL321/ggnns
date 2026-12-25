@@ -1,0 +1,37 @@
+# Changelog
+
+What a user would notice, newest first. The reasons are in the commit messages.
+
+## Unreleased
+
+### Added
+
+- `find_recursions` finds the rule behind a shape that contains itself, and `with_levels` uses the rule at another depth. See [Recursion](docs/recursion.md).
+- `parse` finds blocks that are made of smaller versions of themselves, and calls them `A level 0`, `A level 1`, and so on.
+- Example: a fractal network.
+
+### Changed
+
+- The levels of nested modules are called `A level 0`, `A level 1`, ... after parsing. They used to be `A`, `B`, `C`.
+
+### Fixed
+
+- `parse` went on forever if a block was called, for example, `inner.inner` next to another block called `inner`.
+
+## 0.1.0
+
+The first version in separate files. It was only tracked as a whole, so this is a summary.
+
+### Added
+
+- Shapes, cables and their rules, unrolling, running, counting without unrolling
+- `parse` with rows, copies, repeated blocks and monomers
+- The viewer, as a graph and as an adjacency matrix
+- Examples, documentation and tests
+
+### Fixed, compared with the single-file draft
+
+- The first input of a stepwise list was delivered twice through `next` cables.
+- Different fixed weights kept neurons apart that are wired alike.
+- Blocks with different listed wires counted as equal.
+- A block and a row could end up at the same address after parsing.

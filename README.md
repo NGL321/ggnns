@@ -11,6 +11,7 @@ Neural networks as graphs. Every architecture is the same kind of object here: n
 | Write out every neuron and wire | [`unroll`](docs/running.md) |
 | Compute what it does | [`run`](docs/running.md) |
 | Find rows, rules and repeated blocks in a flat graph | [`parse`](docs/parsing.md) |
+| Find the rule of a network that contains itself, and use it at another depth | [`find_recursions`, `with_levels`](docs/recursion.md) |
 | Look at it, folded or unrolled | [`view`](docs/viewing.md) |
 
 ## Install
@@ -76,11 +77,14 @@ view(net, "residual.html")
 2. [Building](docs/building.md): shapes, open ends, cable rules, copies, shared and predicted weights
 3. [Running](docs/running.md): unrolling, stepping through time, saving
 4. [Parsing](docs/parsing.md): getting structure back out of a flat graph
-5. [Viewing](docs/viewing.md): the graph viewer
-6. [Reference](docs/reference.md): every public name on one page
-7. [Extending](docs/extending.md): where things live, and how to add a rule, a response or a shape
+5. [Recursion](docs/recursion.md): shapes that contain themselves
+6. [Viewing](docs/viewing.md): the graph viewer
+7. [Reference](docs/reference.md): every public name on one page
+8. [Extending](docs/extending.md): where things live, and how to add a rule, a response or a shape
 
-The [examples](examples) are short scripts, one per network: from a ring attractor, a Hopfield network, a two-way hierarchy and modules inside modules to residual networks and a hypernetwork.
+The [examples](examples) are short scripts, one per network: from a ring attractor, a Hopfield network, a two-way hierarchy, modules inside modules and a fractal network to residual networks and a hypernetwork.
+
+What changed and which bugs were fixed is in the [changelog](CHANGELOG.md).
 
 ## Limits
 
