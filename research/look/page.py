@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 LOOK = Path(__file__).parent
-SHARED = ["polymer.js", "run.js"]
+SHARED = ["page.js", "polymer.js", "run.js", "trace.js"]
 
 
 def build_page(folder, scripts, **data):
