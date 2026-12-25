@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from .describe_fixed import describe_fixed
+
 
 @dataclass
 class Cable:
@@ -23,3 +25,6 @@ class Cable:
     @property
     def rules(self):
         return ", ".join(str(axis.rule) for axis in self.axes)
+
+    def describe_fixed(self):
+        return describe_fixed(self.fixed)

@@ -5,9 +5,9 @@ from dataclasses import replace
 import numpy as np
 
 from ..building import Cable, PlacedShape, Shape, describe
+from ..rules import rule_key
 from .cables_in import cables_in
 from .row import Row
-from .rule_key import rule_key
 from .strip_copies import strip_copies
 
 

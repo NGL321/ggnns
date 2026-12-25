@@ -2,10 +2,12 @@
 
 from collections import defaultdict
 
+from ..rules import rule_key
+from .clear_boundaries import clear_boundaries
+from .find_boundary import find_boundary
 from .find_home import find_home
-from .pair import Pair
+from .group import Group
 from .row import Row
-from .rule_key import rule_key
 
 
 def fold_repeats(block, cables):
@@ -26,23 +28,11 @@ def _most_common(pairs):
     by_kind = defaultdict(list)
     for pair in pairs:
         by_kind[pair.kind].append(pair)
-    groups = [_with_clear_boundaries(alike) for alike in by_kind.values()]
+    groups = [clear_boundaries(alike) for alike in by_kind.values()]
     groups = [alike for alike in groups if len(alike) > 1]
     if not groups:
         return []
     return max(groups, key=lambda alike: (len(alike), -sum(pair.boundary for pair in alike)))
-
-
-def _with_clear_boundaries(pairs):
-    """Leave out every pair that overlaps another with an equal or smaller boundary.
-
-    In a chain of equal parts, any cut is as good as the next, so no pair is left.
-    """
-    return [
-        pair
-        for pair in pairs
-        if not any(other is not pair and pair.overlaps(other) and other.boundary <= pair.boundary for other in pairs)
-    ]
 
 
 def _find_pairs(block, cables, kinds):
@@ -76,7 +66,7 @@ def _find_pairs(block, cables, kinds):
         kind, parts = min(
             (pair_kind(one, other), [one, other]), (pair_kind(other, one), [other, one]), key=lambda x: x[0]
         )
-        pairs.append(Pair(parts, kind, _boundary(parts, cables)))
+        pairs.append(Group(parts, kind, find_boundary(parts, cables)))
     return sorted(pairs, key=lambda pair: min(block.parts.index(part) for part in pair.parts))
 
 
@@ -88,9 +78,3 @@ def _cable_kind(cable, source, target):
 
     rules = [rule_key(axis.rule, exact=False) for axis in cable.axes]
     return str((place(source), place(target), rules, cable.next, cable.describe_fixed()))
-
-
-def _boundary(parts, cables):
-    inside = {row for part in parts for row in part.rows()}
-    seen = {cable.source for cable in cables if (cable.source in inside) != (cable.target in inside)}
-    return len(seen)

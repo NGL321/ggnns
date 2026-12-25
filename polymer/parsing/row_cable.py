@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from math import prod
 
+from ..building import describe_fixed
 from .row import Row
 
 
@@ -25,8 +26,4 @@ class RowCable:
         return prod(axis.wire_count() for axis in self.axes)
 
     def describe_fixed(self):
-        """The fixed weights, if there are few enough to say something about the cable."""
-        if self.fixed is None:
-            return "learned"
-        values = sorted({float(f"{value:.4g}") for value in self.fixed})
-        return str(values) if len(values) <= 2 else "fixed"
+        return describe_fixed(self.fixed)

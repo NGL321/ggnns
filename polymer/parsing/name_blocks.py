@@ -1,13 +1,13 @@
 """Give names to the blocks that parsing finds."""
 
 from collections import defaultdict
-from string import ascii_uppercase
 
+from ..rules import rule_key
 from .find_home import find_home
+from .letters import letters
 from .make_unique import make_unique
 from .name_parts import name_parts
 from .row import Row
-from .rule_key import rule_key
 from .strip_copies import strip_copies
 
 
@@ -23,7 +23,7 @@ def name_blocks(root, cables, flat):
     for number, blocks in enumerate(alike.values()):
         _put_parts_in_order(blocks)
         _name_parts_alike(blocks, flat)
-        _name_shapes(_letters(number), blocks, cables)
+        _name_shapes(letters(number), blocks, cables)
     _put_parts_in_order([root])
     root.names = name_parts(root, flat)
 
@@ -66,7 +66,7 @@ def _name_parts_alike(blocks, flat):
     """Name the parts after their neurons if all the blocks agree on a name. Otherwise, use a, b, c, ..."""
     suggestions = zip(*(name_parts(block, flat) for block in blocks))
     names = [
-        options[0] if len(set(options)) == 1 else _letters(place).lower() for place, options in enumerate(suggestions)
+        options[0] if len(set(options)) == 1 else letters(place).lower() for place, options in enumerate(suggestions)
     ]
     for block in blocks:
         block.names = make_unique(block.parts, names)
@@ -90,13 +90,3 @@ def _sizes(block):
     """The sizes of the rows inside, leaving out repeats, as in "64-32"."""
     sizes = [len(row.members) // row.parent.copies_around() for row in block.rows()]
     return "-".join(str(size) for size, before in zip(sizes, [None, *sizes]) if size != before)
-
-
-def _letters(number):
-    """A, B, ..., Z, AA, AB, ..."""
-    letters = ""
-    number += 1
-    while number:
-        number, place = divmod(number - 1, 26)
-        letters = ascii_uppercase[place] + letters
-    return letters

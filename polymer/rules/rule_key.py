@@ -1,6 +1,6 @@
 """Compare rules."""
 
-from ..rules import Listed
+from .listed import Listed
 
 
 def rule_key(rule, exact):

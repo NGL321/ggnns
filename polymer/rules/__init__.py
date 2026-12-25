@@ -10,6 +10,7 @@ from .listed import Listed
 from .pick import Pick, pick
 from .ring import Ring, ring
 from .rule import Rule
+from .rule_key import rule_key
 from .slide import Slide, slide
 from .wires import Wires
 
@@ -32,5 +33,6 @@ __all__ = [
     "full",
     "pick",
     "ring",
+    "rule_key",
     "slide",
 ]

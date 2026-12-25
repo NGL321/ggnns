@@ -1,14 +1,14 @@
-"""Two neighboring parts that could become a block."""
+"""Neighboring parts that could become a block."""
 
 from dataclasses import dataclass
 
 
 @dataclass(eq=False)
-class Pair:
-    """Two parts and what they look like together.
+class Group:
+    """Some parts and what they look like together.
 
-    parts      the two parts, in an order that is the same for equal pairs
-    kind       equal for pairs that look alike, whatever their sizes
+    parts      the parts, in an order that is the same for equal groups
+    kind       equal for groups that look alike
     boundary   how many rows can be seen across the boundary: rows inside that are heard outside,
                and rows outside that are heard inside
     """
