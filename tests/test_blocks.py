@@ -180,3 +180,22 @@ def test_a_block_and_a_row_never_share_an_address():
     flat = unroll(shape)
     parsed = parse(flat)
     assert len(parsed.originals.neurons) == 5 and unroll(parsed) == flat
+
+
+def ladder(steps):
+    """Down a few rows and up again, with a shortcut at every step. The names go deeper and deeper."""
+    shape = Shape(f"Ladder {steps}")
+    x = shape.open("x", 4)
+    down = shape.cable(x, shape.neurons("down", 4, response="relu"))
+    up = shape.cable(down, shape.neurons("up", 4, response="relu"), copy, fixed=1)
+    if steps:
+        inner = shape.add("inner", ladder(steps - 1), x=down)
+        shape.cable(inner.up, up)
+    return shape
+
+
+@pytest.mark.parametrize("steps", range(1, 6))
+def test_blocks_with_nested_names_can_be_kept_apart(steps):
+    """This used to go on forever: no number at the end of inner.inner helps next to a block called inner."""
+    flat = unroll(ladder(steps))
+    assert unroll(parse(flat)) == flat

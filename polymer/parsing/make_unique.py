@@ -7,11 +7,16 @@ def make_unique(parts, names):
     """Add #2, #3, ... to names that would clash.
 
     Names are also addresses: a part x in a block b is found at b.x. So a row can't be called
-    b.x if there is a block called b. Rows keep their names if possible, and blocks give way.
+    b.x if there is a block called b. Rows keep their names if possible, and blocks give way,
+    shorter addresses to longer ones: next to b.x, a number helps in b#2, but not in b.x#2.
     """
+
+    def turn(place):
+        return not isinstance(parts[place], Row), -names[place].count(".")
+
     unique = {}
-    for part in sorted(parts, key=lambda part: not isinstance(part, Row)):
-        wanted = names[parts.index(part)]
+    for place in sorted(range(len(parts)), key=turn):
+        part, wanted = parts[place], names[place]
         name, number = wanted, 2
         while any(_clash(part, name, other, taken) for other, taken in unique.items()):
             name, number = f"{wanted}#{number}", number + 1
