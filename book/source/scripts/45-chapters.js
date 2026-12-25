@@ -1,0 +1,7 @@
+/* chapters */
+{const ch=[...document.querySelectorAll('main.chap')],tabs=[...document.querySelectorAll('#toc a')];document.documentElement.classList.add('js');
+const go=first=>{const h=decodeURIComponent(location.hash.slice(1)),t=h?document.getElementById(h):null,c=t?.closest('main.chap')||ch[0];ch.forEach(m=>m.hidden=m!==c);tabs.forEach(a=>{const on=a.hash==='#'+c.id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const on=tabs.find(a=>a.hash==='#'+c.id),bar=$('#toc');bar.scrollLeft=on.offsetLeft-bar.offsetLeft-60;if(t&&t!==c)t.scrollIntoView();else if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());go(1)}
+
+const H=window.claude?.hot,ids=['att','pvo','pvb','pvj','skew','spn','la','lb','lc','lw','sa','ss','oa','ob','op','oq','shn','aw','ma','mb','gwn','rw','eh','sw2','thn','bdn','tfn','fds','fdd','r3s','lpk','bsa','bss','tns'];H?.snapshot?.(()=>({...Object.fromEntries(ids.map(i=>[i,$('#'+i).value])),th:ST.th,k:ST.k,s:ST.s,w:ST.w,sh:ST.sh,gw:ST.gw,th2:ST.th2,bd:ST.bd,tf:ST.tf,lm:ST.lm,hz:ST.hz}));const back=d=>{if(d?.bd)ST.setBd(d.bd);ids.forEach(i=>{if(d?.[i]!=null&&d[i]!==$('#'+i).value){$('#'+i).value=d[i];$('#'+i).dispatchEvent(new Event('input'))}});if(d?.th)ST.setTh(d.th);if(d?.k)ST.setK(d.k);if(d?.s)ST.setS(d.s);if(d?.w)ST.setW(d.w);if(d?.sh)ST.setSh(d.sh);if(d?.gw)ST.setGw(d.gw);if(d?.th2)ST.setTh2(d.th2);if(d?.tf)ST.setTf(d.tf);if(d?.lm)ST.setLm(d.lm);if(d?.hz!=null)ST.setHz(d.hz)};H?.ready?H.ready(back):back(H?.data);
+}

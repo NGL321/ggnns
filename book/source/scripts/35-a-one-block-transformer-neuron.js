@@ -1,0 +1,31 @@
+/* a one-block transformer, neuron by neuron */
+{const N=[],ix={},X0=[64,124,184],add=(k,st,t,x,y,s=[])=>{ix[k]=N.length;N.push({k,st,t,x:X0[t]+x,y,s:s.map(([a,g])=>[ix[a],g==null?null:ix[g]])})},T3=[0,1,2];
+T3.forEach(t=>[0,1].forEach(i=>add('x'+t+i,0,t,-6+12*i,14)));
+T3.forEach(t=>['q','k','v'].forEach((c,j)=>[0,1].forEach(i=>add(c+t+i,1,t,-22.5+18*j+8.6*i,40,[['x'+t+0],['x'+t+1]]))));
+T3.forEach(v=>T3.slice(0,v+1).forEach(u=>add('s'+v+u,2,v,13*(u-v/2),72,[0,1].map(i=>['k'+u+i,'q'+v+i]))));
+T3.forEach(v=>add('r'+v,3,v,0,94,T3.slice(0,v+1).map(u=>['s'+v+u])));
+T3.forEach(v=>T3.slice(0,v+1).forEach(u=>add('a'+v+u,4,v,13*(u-v/2),116,[['s'+v+u,'r'+v]])));
+T3.forEach(v=>[0,1].forEach(i=>add('y'+v+i,5,v,-6+12*i,148,[['x'+v+i],...T3.slice(0,v+1).flatMap(u=>[0,1].map(j=>['v'+u+j,'a'+v+u]))])));
+T3.forEach(t=>[0,1,2,3].forEach(i=>add('h'+t+i,6,t,-15+10*i,172,[['y'+t+0],['y'+t+1]])));
+T3.forEach(t=>[0,1].forEach(i=>add('z'+t+i,7,t,-6+12*i,196,[['y'+t+i],...[0,1,2,3].map(j=>['h'+t+j])])));
+const kd=q=>kinds(-1,q.s.map(e=>e[0]),q.s.some(e=>e[1]!=null)?{1:1}:{}),Y=[14,40,72,94,116,148,172,196],R=['tokens','q, k, v','scores','totals','shares','gather','hidden','write'],
+D=['Three tokens arrive, two numbers each. Nothing has been heard yet.','18 mixers. Each token makes its own query, key and value. No token hears another yet.','6 mixers with switches. A token hears the keys of the tokens so far, through wires whose strength is set by its own query. This is the first contact between tokens.','2 mixers and 1 relay. Each token adds up its scores. The first token has only one score, so its listener is a relay.','6 relays with switches. Each score passes through a wire set by the total, which turns it into a share.','6 mixers with switches. Each token gathers the values of the tokens so far, through wires set by the shares. A plain wire of strength 1 also brings its own earlier value.','12 mixers with a bent response. Each token works on its own again.','6 mixers. The hidden layer writes back, and another plain wire of strength 1 carries the token past it.'],
+C=[['Listeners','',18,6,3,6,6,12,6]];
+let m='stage';const g=RG('tfn',()=>draw()),r=3.7,E=N.flatMap((q,v)=>q.s.map(([u,w])=>({u,v,w,st:q.st,x:N[u].t!==q.t}))),skip=e=>e.w==null&&(e.st===5||e.st===7)&&N[e.u].k[0]===(e.st===5?'x':'y');
+const curve=e=>{const a=N[e.u],b=N[e.v];if(skip(e)){const s=a.k.at(-1)==='0'?-1:1,X=X0[a.t]+s*27;return[`M${a.x+s*r} ${a.y}C${X} ${a.y+4} ${X} ${a.y+16} ${X} ${a.y+22}V${b.y-20}C${X} ${b.y-10} ${X} ${b.y-2} ${b.x+s*(r+.6)} ${b.y}`,[X,(a.y+b.y)/2]]}const q=Math.hypot(b.x-a.x,b.y-a.y),x=(b.x-a.x)/q,y=(b.y-a.y)/q;return[`M${a.x+x*r} ${a.y+y*r}L${b.x-x*(r+.5)} ${b.y-y*(r+.5)}`,[(a.x+b.x)/2,(a.y+b.y)/2]]};
+const line=(e,w,o,gt)=>{const[d,p]=curve(e),c=e.w!=null?'var(--swi)':'var(--ink)';return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`+(gt&&e.w!=null?`<path d="M${N[e.w].x} ${N[e.w].y}L${p}" stroke="var(--swi)" stroke-width=".45" stroke-dasharray="1.6 1.4" opacity=".75"/><circle cx="${p[0]}" cy="${p[1]}" r="1.1" fill="var(--swi)"/>`:'')};
+const draw=()=>{const k=g()-1,st=m==='stage';$('#tfv').textContent=`${k+1} of 8, ${R[k]}`;let h=T3.map(t=>`<rect x="${X0[t]-28.5}" y="3" width="57" height="202" rx="5" fill="${m==='cut'?['var(--pos)','var(--neg)','var(--blk)'][t]:'var(--soft)'}" opacity="${m==='cut'?.2:.55}"/><text x="${X0[t]}" y="-1" font-size="6.4" font-weight="600" text-anchor="middle" fill="var(--ink)">token ${t+1}</text>`).join('')+R.map((q,i)=>`<text x="2" y="${Y[i]+2}" font-size="6" font-weight="${st&&i===k?700:400}" fill="var(--ink)" opacity="${st&&i!==k?.7:1}">${q}</text>`).join('');
+if(st)h+=E.filter(e=>e.st<k).map(e=>line(e,.35,.4)).join('')+E.filter(e=>e.st===k).map(e=>line(e,1.1,1,1)).join('');
+else if(m==='cross')h+=E.filter(e=>!e.x).map(e=>line(e,.3,.22)).join('')+E.filter(e=>e.x).map(e=>line(e,1.1,1)).join('');
+else h+=E.filter(e=>e.w==null).map(e=>line(e,.6,.9)).join('');
+h+=N.map((q,i)=>{const f=st&&q.st>k;if(f)return`<circle cx="${q.x}" cy="${q.y}" r="${r}" fill="var(--pane)" stroke="var(--ink)" stroke-width=".4" stroke-dasharray="1.6 1.4" opacity=".55"/>`;const pl=q.s.filter(e=>e[1]==null).map(e=>e[0]),K=!q.st?[]:m==='cut'?(pl.length?kinds(-1,pl,{}):[]):kd(q);return K.length?`<circle cx="${q.x}" cy="${q.y}" r="${r}" fill="var(--pane)"/>`+pie(q.x,q.y,r,K,st&&q.st===k?1.1:.5):`<circle cx="${q.x}" cy="${q.y}" r="${r}" fill="var(--pane)" stroke="var(--ink)" stroke-width="${st&&k===0?1.1:.5}"/>`}).join('');
+$('#tfg').setAttribute('viewBox','0 -9 214 216');S($('#tfg'),h);
+const b=[0];N.forEach((q,i)=>{if(i&&q.st!==N[i-1].st)b.push(i)});b.push(63);
+const show=e=>m==='cut'?e.w==null:m==='cross'?e.x:true;
+$('#tfm').setAttribute('viewBox','-1 -1 65 65');S($('#tfm'),`<rect width="63" height="63" fill="var(--pane)" stroke="var(--ink)" stroke-width=".3"/>`+(st?`<rect x="0" y="${b[k]}" width="63" height="${b[k+1]-b[k]}" fill="var(--soft)"/>`:'')+b.slice(1,-1).map(q=>`<path d="M0 ${q}H63M${q} 0V63" stroke="var(--ink)" stroke-width=".1" opacity=".6"/>`).join('')+E.map(e=>`<rect x="${e.u}" y="${e.v}" width="1" height="1" fill="${e.w!=null?'var(--swi)':'var(--ink)'}" opacity="${show(e)?1:.13}"/>`).join(''));
+$('#tfx').textContent=st?D[k]:m==='cross'?`${E.filter(e=>e.x).length} wires run between tokens, and ${E.filter(e=>e.x&&e.w!=null).length} of them are switched. They sit in two places: where scores are made and where values are gathered.`:`${E.filter(e=>e.w!=null).length} of the ${E.length} wires are gone. No path is left from one token to another. Each column is an ordinary residual network.`;
+$('#tfn').disabled=!st;document.querySelectorAll('#tfb button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.m===m));ST.tf=m};
+const cnt={};N.forEach(q=>{if(!q.st)return;const a=kd(q).join(' + ');cnt[a]=(cnt[a]||0)+1});
+S($('#tft'),[['Neurons',N.length],['Listeners',N.length-6],...Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([a,b])=>['\u2003'+a[0].toUpperCase()+a.slice(1),b]),['\u2003Keeper',0],['Monomers',56],['Wires',E.length],['\u2003Switched',E.filter(e=>e.w!=null).length],['\u2003Between tokens',E.filter(e=>e.x).length]].map(([a,b])=>`<tr><td>${a}</td><td><strong>${b}</strong></td></tr>`).join(''));
+$('#tfb').onclick=e=>{const q=e.target.dataset.m;if(q){m=q;draw()}};ST.setTf=q=>{m=q;draw()};draw()}
+

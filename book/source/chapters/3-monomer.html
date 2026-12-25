@@ -1,0 +1,119 @@
+<main class="chap" id="monomer">
+<header class="op"><p class="cn">Chapter 3</p><h1>What is a monomer?</h1><p class="ld">Chemists build enormous molecules from a short list of small ones. This chapter looks for the short list.</p></header>
+<section id="kit"><h2>From atoms to polymers</h2>
+<p>Borrow three words from chemistry. A neuron plays the part of an <strong>atom</strong>, and a wire is the bond between two. A <strong>monomer</strong> is a group of neurons that can't be divided, even when it is taken out of its network and looked at alone. A <strong>polymer</strong> is monomers joined together, and so are most familiar networks.</p>
+<div class="three" id="kits"></div>
+<p>"Looked at alone" matters. Inside a network, two neurons can seem inseparable only because something further on listens to both. Take them out, and if nothing holds them together, they were never one piece.</p>
+</section>
+
+
+<section id="four"><h2>Five elementary monomers</h2>
+<p>Every neuron that listens is the center of its own small group: itself and everyone it hears. What can that group be? Three questions about the listener give the first four. The fifth takes two listeners at once.</p>
+<div class="four" id="monos"></div>
+<style>:root{--swi:light-dark(#6b3fd1,#b99cff);--trn:light-dark(#0a8a68,#4fd6ab)}#monos{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.read{margin-bottom:22px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,32px);margin-block:14px}.four p{font-size:15px;margin:8px 0 0}@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<div class="scroll"><table><thead><tr><th>Question</th><th>If not</th><th>If so</th></tr></thead><tbody>
+<tr><td>Does it hear more than one neuron?</td><td>Relay</td><td>Mixer</td></tr>
+<tr><td>Does it hear itself?</td><td>It only passes things on</td><td>Keeper</td></tr>
+<tr><td>Can another neuron change what it hears?</td><td>Its wires are fixed</td><td>Switch</td></tr>
+<tr><td>Does a second listener push back on it?</td><td>It holds its place</td><td>Turner, together with that second one</td></tr></tbody></table></div>
+<p style="margin-top:14px">The answers combine. The memory cell of an LSTM hears itself through a wire that another neuron controls, so it is a keeper and a switch at once. No single listener falls outside the first three questions. A turner is different: it is two listeners, each hearing the other, and only the pair does what it does.</p>
+<p>The switch looks like the odd one out: a wire that ends on another wire. That drawing is a shorthand. Built in full, it is an ordinary listener with one strong inhibitory wire, as the next section shows.</p>
+<p class="note">A bent response isn't a sixth monomer. It is something any of the five can carry, much as a side group hangs from a molecule. The list could even be shorter: a relay is a mixer that hears one neuron, and a keeper unrolled in time is a chain of relays. But at this level the list goes by what a group does, not by how it is wired.</p>
+</section>
+
+
+<section id="buildswitch"><h2>Building a switch</h2>
+<p>A switch needs no new part, only an inhibitory wire. Neuron B hears the signal A. Neuron C can close the switch, by pushing B down harder than A can push it up.</p>
+<div class="scroll eq" data-tex="B=\underbrace{\operatorname{ReLU}}_{\text{stops at }0}\big(\underbrace{1\cdot A}_{\text{excites}}\;-\;\underbrace{5\cdot C}_{\text{inhibits}}\big)"></div>
+<div class="two" style="gap:4px 32px"><label for="bsa">A <input type="range" id="bsa" min="0" max="5" step="0.5" value="3"><output id="bsav"></output></label><label for="bss">C <input type="range" id="bss" min="0" max="1" step="0.1" value="0"><output id="bssv"></output></label></div>
+<div class="two" id="bsw"><figure><svg id="bsg" role="img" aria-label="A excites the listener B and C inhibits it"></svg></figure><figure><svg id="bsm" role="img" aria-label="Three by three matrix of the switch" style="max-width:300px"></svg><figcaption>All of it is one fixed matrix. Nothing in it changes when the switch flips.</figcaption></figure></div>
+<p class="read" id="bsx" aria-live="polite"></p>
+<h3>Why inhibition is what it takes</h3>
+<p>Suppose every wire excites and no signal is negative. Then no total ever drops below zero, so ReLU never bends, and raising one neuron can never quiet another. The bend is there, but nothing reaches it. An inhibitory wire does.</p>
+<p>Not every inhibitory wire makes a switch. A weak one only subtracts, and its listener is still a mixer. <strong>A switch is a listener that one sender can silence, whatever the others say.</strong> Here A never exceeds 5, so a wire of −5 is just strong enough.</p>
+<p>Cut either wire and that behavior is gone, so the switch is an elementary monomer. It has the outline of a mixer, but it does something else, and at this level what a group does is what counts.</p>
+<h3>Turned around</h3>
+<p>This switch is open until C closes it. For one that stays shut until S opens it, inhibit B all the time and let S cancel that: B = ReLU(A + 5S − 5). A bend moved up to 5 does the same thing. In a common account of the brain, the thalamus works this way: steady inhibition holds it back, and a pause lets it speak (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3855885">review</a>).</p>
+<h3>Other gates are polymers</h3>
+<div class="three" id="bsp"></div>
+<p>A dial can also be built from the first kind alone, approximately. Give many switches the same signal and let each open at its own level. With 16 of them the worst error is 0.16 for signals up to 5, and with 64 it is 0.04. A cell membrane works in a similar way: each ion channel is open or shut, and together they act as a dial.</p>
+<p>From here on, a switch is drawn folded, as a purple dot on the wire it controls. Then A seems to change with the values, which we write as A(x). Unfold every switch and A is fixed again, at the price of more neurons and more steps.</p>
+<p class="note">The dial multiplies A by its setting S, using A × S = ((A + S)² − (A − S)²) / 4. The review was read in part.</p>
+</section>
+
+<section id="buildturn"><h2>Building a turner</h2>
+<p>Now put an inhibitory wire inside a loop. Neuron x excites y, and y inhibits x. A steady push of 2 keeps x going.</p>
+<div class="scroll eq" data-tex="\begin{bmatrix}x\\ y\end{bmatrix}\leftarrow\underbrace{\begin{bmatrix}0&-1\\ 1&0\end{bmatrix}}_{\text{one of each sign}}\begin{bmatrix}x\\ y\end{bmatrix}+\underbrace{\begin{bmatrix}2\\ 0\end{bmatrix}}_{\text{push}}"></div>
+<label for="tns">Step <input type="range" id="tns" min="0" max="12" step="1" value="0"><output id="tnv">0</output></label>
+<div class="two" id="tnw"><figure><svg id="tng" role="img" aria-label="Neuron x excites y, and y inhibits x"></svg></figure><figure><svg id="tnt" role="img" aria-label="Values of x, y and a keeper at each step"></svg><figcaption>Larger dots are larger values. The keeper started at the same value as x.</figcaption></figure></div>
+<p class="read" id="tnx" aria-live="polite"></p>
+<p>A keeper remembers <strong>how much</strong>. A turner remembers <strong>where in a cycle it is</strong>, like the hand of a clock. That makes it the part for rhythm, timing and order.</p>
+<p>Neither neuron knows this alone. When x says 1, it may be rising or falling, and only y can tell which. The position is held by the pair, so the pair can't be divided. Cut either wire and the turning stops.</p>
+<h3>Where inhibition leads</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Only excitation</th><th>With inhibition</th></tr></thead><tbody>
+<tr><td><strong>No loop</strong></td><td>Relay and mixer</td><td>Switch</td></tr>
+<tr><td><strong>Loop</strong></td><td>Keeper</td><td>Turner</td></tr></tbody></table></div>
+<p style="margin-top:14px">Two neurons can turn only if one wire between them excites and the other inhibits. If both have the same sign, the loop fades, holds, grows or flips from step to step, but it never goes around. Larger loops can turn without inhibition, and one of them comes up later in this chapter.</p>
+<h3>Why stop at five?</h3>
+<p>With a straight-line response, what any loop does generally splits into two kinds of piece:</p>
+<div class="scroll eq" data-tex="\underbrace{\begin{bmatrix}r\end{bmatrix}}_{\text{keeper}}\qquad\underbrace{r\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}}_{\text{turner}}"></div>
+<p>One number holds, fades or grows. A pair does the same while it turns. There is no third kind, so loops add two monomers to the list and no more. A bent response can shape and combine them, and whether it can add something new is still open.</p>
+<p class="note">r is how much is left after each step, and θ is how far the pair turns in one step. The pair above has r = 1 and turns a quarter of the way around. Splitting a loop like this may mix the neurons, as in Chapter 1, so the pieces don't always sit on separate neurons.</p>
+</section>
+
+<section id="zoo"><h2>What about larger monomers?</h2>
+<p>There are many. Here is every loop-free monomer of up to four neurons. The colored neuron is the last listener.</p>
+<div id="zoos"></div>
+<style>#zoos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 18px;margin-block:14px 18px}#zoos p{font-size:14px;margin:4px 0 0;line-height:1.35}#zoos .on p{font-weight:600}#zoos .on svg{background:var(--soft);border-radius:8px}</style>
+<p>They multiply fast. There are 31 with five neurons, 302 with six and 5,984 with seven. But look at what they share: <strong>one listener hears everyone else.</strong> That is true of every loop-free monomer, whatever its size.</p>
+<h3>Why it has to be so</h3>
+<p>With no loops, some neuron comes last and sends to nobody in the group. The only way to be linked to it is to send to it. A monomer needs every pair linked, so everyone sends to the last one.</p>
+<p>So a large loop-free monomer is a mixer whose senders also talk among themselves. The list covers it: the mixer holds it together, and the extra wires inside are relays and mixers of their own.</p>
+<h3>What makes one elementary</h3>
+<p>Two things. <strong>Every wire is needed for what it does, and what it does doesn't split into simpler monomers.</strong> The shaded drawings pass: they are the plain mixer at each size, and at size two the relay. In the others, the extra wires do a job of their own beside the mixing, so what they do can be split. With a strong inhibitory wire, the shaded drawings are also where switches live.</p>
+<p class="note">All wirings of two to five neurons were checked by computer. The counts for six and seven follow from the rule above: one listener, plus any loop-free wiring of the rest (<a href="https://oeis.org/A003087">sequence A003087</a>).</p>
+<h3>And with loops?</h3>
+<p>Besides the keeper and the turner, some larger loops can't lose a single wire without falling apart: one with three neurons, three with four and sixteen with five.</p>
+<div class="four" id="zool"></div>
+<p>They pass the first half of the test and not the second. What a loop does is generally a blend of holding and turning, so these are keepers and turners sharing neurons. The next section takes the smallest one apart.</p>
+</section>
+
+
+<section id="fold"><h2>Folding and unfolding</h2>
+<p>The same network can be drawn small or large. An RNN is a small drawing with a loop. Give every step its own copy of the neurons and the loop is gone, leaving a long drawing that looks like an MLP with every layer the same. Going one way is <strong>unfolding</strong>. Going back is <strong>folding</strong>.</p>
+<p>Choose how many steps to unfold. Then let the copies drift apart, so that each layer's weights are a little different.</p>
+<div class="two" style="gap:4px 32px;margin-block:0"><label for="fds">Steps <input type="range" id="fds" min="1" max="5" step="1" value="4"><output id="fdsv"></output></label><label for="fdd">Drift <input type="range" id="fdd" min="0" max="1" step="0.05" value="0"><output id="fddv"></output></label></div>
+<div class="fdg"><figure><svg id="fd1" role="img" aria-label="Two neurons that hear themselves and each other"></svg><figcaption>Folded</figcaption></figure><figure><svg id="fd2" role="img" aria-label="The same two neurons, copied once for each step"></svg><figcaption>Unfolded</figcaption></figure></div>
+<style>.fdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(12px,3vw,32px);align-items:end;margin-block:14px}.fdg figcaption{text-align:center}@media(max-width:620px){.fdg{grid-template-columns:minmax(0,1fr)}.fdg figure:first-child svg{max-width:170px;margin-inline:auto}}</style>
+<p class="read" id="fdx" aria-live="polite"></p>
+<p>With no drift, the two drawings are the same network, and either can be turned into the other. With any drift at all, no single loop reproduces the layers. That is an ordinary MLP.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Folded</th><th>Unfolded</th></tr></thead><tbody>
+<tr><td><strong>Shows</strong></td><td>The loop, so where memory lives</td><td>Every step, so what happens when</td></tr>
+<tr><td><strong>Weights</strong></td><td>Each appears once</td><td>Repeated, with room to differ</td></tr>
+<tr><td><strong>Its parts</strong></td><td>Don't explain the whole (Chapter 4)</td><td>Explain it exactly</td></tr></tbody></table></div>
+<p style="margin-top:14px">Neither is the true drawing. <strong>Fold to name a thing. Unfold to explain it.</strong> Unfolding is also a way to grow: make copies, then let them become different. Genes do the same when one is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9306413/">duplicated and the copies diverge</a>. So two forces pull on a network's size. Folding pulls toward the fewest pieces, and drifting copies pull toward more.</p>
+<h3>When can neurons be folded together?</h3>
+<p>Two neurons are twins if they hear the same things at the same strengths, so they always say the same number. Twins can become one neuron. Whoever listened to both adds the two weights together.</p>
+<div class="two"><figure><svg id="tw1" role="img" aria-label="A sender of 2 feeding two twins that both say 1, heard with weights 0.3 and 0.5 to give 0.8"></svg><figcaption style="text-align:center">Two twins, heard at 0.3 and 0.5</figcaption></figure><figure><svg id="tw2" role="img" aria-label="The twins folded into one neuron, heard with weight 0.8"></svg><figcaption style="text-align:center">Folded into one, heard at 0.8</figcaption></figure></div>
+<p>This works for any response, bent or straight. It is the input tree from Chapter 1 put to work: neurons with the same input tree can share a drawing.</p>
+<p>A straight-line response allows a more drastic fold. Three straight layers in a row do exactly what one layer can, so all that depth folds away. <strong>The bent response is what makes depth worth having.</strong></p>
+<h3>Does the ring of three fold?</h3>
+<p>It looks like a keeper stretched over three neurons, so it ought to fold into one. Step it forward and see.</p>
+<label for="r3s">Step <input type="range" id="r3s" min="0" max="6" step="1" value="0"><output id="r3v">0</output></label>
+<div class="two"><figure><svg id="r31" role="img" aria-label="Three neurons in a ring passing their values along" style="max-width:300px;margin-inline:auto"></svg><figcaption style="text-align:center">The ring. Each neuron passes its number on.</figcaption></figure><figure><svg id="r32" role="img" aria-label="The same three numbers as one average that stays and an arrow that turns" style="max-width:300px;margin-inline:auto"></svg><figcaption style="text-align:center">The same numbers, seen as an average and a turning arrow.</figcaption></figure></div>
+<p class="read" id="r3x" aria-live="polite"></p>
+<p>It doesn't. A keeper holds one number, and the ring holds three. What it can do is come apart under the "mix the neurons" redraw into one keeper, which holds the average, and one <strong>turner</strong>, which holds everything else:</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}}_{\text{ring of three}}\\[8pt] \cong\;\begin{bmatrix}\underbrace{1}_{\text{keeper}}&0&0\\[4pt] 0&-0.5&-0.87\\ 0&\underbrace{0.87}_{\text{turner}}&-0.5\end{bmatrix}\end{gathered}"></div>
+<p>Every wire in the ring excites, yet a turner is hiding in it, and it shows up with one weight of each sign. Nothing smaller could stand in for it: with a response that only ever rises, a neuron listening to itself can fade, hold, grow or flip back and forth. Any longer rhythm needs at least two neurons.</p>
+<p class="note">The sign ≅ means "the same up to mixing the neurons", which needs a straight-line response. Checked by computer: no network of fewer than three neurons reproduces the ring's echoes, and four bent neurons made of two pairs of twins match their two-neuron fold to rounding error. Folding by input trees is the idea of a graph fibration, cited in Chapter 1. <a href="https://arxiv.org/abs/2608.25598">Boldi and colleagues 2026</a> extend it to weighted graphs and use it to compress trained networks (read in summary).</p>
+</section>
+
+<section id="monosofar"><h2>The monomer, so far</h2>
+<ul><li><strong>A monomer</strong> is a group that can't be divided, even on its own.</li><li><strong>It is elementary</strong> when every wire is needed for what it does, and what it does doesn't split into simpler monomers.</li><li><strong>There are five:</strong> relay, mixer, switch, keeper and turner. They can be combined.</li><li><strong>A switch</strong> is a listener that one sender can silence, through strong inhibition. On/off is one monomer. A dial is a polymer.</li><li><strong>A turner</strong> is two neurons that push on each other with opposite signs. A keeper holds an amount, and a turner holds a place in a cycle.</li><li><strong>Without loops,</strong> every monomer is built around one listener that hears all the rest.</li><li><strong>Fold</strong> to name a network, and <strong>unfold</strong> to explain it. Only what repeats can be folded.</li></ul>
+<h3>Still open</h3>
+<ul><li>The case for stopping at five assumes a straight-line response. Can a bent loop do something that isn't holding, turning, switching or a mix of them?</li><li>Folding every set of twins always ends at the same smallest drawing (Boldi and colleagues 2026). With bent responses, could something smaller still behave the same without being a fold of twins?</li></ul>
+</section>
+
+<div class="pn"><a href="#atom">Back to Chapter 2</a><a class="fw" href="#joining">Next: How do monomers join?</a></div>
+</main>
+

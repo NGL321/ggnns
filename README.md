@@ -84,6 +84,8 @@ view(net, "residual.html")
 
 The [examples](examples) are short scripts, one per network: from a ring attractor, a Hopfield network, a two-way hierarchy, modules inside modules and a fractal network to residual networks and a hypernetwork.
 
+The ideas behind the library are in [the book](book/README.md), an interactive page.
+
 What changed and which bugs were fixed is in the [changelog](CHANGELOG.md).
 
 ## Limits

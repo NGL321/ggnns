@@ -1,0 +1,90 @@
+<main class="chap" id="question">
+<header class="op"><p class="cn">Chapter 1</p><h1>One language for networks</h1><p class="ld">Every network in this book is the same kind of object: neurons sending weighted messages. This chapter sets up that view and the rules for using it.</p></header>
+<section id="problem"><h2>The problem</h2>
+<p>An MLP, a Hopfield network and a transformer are usually taught with different diagrams, different words and different math. Yet each one is a set of simple units passing weighted signals to one another. If it is the same object every time, one language should be enough to describe them all, and the differences between them should show up as patterns in that object.</p>
+<p>That most architectures can be written as message passing on a graph is not new. <a href="https://arxiv.org/abs/2104.13478">Bronstein and colleagues 2021</a> say so directly. This book starts from there and asks what comes next:</p>
+<ol class="rl"><li><strong>What are the parts,</strong> and what can each one do? (Chapter 2)</li><li><strong>What is the smallest whole,</strong> the group that can't be divided? (Chapter 3)</li><li><strong>How do wholes join,</strong> and through what kind of cable? (Chapters 4 and 5)</li><li><strong>How are familiar networks built</strong> from them? (Chapter 6)</li><li><strong>What happens when networks are joined</strong> into larger ones? (Chapter 7)</li></ol>
+<p>It doesn't set out to test hypotheses. It looks for patterns clear enough to be worth testing later.</p>
+</section>
+
+<section id="object"><h2>Two pictures of one object</h2>
+<p>A neuron collects what its neighbors send, adds it up and responds. Write down who sends to whom, and you have a graph. Write the same thing as a grid of numbers, and you have a matrix. These are two pictures of one object.</p>
+<div id="hero" class="net"><div class="two"><figure><svg class="g" role="img" aria-label="Five neurons: two inputs feed two hidden neurons, which feed one output"></svg></figure><figure><svg class="m" role="img" aria-label="The same network as a five by five matrix"></svg></figure></div>
+<div class="ctl"><button class="go" data-a="play">Play</button><button data-a="step">Step</button><button data-a="reset">Reset</button></div>
+<p class="read" aria-live="polite"></p></div>
+<p class="note"><span class="k" style="background:var(--pos)"></span>positive <span class="k" style="background:var(--neg);margin-left:10px"></span>negative. In every matrix in this book a column is a sender and a row is a receiver. The strip on top holds the values now, and the strip on the right holds the values after the next step. Tap a cell to find its connection.</p>
+</section>
+
+<section id="rule"><h2>The rule underneath</h2>
+<p>Every network here runs the same step, over and over:</p>
+<div class="scroll eq" data-tex="\mathbf{x}\;\leftarrow\;\underbrace{\varphi}_{\text{each neuron's response}}\Big(\underbrace{A(\mathbf{x})}_{\text{who sends to whom}}\;\underbrace{\mathbf{x}}_{\text{values now}}\;+\;\underbrace{\mathbf{b}}_{\text{outside input}}\Big)"></div>
+<p>The matrix A is the weighted adjacency matrix: the entry in row v, column u is the weight from neuron u to neuron v. Writing A(x) lets the connections seem to depend on the values, which is a handy shorthand. Chapter 3 shows how to build such a connection from a matrix that never changes. Move the slider to change one neuron's value and see what each kind of network lets that change.</p>
+<label for="att">Second neuron's value <input type="range" id="att" min="-2" max="2" step="0.05" value="1"><output id="attv">1.00</output></label>
+<div class="three" id="kinds"></div>
+<style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);margin-block:14px}.three p{font-size:15px;margin:10px 0 0}@media(max-width:620px){.three{grid-template-columns:minmax(0,1fr)}.three>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.three p{margin:0}}</style>
+</section>
+
+<section id="laplacian"><h2>Rows, columns and the Laplacian</h2>
+<p>This book uses the linear algebra convention: the values stand in a column on the right of the matrix. Each row then belongs to a listener, and each column to a sender. Take three neurons with four wires of strength 1:</p>
+<div class="scroll eq" data-tex="\underbrace{\begin{bmatrix}x_2+x_3\\ x_1\\ x_2\end{bmatrix}}_{\text{what arrives}}=\underbrace{\begin{bmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{bmatrix}}_{A}\;\underbrace{\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}}_{\text{values now}}"></div>
+<p>Add up a row and you get how much a neuron hears, its <strong>in-degree</strong>: 2, 1 and 1. Add up a column and you get how much it sends, its <strong>out-degree</strong>: 1, 2 and 1. Texts on Markov chains often put the values in a row on the left, which swaps the two.</p>
+<h3>Building the Laplacian</h3>
+<p>Put the in-degrees on the diagonal of an empty matrix and subtract A. The result is the graph Laplacian, L.</p>
+<div class="scroll eq" data-tex="\begin{gathered}\underbrace{\begin{bmatrix}2&-1&-1\\ -1&1&0\\ 0&-1&1\end{bmatrix}}_{L}\\[10pt] =\underbrace{\begin{bmatrix}2&0&0\\ 0&1&0\\ 0&0&1\end{bmatrix}}_{D:\ \text{row sums of }A}-\underbrace{\begin{bmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{bmatrix}}_{A}\end{gathered}"></div>
+<p>Multiply it by the values and each neuron reports how far it is from those it hears:</p>
+<div class="scroll eq" data-tex="(L\,\mathbf x)_v=\sum_u\underbrace{A_{vu}}_{\text{wire}}\;\underbrace{(x_v-x_u)}_{\text{disagreement}}"></div>
+<p>So moving against L brings a neuron closer to its senders. One small step of that is an ordinary step of the network, with a wire from each neuron to itself:</p>
+<div class="scroll eq" data-tex="\mathbf x\;\leftarrow\;\mathbf x-\varepsilon L\,\mathbf x\;=\;\underbrace{(I-\varepsilon L)}_{\text{drawn below}}\,\mathbf x"></div>
+<div class="ctl" id="lpb"><button data-m="row" aria-pressed="true">Balance the rows</button><button data-m="col" aria-pressed="false">Balance the columns</button></div>
+<label for="lpk">Steps taken <input type="range" id="lpk" min="0" max="40" step="1" value="0"><output id="lpv">0</output></label>
+<div class="two" id="lap"><figure><svg id="lpg" role="img" aria-label="Three neurons with their wires and self-wires"></svg></figure><figure><svg id="lpm" role="img" aria-label="The matrix of one small step" style="max-width:340px"></svg></figure></div>
+<p class="read" id="lpx" aria-live="polite"></p>
+<h3>What it is good for</h3>
+<ul><li><strong>It measures bending.</strong> Along a chain, −L gives left neighbor minus twice yourself plus right neighbor, which is a second derivative. For the values 0, 1, 4, 9 it gives 2 at every inner neuron.</li><li><strong>It lets time run smoothly.</strong> Make the steps ever smaller and they become a flow: the rate of change is −L times the values.</li></ul>
+<p>It is not a new object, though. It is a choice of diagonal, made from A when a question calls for it. It also assumes positive weights. With mixed signs a row can add up to zero while the neuron hears plenty, and "degree" stops meaning much.</p>
+<p class="note">ε is the size of one step, here 0.25. I is the identity matrix, which passes every value along unchanged. Balancing the columns uses the column sums for D instead.</p>
+</section>
+
+<section id="store"><h2>Storing it and running it</h2>
+<p>The five-neuron network above can be kept as a list of connections or as a full grid. Both give the same answer, and the first hidden neuron shows why: its inbox receives 1 × 1 from the first input and 1 × 2 from the second, which makes 3. Row three of the matrix does exactly that sum.</p>
+<div class="two" style="align-items:start"><div><h3>As a list of messages</h3><pre>edges = [(x1,h1, 1), (x2,h1, 1),
+         (x1,h2, 1), (x2,h2,-1),
+         (h1,y , 2), (h2,y , 1)]
+
+for u, v, w in edges:
+    inbox[v] += w * x[u]
+x = phi(inbox + b)</pre><p class="note">6 stored connections. Best when most pairs are unconnected.</p></div>
+<div><h3>As a matrix</h3><pre>A = [[0, 0, 0, 0, 0],
+     [0, 0, 0, 0, 0],
+     [1, 1, 0, 0, 0],
+     [1,-1, 0, 0, 0],
+     [0, 0, 2, 1, 0]]
+
+x = phi(A @ x + b)
+</pre><p class="note">25 stored numbers, 19 of them zero. Best for hardware, and for asking linear algebra questions.</p></div></div>
+<p>There is a third option, which the rest of the book leans on. When the matrix has a pattern, store the recipe for the pattern and generate the entries.</p>
+</section>
+
+<section id="redraw"><h2>What survives a redraw</h2>
+<p>One computation can be drawn many ways, and much of what you can measure on a drawing belongs to the drawing. One redraw matters most here: a loop can be <strong>unrolled in time</strong>, giving every moment its own copy of the neurons. Take a loop of three neurons, tap the first one once, and listen to its third. Then redraw it and see which measurements hold.</p>
+<div class="ctl" id="rdt"><button data-r="0" aria-pressed="false">Relabel neurons</button><button data-r="1" aria-pressed="false">Flip one sign</button><button data-r="2" aria-pressed="false">Mix the neurons</button><button data-r="3" aria-pressed="true">Unroll in time</button></div>
+<div class="two" style="align-items:start"><figure><svg id="rd0" role="img" aria-label="Original three by three matrix" style="max-width:260px"></svg><figcaption>The original.</figcaption></figure><figure><svg id="rd1" role="img" aria-label="Redrawn matrix" style="max-width:260px"></svg><figcaption id="rdc"></figcaption></figure></div>
+<table id="rdtab"></table>
+<div class="two" style="align-items:start"><figure><svg id="rde" role="img" aria-label="Echo at the third neuron after each step, original and redrawn"></svg><figcaption>What the third neuron says at each step after the tap, with the tanh response. Bars: original. Dots: redrawn.</figcaption></figure>
+<figure><div class="two" style="gap:14px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))"><svg id="tr0" role="img" aria-label="Input tree in the original"></svg><svg id="tr1" role="img" aria-label="Input tree in the redrawing"></svg></div><figcaption>The third neuron's input tree: who it hears from, who they heard from, and so on. Left: original. Right: redrawn.</figcaption></figure></div>
+<h3>So are these topological invariants?</h3>
+<p>Not the usual ones. The basic topological fact about a graph is how many loops it has, and unrolling destroys every directed loop. What survives is the <strong>sum over paths</strong>. Each step multiplies by A once, so the echo after k steps adds up every path of length k from the tapped neuron to the listening one:</p>
+<div class="scroll eq" data-tex="\begin{gathered}y_k\;=\;\underbrace{\mathbf c^{\top}}_{\text{listen here}}\;\underbrace{A^{k}}_{k\text{ steps}}\;\underbrace{\mathbf b}_{\text{tap here}}\\[10pt] =\sum_{\substack{\text{paths of length }k\\ \mathbf b\,\to\,\mathbf c}}\;\underbrace{w_1w_2\cdots w_k}_{\text{weights along the path}}\end{gathered}"></div>
+<p>Topology does come back in a different place. Unrolling is a <strong>covering</strong>, like a staircase over a circle: walk once around the loop below and you climb one floor above. The loop isn't lost. It has become a symmetry, because every floor looks like the next one.</p>
+<p>With a nonlinear response the sum of paths is no longer enough, which is why mixing the neurons fails above even though its eigenvalues match. The stricter invariant is the input tree. Two drawings whose neurons have the same weighted input trees give every neuron the same messages when they start alike, whatever the response is. A sign flip changes signs in the tree too, and passes only because tanh treats positive and negative alike.</p>
+<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.1073/pnas.1914628117">Morone and colleagues 2020</a> (input trees in biological networks), <a href="https://doi.org/10.1016/S0012-365X%2800%2900455-6">Boldi and Vigna 2002</a> (graph fibrations, the theory behind input trees).</p>
+</section>
+
+<section id="rules"><h2>Ground rules</h2>
+<ol class="rl"><li><strong>One rule, two parts.</strong> Everything is built from neurons, which add and respond, and wires, which excite or inhibit. It all runs by the one update step.</li><li><strong>Say which redraws a claim survives.</strong> A claim about what a network computes should survive all of them. A claim about learning, cost or anatomy may depend on the drawing, as long as it says so. A neuron that halves its value each step has eigenvalue 0.5 drawn as a loop and only zeros drawn unrolled, so "eigenvalue 0 means no memory" would describe the drawing, not the network.</li><li><strong>Name the block's boundary first.</strong> State its blanket, then its behavior. Chapter 2 defines both.</li><li><strong>Name what a structure is for, then remove it and check.</strong> Cut the memory ring's own loop in the shifter network and the bump disappears, so the loop earns its place. If nothing changes, look for a backup doing the same job before dropping it.</li></ol>
+<style>.rl{padding-left:1.3em;max-width:1120px!important}.rl li{margin-bottom:10px;max-width:68ch}#blocks ul{padding-left:1.2em}#blocks li{margin-bottom:8px;max-width:72ch}#blocks td,#blocks th{vertical-align:top;min-width:120px}</style>
+
+</section>
+<div class="pn"><span></span><a class="fw" href="#atom">Next: What is an atom?</a></div>
+</main>
+

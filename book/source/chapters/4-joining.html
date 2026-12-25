@@ -1,0 +1,88 @@
+<main class="chap" id="joining">
+<header class="op"><p class="cn">Chapter 4</p><h1>How do monomers join?</h1><p class="ld">Find the ways monomers connect, then see what stays separate, what fuses, and what the whole owes to its parts.</p></header>
+<section id="joints"><h2>Two ways to join</h2>
+<p>Monomers join by sharing a neuron. Take the simplest kind, one listener and its senders. No two of those have the same listener, so there are only two ways to join them.</p>
+<div class="three" id="jts"></div>
+<p>A joint uses up a neuron. Two relays have four neurons apart and three once they're joined. Chemists see something similar when a peptide bond forms and a water molecule leaves, which is why a joined amino acid is called a residue.</p>
+<h3>Four shapes a polymer can take</h3>
+<p>Choose a shape and add listeners. Each shaded area is one monomer.</p>
+<div class="ctl" id="shb"><button data-w="straight">Straight</button><button data-w="branched">Branched</button><button data-w="ring">Ring</button><button data-w="cross">Cross-linked</button></div>
+<label for="shn">Listeners <input type="range" id="shn" min="2" max="9" step="1" value="6"><output id="shv">6</output></label>
+<svg id="shg" role="img" aria-label="The chosen polymer with its monomers shaded" style="max-width:620px;margin-inline:auto"></svg>
+<p class="read" id="shx" aria-live="polite"></p>
+<p>In the first two shapes, every listener stays a separate monomer. A ring of four or more can still be divided too, though it has no loose end. Link everyone to everyone and the listeners <strong>fuse</strong>: nine of them make one large monomer, and nothing smaller inside it can be explained alone.</p>
+</section>
+
+<section id="apart"><h2>Bound, but still separate</h2>
+<p>When do two joined blocks still count as two? Here is the working definition: <strong>a block is separate when its boundary can't tell you everything about its inside.</strong></p>
+<p>Change the strength of the wires and watch how much of the inside neuron the boundary gives away.</p>
+<label for="aw">Wire strength <input type="range" id="aw" min="0" max="1" step="0.05" value="0.7"><output id="awv">0.70</output></label>
+<svg id="ag" role="img" aria-label="Outside, boundary and inside neurons, with a bar showing how much of the inside the boundary shows" style="max-width:620px;margin-inline:auto"></svg>
+<p class="read" id="ax2" aria-live="polite"></p>
+<div class="scroll eq" data-tex="\underbrace{H(X)}_{\text{all of the inside}}=\underbrace{I(X;B)}_{\text{shown}}+\underbrace{H(X\mid B)}_{\text{hidden}}"></div>
+<p class="note">X is the inside and B the boundary. H counts uncertainty in bits, and I counts how much of it knowing B removes. In the picture every neuron varies by the same amount, so the shown share of the variation is the wire strength squared.</p>
+<h3>Can blocks bind without losing anything?</h3>
+<p>Yes, but then nothing separates them. Two listeners hear the same two senders in different mixes. Set the senders.</p>
+<div class="two" style="gap:4px 32px;margin-block:0"><label for="ma">Sender 1 <input type="range" id="ma" min="-3" max="3" step="0.5" value="3"><output id="mav"></output></label><label for="mb">Sender 2 <input type="range" id="mb" min="-3" max="3" step="0.5" value="1"><output id="mbv"></output></label></div>
+<svg id="mg" role="img" aria-label="Two senders, each heard by two listeners with different weights" style="max-width:460px;margin-inline:auto"></svg>
+<p class="read" id="mx" aria-live="polite"></p>
+<p>Either listener alone loses something. The pair loses nothing, but with a straight-line response the pair is only the "mix the neurons" redraw from Chapter 1: the same information under new names. <strong>Loss isn't the price of binding. It is what keeps two blocks two.</strong></p>
+<p>A narrow boundary doesn't always lose, though. If two senders carry copies of one number, a single listener can add them and lose nothing. What counts is how much news arrives, not how many wires bring it.</p>
+</section>
+
+<section id="grow"><h2>Growing a block</h2>
+<p>Take a larger and larger piece of a network as the inside. Does it become more separate from the rest, or less? The answer depends on how fast its boundary grows.</p>
+<div class="ctl" id="gwb"><button data-w="0">Chain</button><button data-w="1">Sheet</button><button data-w="2">Everyone to everyone</button></div>
+<label for="gwn">Inside neurons <input type="range" id="gwn" min="0" max="4" step="1" value="2"><output id="gwv">9</output></label>
+<div class="two"><figure><svg id="gwg" role="img" aria-label="The network, with inside, boundary and outside neurons colored" style="max-width:420px;margin-inline:auto"></svg><figcaption style="display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center"><span><span class="k" style="background:var(--ink)"></span>inside</span><span><span class="k" style="background:var(--blk)"></span>boundary</span><span><span class="k" style="background:var(--pane);border:1.5px solid var(--ink)"></span>outside</span></figcaption></figure><figure><svg id="gwc" role="img" aria-label="Bits shown per inside neuron at five sizes"></svg><figcaption>Bits the boundary shows, for each inside neuron, as the inside grows.</figcaption></figure></div>
+<p class="read" id="gwx" aria-live="polite"></p>
+<p>In the chain, the boundary is always two neurons, so what it shows levels off near 1.5 bits however long the inside gets. In the sheet, it grows with the edge while the inside grows with the area. Both become more separate with size, the chain faster. When everyone hears everyone, the boundary is always everybody else, so size never gives the block an edge of its own. The bars still fall there, but only because equal weights let each neuron hear nothing except the average.</p>
+<p><strong>A good boundary isn't only small. It is one that grows more slowly than what it surrounds.</strong></p>
+<p class="note">Straight-line responses with noise of size 1 at every neuron. In the chain each wire has strength 0.8. In the other two, everything a neuron hears adds up to 0.8. Totals shown at 1, 4, 9, 16 and 25 inside neurons: chain 1.09, 1.39, 1.47, 1.47, 1.47 bits; sheet 0.69, 1.44, 2.18, 2.92, 3.67; everyone to everyone, 41 neurons in all, 0.33, 0.82, 1.18, 1.37, 1.37.</p>
+</section>
+
+<section id="reach"><h2>How far does a neuron reach?</h2>
+<p>In a long chain, how many joints does it take before the far end no longer depends on the start? Each joint passes on the same fraction, so the influence shrinks by the same factor every time.</p>
+<label for="rw">Wire strength <input type="range" id="rw" min="0.1" max="0.95" step="0.05" value="0.8"><output id="rwv">0.80</output></label>
+<svg id="rcg" role="img" aria-label="Ten neurons in a chain, shaded by how strongly each still follows the first" style="max-width:640px;margin-inline:auto"></svg>
+<p class="read" id="rcx" aria-live="polite"></p>
+<p>Polymer science has the same curve. A stiff molecule keeps pointing the way it started for a while and then forgets, and the distance is called its <a href="https://en.wikipedia.org/wiki/Persistence_length">persistence length</a>. The simplest model of it fades exponentially, just as this chain does.</p>
+<div class="scroll eq" data-tex="\underbrace{w^{k}}_{\text{after }k\text{ joints}}=\;e^{-k/P}\qquad \underbrace{P=\frac{-1}{\ln w}}_{\text{persistence length}}"></div>
+<p class="note">w is the strength of each wire. Every neuron varies by the same amount, so w is also the correlation between neighbors. P counts the joints it takes for that correlation to fall to about 37%.</p>
+</section>
+
+<section id="laws"><h2>What the whole is made of</h2>
+<p>A polymer should be explainable from its monomers. Is that so here? For any network without loops, yes, and exactly.</p>
+<h3>Mismatch adds up, always</h3>
+<p>The energy from Chapter 2 is a sum with one term for each neuron: half the squared gap between its value and what it hears. Move one neuron and see which terms change.</p>
+<label for="eh">Value of h1 <input type="range" id="eh" min="-1" max="3" step="0.1" value="0.5"><output id="ehv"></output></label>
+<div class="two"><figure><svg id="eg" role="img" aria-label="Five neurons with their values"></svg></figure><figure><svg id="eb" role="img" aria-label="Energy of each neuron and the total"></svg></figure></div>
+<p class="read" id="ex" aria-live="polite"></p>
+<div class="scroll eq" data-tex="\begin{gathered}E=\sum_{v}\underbrace{\tfrac12\Big(x_v-\sum_u A_{vu}x_u\Big)^{2}}_{\text{listener }v\text{ alone}}\\[10pt] p(\mathbf x)\propto e^{-E}\end{gathered}"></div>
+<p>Each term involves one listener and its senders. Chemistry works the same way: a large system is described by adding up local energies, and low-energy arrangements are the likely ones.</p>
+<h3>Behavior adds up, unless a loop closes</h3>
+<p>Without loops, the behavior of the whole is the behavior of each listener given its senders, multiplied together. Counted in bits, each monomer contributes what it holds beyond what its senders already told it:</p>
+<div class="scroll eq" data-tex="\begin{gathered}p(\mathbf x)=\prod_v\underbrace{p(x_v\mid \text{its senders})}_{\text{one listener's behavior}}\\[12pt] H(\text{whole})=\\[4pt] \sum_{v}\Big[\underbrace{H(\text{group }v)}_{\text{listener and senders}}-\underbrace{H(\text{senders})}_{\text{already counted}}\Big]\end{gathered}"></div>
+<p>This holds for a chain, a tree, an MLP and a convolution. Close a loop of four or more and it fails, because each neuron now depends on itself all the way around and no single monomer can see that.</p>
+<label for="sw2">Wire strength <input type="range" id="sw2" min="0.3" max="0.9" step="0.05" value="0.8"><output id="sw2v">0.80</output></label>
+<svg id="sg" role="img" aria-label="How far off the count is for rings of 4 to 12 neurons" style="max-width:640px"></svg>
+<p class="read" id="sgx" aria-live="polite"></p>
+<p>So there are three cases, not two:</p>
+<ul><li><strong>A monomer</strong> can't be divided. It has to be explained all at once.</li><li><strong>A loop-free polymer</strong> can be divided, and its parts explain it.</li><li><strong>A ring polymer</strong> can be divided, and its parts still don't explain it. Something belongs only to the whole.</li></ul>
+<p>Small rings are furthest from the sum of their parts, loosely like the strain in a small chemical ring. Unroll the ring in time and the sum becomes exact again, with the missing piece showing up as history.</p>
+<p class="note">H is uncertainty in bits, and an input neuron counts as a listener with no senders. The product is the standard rule for a <a href="https://doi.org/10.1016/C2009-0-27609-4">Bayesian network</a> (Pearl 1988, not read in full). Checked on 500 random loop-free networks and on the 52-neuron convolution, with straight-line responses and noise at every neuron. Rings of three are left out because they are a single monomer.</p>
+</section>
+
+
+<section id="breaks"><h2>Where the comparison breaks</h2>
+<ul><li><strong>No valence.</strong> Carbon forms four bonds. A neuron can take any number of wires, and that is why there are so many large monomers. Chapter 5 looks at what is limited instead: how much a joint can carry.</li><li><strong>Wires point one way.</strong> A chemical bond is mutual. Some polymers do have a direction, as DNA and proteins have, and that is the better comparison.</li><li><strong>No fixed alphabet.</strong> Proteins draw on about twenty amino acids. Weights vary continuously, so every monomer can differ slightly from every other. Sharing weights is what creates an alphabet, and a convolution uses just one letter per filter.</li><li><strong>Something else decides what forms.</strong> Molecules form because of energy and chance. A network's shape is chosen by a designer or by learning.</li></ul>
+</section>
+
+<section id="joined"><h2>Joining, so far</h2>
+<ul><li><strong>There are two joints:</strong> listener to sender, and a shared sender. A switch needs no third, because it is a monomer that joins like any other.</li><li><strong>Cross-linking fuses</strong> many listeners into one monomer.</li><li><strong>Blocks stay separate</strong> because their boundary hides something.</li><li><strong>Blocks become more separate as they grow,</strong> if the boundary grows more slowly than the inside.</li><li><strong>A polymer is the sum of its monomers</strong> until a loop closes.</li></ul>
+<h3>Still open</h3>
+<ul><li>Proteins fold: parts far apart along the chain end up side by side. Is a skip connection a fold?</li></ul>
+</section>
+<div class="pn"><a href="#monomer">Back to Chapter 3</a><a class="fw" href="#cables">Next: What runs between groups?</a></div>
+</main>
+

@@ -10,6 +10,7 @@ What a user would notice, newest first. The reasons are in the commit messages.
 - `parse` finds blocks that are made of smaller versions of themselves, and calls them `A level 0`, `A level 1`, and so on.
 - The viewer says how many levels deep a network contains itself.
 - Example: a fractal network.
+- The book, with its earlier versions in the history.
 
 ### Changed
 

@@ -1,0 +1,16 @@
+/* attention */
+const ST={},sig=z=>1/(1+Math.exp(-z));
+{const T0=[10,40,75,170,200,250].map(d=>d*Math.PI/180),NM='ABCDEF';let th=T0.slice(),t=0,fz=null,film=[],tm;
+const soft=th=>th.map(a=>{const e=th.map(b=>Math.exp(5*Math.cos(a-b))),q=sum(e);return e.map(v=>v/q)}),now=()=>fz||soft(th);
+const draw=()=>{const A=now(),p=th.map(a=>[50+40*Math.cos(a),50+40*Math.sin(a)]);let e='';A.forEach((r,v)=>r.forEach((w,u)=>{if(u!==v&&w>.02)e+=`<path d="M${p[u]}Q${(p[u][0]+p[v][0])/2*.75+12.5} ${(p[u][1]+p[v][1])/2*.75+12.5} ${p[v]}" stroke="var(--pos)" stroke-width="${.4+5*w}" opacity="${Math.min(.85,.15+w)}"/>`}));
+ $('#atg').setAttribute('viewBox','0 0 100 100');S($('#atg'),`<circle cx="50" cy="50" r="40" fill="none" stroke="var(--mute)" stroke-width=".4"/><g fill="none">${e}</g>`+p.map(([x,y],i)=>`<path d="M50 50L${50+(x-50)*.86} ${50+(y-50)*.86}" stroke="var(--ink)" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="5.4" fill="var(--pane)" stroke="var(--ink)" stroke-width=".8"/><text x="${x}" y="${y+1.8}" font-size="5" font-weight="600" text-anchor="middle" fill="var(--ink)">${NM[i]}</text>`).join(''));
+ mat($('#atm'),{A,names:[...NM],strips:false});S($('#film'),Array.from({length:8},(_,k)=>`<div><svg id="fl${k}" role="img" aria-label="Matrix used at step ${k+1}"></svg>step ${k+1}</div>`).join(''));
+ for(let k=0;k<8;k++){const s=$('#fl'+k);if(film[k])mat(s,{A:film[k],strips:false});else{s.setAttribute('viewBox','0 0 61 61');S(s,'<rect x=".5" y=".5" width="60" height="60" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>')}}
+ const ch=film.length>1?Math.max(...film.at(-1).flatMap((r,i)=>r.map((w,j)=>Math.abs(w-film[0][i][j])))):0;$('#atx').textContent=t===0?'Drag a token around the circle, or press Play.':fz?`Step ${t}. Connections frozen: every matrix below is the same.`:`Step ${t}. The largest change in any one connection since step 1 is ${f2(ch)}.`;ST.th=th};
+const stop=()=>{clearInterval(tm);tm=0;$('#atp').textContent='Play'},zero=()=>{t=0;film=[];if(fz)fz=soft(th)},step=()=>{if(t>=8)return stop();const A=now();film.push(A);th=th.map((a,i)=>{const x=Math.cos(a)+sum(A[i].map((w,j)=>w*Math.cos(th[j]))),y=Math.sin(a)+sum(A[i].map((w,j)=>w*Math.sin(th[j])));return Math.atan2(y,x)});t++;draw();if(t>=8)stop()};
+$('#atp').onclick=()=>{if(tm)return stop();if(t>=8){th=T0.slice();zero();draw()}tm=setInterval(step,750);$('#atp').textContent='Pause'};$('#ats').onclick=()=>{stop();step()};$('#atr').onclick=()=>{stop();th=T0.slice();zero();draw()};
+$('#atf').onclick=()=>{stop();th=T0.slice();fz=fz?null:soft(th);zero();$('#atf').setAttribute('aria-pressed',!!fz);draw()};
+let g=-1;const ang=e=>{const b=$('#atg').getBoundingClientRect();return Math.atan2((e.clientY-b.top)/b.height-.5,(e.clientX-b.left)/b.width-.5)},df=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+$('#atg').onpointerdown=e=>{const b=$('#atg').getBoundingClientRect(),r=Math.hypot((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5);if(r<.25)return;const a=ang(e);g=th.reduce((m,q,i)=>df(q,a)<df(th[m],a)?i:m,0);if(df(th[g],a)>.35){g=-1;return}stop();$('#atg').setPointerCapture(e.pointerId)};
+$('#atg').onpointermove=e=>{if(g<0)return;th[g]=ang(e);zero();draw()};$('#atg').onpointerup=$('#atg').onpointercancel=()=>g=-1;ST.setTh=v=>{th=v;zero();draw()};draw()}
+

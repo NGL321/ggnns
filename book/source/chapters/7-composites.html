@@ -1,0 +1,32 @@
+<main class="chap" id="composites">
+<header class="op"><p class="cn">Chapter 7</p><h1>What happens when networks join?</h1><p class="ld">Several networks in one matrix can do what none of them does alone. This chapter is the least finished.</p></header>
+<section id="nest"><h2>Networks inside networks</h2>
+<p>Put several networks in one matrix and each gets a block on the diagonal. The blocks off the diagonal are the cables between them. This one has four modules of 16 neurons: a cue, a ring memory, and two shifters that copy the memory and send it back one way or the other.</p>
+<div class="ctl" id="nz"><button data-z="0" aria-pressed="false">See modules</button><button data-z="1" aria-pressed="true">See neurons</button></div>
+<div id="ne"><div class="two"><figure><svg id="neg" role="img" aria-label="Four interconnected modules"></svg><figcaption style="text-align:center">Tap a spot on the memory ring to place the bump.</figcaption></figure><figure><svg id="nem" role="img" aria-label="Block matrix of the four modules"></svg><figcaption>Tap a colored block to cut that cable or restore it.</figcaption></figure></div>
+<div class="ctl" id="nt"><button data-d="-1" aria-pressed="false">Turn left</button><button data-d="0" aria-pressed="true">Hold</button><button data-d="1" aria-pressed="false">Turn right</button><button id="nfix">Restore cables</button></div>
+<p class="read" id="nex" aria-live="polite"></p></div>
+<div class="scroll eq" data-tex="A=\begin{bmatrix}0&0&0&0\\[4pt] \underbrace{I}_{\text{cue}}&\underbrace{R}_{\text{ring}}&\underbrace{S_{-}}_{\text{left}}&\underbrace{S_{+}}_{\text{right}}\\[14pt] 0&I&0&0\\[4pt] 0&\underbrace{I}_{\text{to shifters}}&0&0\end{bmatrix}"></div>
+<p>I copies each neuron to its partner. R is the ring matrix from before. S₋ and S₊ send a bump back two neurons to the left or the right. In the ring section, moving the bump took a rewrite of the weights. Here no weight changes: an input wakes one shifter, and the combination does something none of the four modules can do alone. The fly's heading system appears to work in a similar way.</p>
+<p>The matrix reads at two zoom levels. From far away it is a 4 × 4 network whose nodes are whole modules. Up close, every block has its own pattern. All of the blocks here are shifted copies of one row, so the linear algebra nests as well: the 64 eigenvalues of the full matrix come from sixteen separate 4 × 4 matrices, one for each frequency around the ring.</p>
+<p>From the far view, a node holds 16 numbers and a connection holds a matrix. That is the kind of object a sheaf network works with.</p>
+
+<p class="note">Background, checked as references but not read in full: <a href="https://doi.org/10.7554/eLife.23496">Turner-Evans and colleagues 2017</a> (the fly's heading circuit).</p>
+</section>
+
+<section id="good"><h2>What makes a good block?</h2>
+<p>Chapter 2 can find the boundary of any group you name. It doesn't say which groups are worth naming. Three tests help.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>A good block</th><th>In the shifter network</th></tr></thead><tbody>
+<tr><td><strong>Thin blanket</strong></td><td>Few boundary neurons for its size</td><td>Memory and both shifters together: only the cue. Any one of them alone: everything else</td></tr>
+<tr><td><strong>Feedback</strong></td><td>Its neurons can all reach one another</td><td>Memory and both shifters form one group</td></tr>
+<tr><td><strong>Shared switch</strong></td><td>One signal turns all of it on or off</td><td>Separates the left shifter from the right</td></tr></tbody></table></div>
+<p style="margin-top:14px">The first two tests agree on the larger block. Only the third sees the parts inside it, so blocks nest, and different tests find different levels.</p>
+<p>Chapter 4 puts a number on the first test: how much the boundary shows for each neuron inside.</p>
+</section>
+
+<section id="next"><h2>Where this chapter goes next</h2>
+<p>One composite isn't enough to see a pattern in how composites work. The next steps are to join the networks of Chapter 6 two at a time, in each of the four wirings, and to look at the overlaps, since that is where one block meets another.</p>
+</section>
+
+<div class="pn"><a href="#structures">Back to Chapter 6</a></div>
+</main>
