@@ -1,11 +1,11 @@
 /* A line of numbers over time: a stem for every step, pink above zero and blue below.
    `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
-function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 92 } = {}) {
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
   const shown = [...said, ...faint];
   const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
   const wide = 320;
   const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
-  const y = (value) => 14 + ((high - value) * (tall - 28)) / (high - low);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
   const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
   const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
   const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
