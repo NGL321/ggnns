@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap">
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="only"></h1>
+  <select id="picker" aria-label="Network"></select>
+  <div class="segments" role="group" aria-label="How to draw it">
+    <button type="button" data-view="graph">Graph</button>
+    <button type="button" data-view="matrix">Matrix</button>
+  </div>
+  <div class="segments levels" role="group" aria-label="How far to unroll">
+    <button type="button" data-level="blocks">Blocks</button>
+    <button type="button" data-level="layers">Layers</button>
+    <button type="button" data-level="neurons">Neurons</button>
+  </div>
+  <div class="tools">
+    <select id="steps" aria-label="Which wires to show" hidden>
+      <option value="all">All wires</option>
+      <option value="now">This step</option>
+      <option value="next">Next step</option>
+    </select>
+    <button type="button" id="fit">Fit</button>
+    <button type="button" id="rotate">Rotate</button>
+  </div>
+</header>
+<main>
+  <canvas id="drawing" tabindex="0" role="img" aria-label="The network as a graph. The panel has the same network as text. Arrow keys move, plus and minus zoom, zero goes back."></canvas>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script type="application/json" id="networks">{{networks}}</script>
+{{scripts}}
+</body>
+</html>
