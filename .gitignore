@@ -6,3 +6,4 @@ __pycache__/
 !polymer/viewing/page/*.html
 !book/**/*.html
 !research/**/*.html
+build/
