@@ -1,0 +1,1834 @@
+polymer,family,shape,degree,eigenvalue,one step multiplies by,role,A,B,on,0,0y,1,1y
+0: relay(A),Combiners,line,once,0,1,eigenvector,1,,,1,,,
+0: relay(A),Combiners,line,once,1,0,eigenvector,0,,,1,,,
+0: relay(A),Combiners,line,in,0,1,eigenvector,1,,,1,,,
+0: relay(A),Combiners,line,in,1,0,eigenvector,0,,,1,,,
+0: relay(A),Combiners,line,out,0,1,eigenvector,0,,,1,,,
+0: relay(A),Combiners,line,out,1,0,eigenvector,1,,,-1,,,
+"0: mixer(A, B)",Combiners,line,once,0,1,eigenvector,1,0,,1,,,
+"0: mixer(A, B)",Combiners,line,once,0,1,eigenvector,0,1,,1,,,
+"0: mixer(A, B)",Combiners,line,once,1,0,eigenvector,0,0,,1,,,
+"0: mixer(A, B)",Combiners,line,in,0,1,eigenvector,1,0,,0.5,,,
+"0: mixer(A, B)",Combiners,line,in,0,1,eigenvector,0,1,,0.5,,,
+"0: mixer(A, B)",Combiners,line,in,2,-1,eigenvector,0,0,,1,,,
+"0: mixer(A, B)",Combiners,line,out,0,1,eigenvector,0,0,,1,,,
+"0: mixer(A, B)",Combiners,line,out,1,0,eigenvector,0,1,,-1,,,
+"0: mixer(A, B)",Combiners,line,out,1,0,eigenvector,1,0,,-1,,,
+"0: mixer(A, -B)",Combiners,line,once,0,1,eigenvector,1,0,,1,,,
+"0: mixer(A, -B)",Combiners,line,once,0,1,eigenvector,0,1,,-1,,,
+"0: mixer(A, -B)",Combiners,line,once,1,0,eigenvector,0,0,,1,,,
+"0: mixer(A, -B)",Combiners,line,in,0,1,eigenvector,1,0,,0.5,,,
+"0: mixer(A, -B)",Combiners,line,in,0,1,eigenvector,0,1,,-0.5,,,
+"0: mixer(A, -B)",Combiners,line,in,2,-1,eigenvector,0,0,,1,,,
+"0: mixer(A, -B)",Combiners,line,out,0,1,eigenvector,0,0,,1,,,
+"0: mixer(A, -B)",Combiners,line,out,1,0,eigenvector,0,1,,1,,,
+"0: mixer(A, -B)",Combiners,line,out,1,0,eigenvector,1,0,,-1,,,
+"0: switch(A, B)",Gates,line,once,0,1,eigenvector,1,0,,1,,,
+"0: switch(A, B)",Gates,line,once,0,1,eigenvector,0,1,,-1,,,
+"0: switch(A, B)",Gates,line,once,1,0,eigenvector,0,0,,1,,,
+"0: switch(A, B)",Gates,line,in,0,1,eigenvector,1,0,,0.5,,,
+"0: switch(A, B)",Gates,line,in,0,1,eigenvector,0,1,,-0.5,,,
+"0: switch(A, B)",Gates,line,in,2,-1,eigenvector,0,0,,1,,,
+"0: switch(A, B)",Gates,line,out,0,1,eigenvector,0,0,,1,,,
+"0: switch(A, B)",Gates,line,out,1,0,eigenvector,0,1,,1,,,
+"0: switch(A, B)",Gates,line,out,1,0,eigenvector,1,0,,-1,,,
+"0: switch(on, A)",Combiners,line,once,0,1,eigenvector,1,,0,-1,,,
+"0: switch(on, A)",Combiners,line,once,0,1,eigenvector,0,,1,1,,,
+"0: switch(on, A)",Combiners,line,once,1,0,eigenvector,0,,0,1,,,
+"0: switch(on, A)",Combiners,line,in,0,1,eigenvector,1,,0,-0.5,,,
+"0: switch(on, A)",Combiners,line,in,0,1,eigenvector,0,,1,0.5,,,
+"0: switch(on, A)",Combiners,line,in,2,-1,eigenvector,0,,0,1,,,
+"0: switch(on, A)",Combiners,line,out,0,1,eigenvector,0,,0,1,,,
+"0: switch(on, A)",Combiners,line,out,1,0,eigenvector,0,,1,-1,,,
+"0: switch(on, A)",Combiners,line,out,1,0,eigenvector,1,,0,1,,,
+0: keeper(A),Holders,line,once,0,1,eigenvector,0,,,1,,,
+0: keeper(A),Holders,line,once,0,1,turns into the one above,1,,,0,,,
+0: keeper(A),Holders,line,in,0,1,eigenvector,1,,,1,,,
+0: keeper(A),Holders,line,in,1,0,eigenvector,0,,,1,,,
+0: keeper(A),Holders,line,out,0,1,eigenvector,0,,,1,,,
+0: keeper(A),Holders,line,out,1,0,eigenvector,1,,,-1,,,
+0: turner(A),Ringers,line,once,0,1,eigenvector,1,,,0.5,0.5,,
+0: turner(A),Ringers,line,once,1-1j,0+1j,eigenvector,0,,,1,0-1j,,
+0: turner(A),Ringers,line,once,1+1j,0-1j,eigenvector,0,,,1,0+1j,,
+0: turner(A),Ringers,line,in,0,1,eigenvector,1,,,0.333333,0.333333,,
+0: turner(A),Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,-0.5-0.866025j,,
+0: turner(A),Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,-0.5+0.866025j,,
+0: turner(A),Ringers,line,out,1-1j,0+1j,eigenvector,0,,,1,0-1j,,
+0: turner(A),Ringers,line,out,1,0,eigenvector,1,,,0,1,,
+0: turner(A),Ringers,line,out,1+1j,0-1j,eigenvector,0,,,1,0+1j,,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,once,0,1,eigenvector,0,,,0.5,,0.5,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,once,0,1,turns into the one above,1,,,-0.25,,0.25,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,once,2,-1,eigenvector,0,,,1,,-1,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,in,0,1,eigenvector,1,,,1,,1,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,in,0.381966,0.618034,eigenvector,0,,,1,,0.618034,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,in,2.61803,-1.61803,eigenvector,0,,,1,,-1.61803,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,out,1,0,eigenvector,1,,,-1,,0,
+"0: relay(1); 1: mixer(A, 0)",Echoes,loop,out,2,-1,eigenvector,0,,,1,,-1,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,once,0,1,eigenvector,1,,,0.5,,0.5,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,out,1,0,eigenvector,1,,,1,,0,
+"0: relay(1); 1: switch(A, 0)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,once,0,1,eigenvector,0,,,-0.5,,0.5,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,once,0,1,turns into the one above,1,,,0.25,,0.25,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,once,2,-1,eigenvector,0,,,1,,1,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,in,0,1,eigenvector,1,,,-1,,1,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,in,0.381966,0.618034,eigenvector,0,,,1,,-0.618034,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,in,2.61803,-1.61803,eigenvector,0,,,1,,1.61803,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,out,0,1,eigenvector,0,,,1,,-1,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,out,1,0,eigenvector,1,,,1,,0,
+"0: relay(-1); 1: switch(A, 0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,once,0,1,eigenvector,1,,,2,,1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,once,1,0,turns into the one above,0,,,0,,1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,in,0,1,eigenvector,1,,,1,,1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,in,1,0,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,out,1,0,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: relay(A)",Combiners,two routes,out,2,-1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,once,0,1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,once,1,0,turns into the one above,0,,,0,,1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,in,0,1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,in,1,0,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,out,1,0,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: relay(-A)",Change detectors,two routes,out,2,-1,eigenvector,1,,,-1,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,once,0,1,eigenvector,0,1,,1,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,in,0,1,eigenvector,0,1,,0.5,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,out,1,0,eigenvector,0,0,,-1,,1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, 1); 1: relay(B)",Combiners,line,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,once,0,1,eigenvector,0,1,,-1,,-1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,in,0,1,eigenvector,0,1,,-0.5,,-1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,out,1,0,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,out,1,0,turns into the one above,0,1,,0,,1,
+"0: mixer(A, 1); 1: relay(-B)",Combiners,line,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,once,0,1,eigenvector,1,0,,2,,1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,in,0,1,eigenvector,1,0,,0.75,,0.5,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, 1); 1: mixer(A, B)",Combiners,two routes,out,2,-1,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,0,1,eigenvector,1,0,,2,,1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,0,1,eigenvector,0,1,,-1,,-1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,0,1,eigenvector,1,0,,0.75,,0.5,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,0,1,eigenvector,0,1,,-0.25,,-0.5,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,1,0,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: mixer(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,2,-1,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,once,0,1,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,in,0,1,eigenvector,1,0,,0.25,,-0.5,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-A, B)",Combiners,two routes,out,2,-1,eigenvector,1,0,,-1,,1,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,in,0,1,eigenvector,1,,,0.6,,0.2,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(A, -0)",Ringers,loop,out,2,-1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,once,0,1,eigenvector,1,,,0.5,,-0.5,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,once,0,1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,once,2,-1,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,in,0,1,eigenvector,1,,,0.333333,,-0.333333,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,in,1,0,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,in,3,-2,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,out,2,-1,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: mixer(-A, 0)",Ringers,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,once,0,1,eigenvector,0,0,,0.5,,0.5,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,once,0,1,turns into the one above,1,0,,0.25,,-0.25,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,once,0,1,eigenvector,1,-1,,0,,-1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,once,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,in,0,1,eigenvector,1,0,,0.666667,,0.333333,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,in,0,1,eigenvector,0,1,,0.333333,,0.666667,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,in,3,-2,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,out,0,1,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,out,1,0,eigenvector,0,1,,-1,,0,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(B, 0)",Echoes,loop,out,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,once,0,1,eigenvector,1,0,,0.5,,-0.5,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,once,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,in,0,1,eigenvector,1,0,,0.4,,-0.2,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,in,0,1,eigenvector,0,1,,0.2,,0.4,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(B, -0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,once,0,1,eigenvector,0,0,,0.5,,0.5,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,once,0,1,turns into the one above,1,0,,0.25,,-0.25,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,once,0,1,eigenvector,1,1,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,once,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,in,0,1,eigenvector,1,0,,0.666667,,0.333333,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,in,0,1,eigenvector,0,1,,-0.333333,,-0.666667,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,in,3,-2,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,out,0,1,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: mixer(-B, 0)",Echoes,loop,out,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,once,0,1,eigenvector,0,1,,-1,,1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,in,0,1,eigenvector,1,0,,0.25,,0.5,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,in,0,1,eigenvector,0,1,,-0.25,,0.5,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,out,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, -1); 1: mixer(A, B)",Combiners,two routes,out,2,-1,eigenvector,1,0,,-1,,-1,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,in,0,1,eigenvector,1,,,0.2,,0.6,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: mixer(A, 0)",Ringers,loop,out,2,-1,eigenvector,1,,,-1,,0,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,once,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,once,0,1,eigenvector,0,1,,-0.5,,0.5,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,in,0,1,eigenvector,1,0,,0.4,,0.2,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,in,0,1,eigenvector,0,1,,-0.2,,0.4,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,out,1,0,eigenvector,0,1,,-1,,0,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: mixer(B, 0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,2,,1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,-1,,-1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,0.75,,0.5,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,-0.25,,-0.5,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: mixer(A, 1); 1: switch(A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,in,0,1,eigenvector,1,,,0.6,,0.2,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(A, 0)",Combiners,loop,out,2,-1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,1,0,,0.25,,-0.5,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, 1); 1: switch(B, A)",Gates,two routes,out,2,-1,eigenvector,1,0,,-1,,1,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,once,0,1,eigenvector,1,0,,0.5,,-0.5,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,once,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,in,0,1,eigenvector,1,0,,0.4,,-0.2,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,in,0,1,eigenvector,0,1,,0.2,,0.4,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: switch(B, 0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,once,0,1,eigenvector,1,,0,0,,-1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,once,0,1,eigenvector,0,,1,1,,1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,once,1,0,eigenvector,0,,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,in,0,1,eigenvector,1,,0,0.25,,-0.5,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,in,0,1,eigenvector,0,,1,0.25,,0.5,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,in,2,-1,eigenvector,0,,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,out,1,0,eigenvector,0,,0,-1,,1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: mixer(A, 1); 1: switch(on, A)",Change detectors,two routes,out,2,-1,eigenvector,1,,0,-1,,1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,1,0,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,0,1,0,-1,,-1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,0,0,1,1,,1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,once,1,0,eigenvector,0,0,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,1,0,0,0.5,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,0,1,0,-0.25,,-0.5,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,0,0,1,0.25,,0.5,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,in,2,-1,eigenvector,0,0,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,0,0,0,-1,,1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: mixer(A, 1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,1,0,0,0,,-1,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,once,0,1,eigenvector,1,,0,0.5,,-0.5,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,once,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,in,0,1,eigenvector,1,,0,0.4,,-0.2,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,in,0,1,eigenvector,0,,1,0.2,,0.4,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,out,1,0,eigenvector,0,,1,1,,0,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,out,1,0,eigenvector,1,,0,0,,-1,
+"0: mixer(A, 1); 1: switch(on, 0)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,once,0,1,eigenvector,1,,,0.5,,-0.5,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,once,0,1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,once,2,-1,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,in,0,1,eigenvector,1,,,0.333333,,-0.333333,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,in,1,0,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,in,3,-2,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,out,2,-1,eigenvector,0,,,1,,-1,
+"0: mixer(A, 1); 1: switch(0, A)",Ringers,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,once,0,1,eigenvector,0,0,,0.5,,0.5,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,once,0,1,turns into the one above,1,0,,0.25,,-0.25,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,once,0,1,eigenvector,1,1,,0,,-1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,once,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,in,0,1,eigenvector,1,0,,0.666667,,0.333333,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,in,0,1,eigenvector,0,1,,-0.333333,,-0.666667,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,in,3,-2,eigenvector,0,0,,1,,-1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,out,0,1,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: switch(0, B)",Echoes,loop,out,2,-1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,-1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,0.25,,0.5,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,-0.5,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,-1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: mixer(A, -1); 1: switch(A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,-1,,-1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,once,0,1,eigenvector,1,,,0.5,,0.5,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,once,0,1,eigenvector,0,,,1,,-1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,once,2,-1,eigenvector,0,,,1,,1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,in,1,0,eigenvector,0,,,1,,-1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,in,3,-2,eigenvector,0,,,1,,1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,out,0,1,eigenvector,0,,,1,,-1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,1,
+"0: mixer(A, -1); 1: switch(A, 0)",Run away,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,1,0,,2,,-1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,0,1,,-1,,1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,1,0,,0.75,,-0.5,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,0,1,,-0.25,,0.5,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,out,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, -1); 1: switch(B, A)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,once,0,1,eigenvector,0,0,,0.5,,-0.5,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,once,0,1,turns into the one above,1,0,,0.25,,0.25,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,once,0,1,eigenvector,1,1,,0,,1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,once,2,-1,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,in,0,1,eigenvector,1,0,,0.666667,,-0.333333,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,in,0,1,eigenvector,0,1,,-0.333333,,0.666667,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,in,1,0,eigenvector,0,0,,1,,-1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,in,3,-2,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,out,0,1,eigenvector,0,0,,1,,-1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: switch(B, 0)",Run away,loop,out,2,-1,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,1,,0,2,,-1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,0,,1,-1,,1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,once,1,0,eigenvector,0,,0,-1,,0,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,1,,0,0.75,,-0.5,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,0,,1,-0.25,,0.5,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,in,2,-1,eigenvector,0,,0,-1,,0,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,out,1,0,eigenvector,0,,0,1,,1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: mixer(A, -1); 1: switch(on, A)",Combiners,two routes,out,2,-1,eigenvector,1,,0,0,,1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,1,0,0,1,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,0,1,0,1,,-1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,once,0,1,eigenvector,0,0,1,-1,,1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,1,0,0,0.5,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,0,1,0,0.25,,-0.5,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,in,0,1,eigenvector,0,0,1,-0.25,,0.5,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,0,0,0,1,,1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: mixer(A, -1); 1: switch(on, B)",Combiners,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,in,0,1,eigenvector,1,,,0.6,,-0.2,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, -1); 1: switch(0, A)",Combiners,loop,out,2,-1,eigenvector,1,,,0,,1,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,once,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,-0.5,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,in,0,1,eigenvector,1,0,,0.4,,0.2,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,-0.4,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: switch(0, B)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,in,0,1,eigenvector,1,,,-0.2,,0.6,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(A, 0)",Combiners,loop,out,2,-1,eigenvector,1,,,1,,0,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,once,0,1,eigenvector,1,0,,-0.5,,0.5,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,in,0,1,eigenvector,1,0,,-0.4,,0.2,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,0.4,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: mixer(-A, 1); 1: switch(B, 0)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,once,0,1,eigenvector,1,,0,-0.5,,0.5,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,once,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,in,0,1,eigenvector,1,,0,-0.4,,0.2,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,in,0,1,eigenvector,0,,1,0.2,,0.4,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,out,1,0,eigenvector,0,,1,1,,0,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,out,1,0,eigenvector,1,,0,0,,1,
+"0: mixer(-A, 1); 1: switch(on, 0)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,once,0,1,eigenvector,0,,0,-0.5,,-0.5,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,once,0,1,turns into the one above,1,,0,0.25,,-0.25,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,once,0,1,eigenvector,1,,1,0,,-1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,once,2,-1,eigenvector,0,,0,1,,-1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,in,0,1,eigenvector,1,,0,-0.333333,,-0.666667,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,in,0,1,eigenvector,0,,1,0.666667,,0.333333,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,in,1,0,eigenvector,0,,0,1,,1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,in,3,-2,eigenvector,0,,0,1,,-1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,out,0,1,eigenvector,0,,0,1,,1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,out,1,0,eigenvector,0,,1,0,,-1,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,out,1,0,eigenvector,1,,0,1,,0,
+"0: mixer(on, 1); 1: switch(0, A)",Echoes,loop,out,2,-1,eigenvector,0,,0,1,,-1,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,once,0,1,eigenvector,1,,0,0.5,,-0.5,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,once,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,in,0,1,eigenvector,1,,0,0.2,,-0.4,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,in,0,1,eigenvector,0,,1,0.4,,0.2,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,out,1,0,eigenvector,0,,1,0,,1,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,out,1,0,eigenvector,1,,0,1,,0,
+"0: mixer(on, -1); 1: switch(0, A)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,once,0,1,eigenvector,1,,0,0.5,,0.5,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,once,0,1,eigenvector,0,,1,-0.5,,0.5,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,in,0,1,eigenvector,1,,0,0.2,,0.4,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,in,0,1,eigenvector,0,,1,-0.4,,0.2,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,out,1,0,eigenvector,0,,1,0,,1,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,out,1,0,eigenvector,1,,0,1,,0,
+"0: mixer(-on, 1); 1: switch(A, 0)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,once,0,1,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,once,0,1,turns into the one above,0,1,,-1,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,in,0,1,eigenvector,0,1,,0.5,,1,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,in,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,out,1,0,eigenvector,0,0,,-1,,1,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, 1); 1: keeper(B)",Holders,line,out,1,0,eigenvector,1,0,,0,,-1,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,once,-0.618034,1.61803,eigenvector,0,,,1,,1.61803,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,once,0,1,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,once,1.61803,-0.618034,eigenvector,0,,,1,,-0.618034,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,in,0,1,eigenvector,1,,,1,,1,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,in,0.381966,0.618034,eigenvector,0,,,1,,1.61803,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,in,2.61803,-1.61803,eigenvector,0,,,1,,-0.618034,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,out,1,0,eigenvector,1,,,0,,-1,
+"0: mixer(A, 1); 1: keeper(0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,-1,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,once,0,1,eigenvector,0,,,-1,,1,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,once,0,1,turns into the one above,1,,,2,,0,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,in,0,1,eigenvector,1,,,0,,1,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,in,1,0,eigenvector,0,,,1,,-1,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,out,1,0,eigenvector,0,,,1,,1,
+"0: mixer(A, -1); 1: keeper(A)",Holders,two routes,out,2,-1,eigenvector,1,,,-1,,-1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,once,0,1,eigenvector,0,0,,-1,,1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,once,0,1,turns into the one above,0,1,,1,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,in,0,1,eigenvector,0,1,,-0.5,,1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,in,1,0,eigenvector,0,0,,1,,-1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,out,1,0,eigenvector,0,0,,1,,1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: mixer(A, -1); 1: keeper(B)",Holders,line,out,1,0,eigenvector,1,0,,0,,1,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,once,0.5-0.866025j,0.5+0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,once,0.5+0.866025j,0.5-0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,out,1,0,eigenvector,1,,,0,,1,
+"0: mixer(A, -1); 1: keeper(0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,1.5,,0.5,0.5
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,1
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,1
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,0.5+0.866025j,0.5-0.866025j
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,0.5-0.866025j,0.5+0.866025j
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1.5+0.866025j,1.5+0.866025j
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1.5-0.866025j,1.5-0.866025j
+"0: mixer(A, 1); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,0,,-1,1
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,0.5,,0.5,0.5
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,1
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,1
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,0.166667,,0.333333,0.333333
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,0.5+0.866025j,0.5-0.866025j
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,0.5-0.866025j,0.5+0.866025j
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,0,,0,1
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1.5+0.866025j,1.5+0.866025j
+"0: mixer(A, 1); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1.5-0.866025j,1.5-0.866025j
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,once,0,1,eigenvector,1,,,2,,1,1
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,once,1,0,eigenvector,0,,,-1,,0,-1
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,once,1,0,turns into the one above,0,,,0,,-1,0
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,once,1,0,turns into the one above,0,,,0,,0,1
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,in,0,1,eigenvector,1,,,0.6,,0.2,0.2
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,in,1.12256-0.744862j,-0.122561+0.744862j,eigenvector,0,,,1,,0.877439+0.744862j,0.78492-1.30714j
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,in,1.12256+0.744862j,-0.122561-0.744862j,eigenvector,0,,,1,,0.877439-0.744862j,0.78492+1.30714j
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,in,2.75488,-1.75488,eigenvector,0,,,1,,-0.754878,0.43016
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,out,1,0,eigenvector,0,,,1,,0,1
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,out,1,0,turns into the one above,0,,,1,,1,0
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,out,1,0,turns into the one above,1,,,0,,0,-1
+"0: mixer(A, 1); 1: turner(0)",Combiners,loop,out,2,-1,eigenvector,0,,,1,,-1,1
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,0.5,,0.5,0.5
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,-1
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,-1
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0.333333,,0.333333,0.333333
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,1.5-0.866025j,-1.5-0.866025j
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,1.5+0.866025j,-1.5+0.866025j
+"0: mixer(A, -1); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,-1,,-1,1
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,,0.5,0.5
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,-1
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,-1
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,,0.333333,0.333333
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,0,,0,1
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1.5-0.866025j,-1.5-0.866025j
+"0: mixer(A, -1); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1.5+0.866025j,-1.5+0.866025j
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,once,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,once,1-1.41421j,0+1.41421j,eigenvector,0,,,1,,0-1.41421j,-1
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,once,1,0,eigenvector,0,,,1,,0,1
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,once,1+1.41421j,0-1.41421j,eigenvector,0,,,1,,0+1.41421j,-1
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,in,0,1,eigenvector,1,,,0.428571,,0.142857,0.142857
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,in,1.43016,-0.43016,eigenvector,0,,,1,,-0.56984,1.32472
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,in,1.78492-1.30714j,-0.78492+1.30714j,eigenvector,0,,,1,,-0.21508-1.30714j,-0.662359+0.56228j
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,in,1.78492+1.30714j,-0.78492-1.30714j,eigenvector,0,,,1,,-0.21508+1.30714j,-0.662359-0.56228j
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,out,1,0,eigenvector,0,,,0.5,,0,0.5
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,out,1,0,turns into the one above,1,,,0,,0.5,-0.5
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,out,1.5-1.32288j,-0.5+1.32288j,eigenvector,0,,,1,,0.5-1.32288j,-1
+"0: mixer(A, -1); 1: turner(0)",Run away,loop,out,1.5+1.32288j,-0.5-1.32288j,eigenvector,0,,,1,,0.5+1.32288j,-1
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,1.5,,0.5,0.5
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,-1,0+1j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,-1,0-1j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1,0.5+0.866025j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1,0.5-0.866025j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1.5-0.866025j,-1.5+0.866025j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1.5+0.866025j,-1.5-0.866025j
+"0: mixer(A, 1y); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,-1,,0,1
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,0.5,,0.5,0.5
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,-1,0+1j
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,-1,0-1j
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,0.166667,,0.333333,0.333333
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1,0.5+0.866025j
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1,0.5-0.866025j
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,-1,,1,1
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1.5-0.866025j,-1.5+0.866025j
+"0: mixer(A, 1y); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1.5+0.866025j,-1.5-0.866025j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,once,0,1,eigenvector,1,,,2,,1,1
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,once,0.317672,0.682328,eigenvector,0,,,1,,0.465571,0.682328
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,once,1.34116-1.16154j,-0.341164+1.16154j,eigenvector,0,,,1,,-1.23279-0.792552j,-0.341164+1.16154j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,once,1.34116+1.16154j,-0.341164-1.16154j,eigenvector,0,,,1,,-1.23279+0.792552j,-0.341164-1.16154j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,in,0,1,eigenvector,1,,,0.6,,0.2,0.2
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,in,1,0,eigenvector,0,,,1,,0,1
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,-1-1j,0+1j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,-1+1j,0-1j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,out,0.456311,0.543689,eigenvector,0,,,1,,0.839287,0.543689
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,out,1,0,eigenvector,1,,,-1,,-1,-1
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,out,1.77184-1.11514j,-0.771845+1.11514j,eigenvector,0,,,1,,-1.41964-0.606291j,-0.771845+1.11514j
+"0: mixer(A, 1y); 1: turner(0)",Run away,loop,out,1.77184+1.11514j,-0.771845-1.11514j,eigenvector,0,,,1,,-1.41964+0.606291j,-0.771845-1.11514j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,,0.5,0.5
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,1,0-1j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,1,0+1j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,,0.333333,0.333333
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1,-0.5-0.866025j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1,-0.5+0.866025j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,1,,1,1
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1.5+0.866025j,1.5-0.866025j
+"0: mixer(A, -1y); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1.5-0.866025j,1.5+0.866025j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,once,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,once,0.658836-1.16154j,0.341164+1.16154j,eigenvector,0,,,1,,1.23279-0.792552j,-0.341164-1.16154j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,once,0.658836+1.16154j,0.341164-1.16154j,eigenvector,0,,,1,,1.23279+0.792552j,-0.341164+1.16154j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,once,1.68233,-0.682328,eigenvector,0,,,1,,-0.465571,0.682328
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,in,0,1,eigenvector,1,,,0.428571,,0.142857,0.142857
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,in,1.22816-1.11514j,-0.228155+1.11514j,eigenvector,0,,,1,,1.41964-0.606291j,-0.771845-1.11514j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,in,1.22816+1.11514j,-0.228155-1.11514j,eigenvector,0,,,1,,1.41964+0.606291j,-0.771845+1.11514j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,in,2.54369,-1.54369,eigenvector,0,,,1,,-0.839287,0.543689
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,out,1-1j,0+1j,eigenvector,0,,,1,,1-1j,0-1j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,out,1,0,eigenvector,1,,,1,,1,1
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,out,1+1j,0-1j,eigenvector,0,,,1,,1+1j,0+1j
+"0: mixer(A, -1y); 1: turner(0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,0,1
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,once,0,1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,once,1,0,eigenvector,0,,,-1,,0,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,once,1,0,turns into the one above,0,,,0,,1,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,in,0,1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,in,1,0,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,out,1,0,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: relay(A)",Change detectors,two routes,out,2,-1,eigenvector,1,,,-1,,-1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,once,0,1,eigenvector,1,,,2,,-1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,once,1,0,eigenvector,0,,,-1,,0,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,once,1,0,turns into the one above,0,,,0,,1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,in,0,1,eigenvector,1,,,1,,-1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,in,1,0,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,out,1,0,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: relay(-A)",Combiners,two routes,out,2,-1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: switch(A, 1); 1: relay(B)",Gates,line,once,0,1,eigenvector,0,1,,-1,,1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: relay(B)",Gates,line,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: switch(A, 1); 1: relay(B)",Gates,line,in,0,1,eigenvector,0,1,,-0.5,,1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,in,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: relay(B)",Gates,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: relay(B)",Gates,line,out,1,0,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(A, 1); 1: relay(B)",Gates,line,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,once,0,1,eigenvector,1,0,,1,,0,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,once,0,1,eigenvector,0,1,,1,,-1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,in,0,1,eigenvector,1,0,,0.5,,0,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,in,0,1,eigenvector,0,1,,0.5,,-1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,in,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,out,1,0,eigenvector,0,0,,-1,,-1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,out,1,0,turns into the one above,0,1,,0,,1,
+"0: switch(A, 1); 1: relay(-B)",Combiners,line,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,once,0,1,eigenvector,1,,0,1,,-1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,once,0,1,eigenvector,0,,1,1,,0,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,once,1,0,eigenvector,0,,0,-1,,0,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,in,0,1,eigenvector,1,,0,0.5,,-1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,in,0,1,eigenvector,0,,1,0.5,,0,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,in,1,0,eigenvector,0,,0,1,,-1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,out,1,0,eigenvector,0,,0,-1,,-1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,out,1,0,turns into the one above,1,,0,0,,1,
+"0: switch(on, 1); 1: relay(-A)",Combiners,line,out,1,0,eigenvector,0,,1,0,,1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,once,0,1,eigenvector,1,,,0,,1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,once,1,0,turns into the one above,0,,,0,,1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,in,0,1,eigenvector,1,,,0,,1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,in,1,0,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,out,1,0,eigenvector,0,,,1,,-1,
+"0: switch(1, A); 1: relay(A)",Change detectors,two routes,out,2,-1,eigenvector,1,,,1,,-1,
+"0: switch(1, A); 1: relay(B)",Gates,line,once,0,1,eigenvector,1,0,,-1,,0,
+"0: switch(1, A); 1: relay(B)",Gates,line,once,0,1,eigenvector,0,1,,1,,1,
+"0: switch(1, A); 1: relay(B)",Gates,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: relay(B)",Gates,line,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: relay(B)",Gates,line,in,0,1,eigenvector,1,0,,-0.5,,0,
+"0: switch(1, A); 1: relay(B)",Gates,line,in,0,1,eigenvector,0,1,,0.5,,1,
+"0: switch(1, A); 1: relay(B)",Gates,line,in,1,0,eigenvector,0,0,,1,,1,
+"0: switch(1, A); 1: relay(B)",Gates,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: relay(B)",Gates,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: relay(B)",Gates,line,out,1,0,eigenvector,0,0,,-1,,1,
+"0: switch(1, A); 1: relay(B)",Gates,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(1, A); 1: relay(B)",Gates,line,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,once,0,1,eigenvector,0,1,,-1,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,in,0,1,eigenvector,1,0,,0.25,,0.5,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,in,0,1,eigenvector,0,1,,-0.25,,0.5,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,out,1,0,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(A, 1); 1: mixer(A, B)",Change detectors,two routes,out,2,-1,eigenvector,1,0,,-1,,-1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,0,1,eigenvector,0,1,,1,,-1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,0,1,eigenvector,1,0,,0.25,,0.5,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,0,1,eigenvector,0,1,,0.25,,-0.5,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,1,0,eigenvector,0,0,,-1,,-1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: switch(A, 1); 1: mixer(A, -B)",Combiners,two routes,out,2,-1,eigenvector,1,0,,-1,,-1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,2,,-1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,-1,,1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,0.75,,-0.5,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,-0.25,,0.5,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(A, 1); 1: mixer(-A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,once,0,1,eigenvector,1,,0,0,,1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,once,0,1,eigenvector,0,,1,1,,-1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,once,1,0,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,in,0,1,eigenvector,1,,0,0.25,,0.5,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,in,0,1,eigenvector,0,,1,0.25,,-0.5,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,in,2,-1,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,out,1,0,eigenvector,0,,0,-1,,-1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,1,
+"0: switch(A, 1); 1: mixer(A, -on)",Combiners,two routes,out,2,-1,eigenvector,1,,0,-1,,-1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,once,0,1,eigenvector,1,,0,2,,-1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,once,0,1,eigenvector,0,,1,-1,,1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,once,1,0,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,in,0,1,eigenvector,1,,0,0.75,,-0.5,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,in,0,1,eigenvector,0,,1,-0.25,,0.5,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,in,2,-1,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,out,1,0,eigenvector,0,,0,1,,1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: switch(A, 1); 1: mixer(-A, on)",Combiners,two routes,out,2,-1,eigenvector,1,,0,0,,1,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,in,0,1,eigenvector,1,,,0.2,,0.6,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(A, 0)",Change detectors,loop,out,2,-1,eigenvector,1,,,-1,,0,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,once,0,1,eigenvector,1,,,0.5,,0.5,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,once,0,1,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,once,2,-1,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,in,1,0,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,in,3,-2,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,out,0,1,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: mixer(A, -0)",Run away,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,in,0,1,eigenvector,1,,,0.6,,-0.2,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(-A, 0)",Combiners,loop,out,2,-1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,once,0,1,eigenvector,1,0,0,1,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,once,0,1,eigenvector,0,1,0,-1,,1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,once,0,1,eigenvector,0,0,1,1,,-1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,in,0,1,eigenvector,1,0,0,0.5,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,in,0,1,eigenvector,0,1,0,-0.25,,0.5,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,in,0,1,eigenvector,0,0,1,0.25,,-0.5,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,out,1,0,eigenvector,0,0,0,-1,,-1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,out,1,0,turns into the one above,0,0,1,0,,1,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: switch(A, 1); 1: mixer(B, -on)",Combiners,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,1,0,0,1,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,0,1,0,1,,-1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,0,0,1,-1,,1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,1,0,0,0.5,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,0,1,0,0.25,,-0.5,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,0,0,1,-0.25,,0.5,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,0,0,0,1,,1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: switch(A, 1); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,once,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,once,0,1,eigenvector,0,1,,-0.5,,0.5,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,in,0,1,eigenvector,1,0,,0.4,,0.2,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,in,0,1,eigenvector,0,1,,-0.2,,0.4,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,out,1,0,eigenvector,0,1,,-1,,0,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(B, 0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,once,0,1,eigenvector,0,0,,0.5,,-0.5,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,once,0,1,turns into the one above,1,0,,0.25,,0.25,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,once,0,1,eigenvector,1,1,,0,,1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,once,2,-1,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,in,0,1,eigenvector,1,0,,0.666667,,-0.333333,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,in,0,1,eigenvector,0,1,,-0.333333,,0.666667,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,in,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,in,3,-2,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,out,0,1,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(B, -0)",Run away,loop,out,2,-1,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,once,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,-0.5,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,in,0,1,eigenvector,1,0,,0.4,,0.2,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,-0.4,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: mixer(-B, 0)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,once,0,1,eigenvector,1,0,0,-1,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,once,0,1,eigenvector,0,1,0,-1,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,once,0,1,eigenvector,0,0,1,1,,0,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,in,0,1,eigenvector,1,0,0,-0.25,,0.5,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,in,0,1,eigenvector,0,1,0,-0.25,,0.5,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,in,0,1,eigenvector,0,0,1,0.5,,0,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,out,1,0,eigenvector,0,0,0,1,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,out,1,0,turns into the one above,0,1,0,0,,-1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,out,1,0,eigenvector,0,0,1,0,,1,
+"0: switch(on, 1); 1: mixer(A, B)",Gates,line,out,1,0,eigenvector,1,-1,0,0,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,once,0,1,eigenvector,1,0,0,-1,,1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,once,0,1,eigenvector,0,1,0,1,,-1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,once,0,1,eigenvector,0,0,1,1,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,in,0,1,eigenvector,1,0,0,-0.25,,0.5,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,in,0,1,eigenvector,0,1,0,0.25,,-0.5,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,in,0,1,eigenvector,0,0,1,0.5,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,out,1,0,eigenvector,0,0,0,-1,,-1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,out,1,0,turns into the one above,0,1,0,0,,1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,out,1,0,eigenvector,0,0,1,0,,1,
+"0: switch(on, 1); 1: mixer(A, -B)",Combiners,line,out,1,0,eigenvector,1,1,0,0,,0,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,once,0,1,eigenvector,1,,0,1,,-1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,once,0,1,eigenvector,0,,1,0,,1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,once,1,0,eigenvector,0,,0,-1,,0,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,in,0,1,eigenvector,1,,0,0.25,,-0.5,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,in,0,1,eigenvector,0,,1,0.25,,0.5,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,in,2,-1,eigenvector,0,,0,-1,,0,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,out,1,0,eigenvector,0,,0,-1,,-1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,out,1,0,turns into the one above,1,,0,0,,1,
+"0: switch(on, 1); 1: mixer(-A, on)",Combiners,line,out,2,-1,eigenvector,0,,1,-1,,-1,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,once,0,1,eigenvector,1,,0,-0.5,,0.5,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,once,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,in,0,1,eigenvector,1,,0,-0.2,,0.4,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,in,0,1,eigenvector,0,,1,0.4,,0.2,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,out,1,0,eigenvector,0,,1,0,,1,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,out,1,0,eigenvector,1,,0,-1,,0,
+"0: switch(on, 1); 1: mixer(A, 0)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,once,0,1,eigenvector,1,,0,0.5,,-0.5,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,once,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,once,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,once,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,in,0,1,eigenvector,1,,0,0.2,,-0.4,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,in,0,1,eigenvector,0,,1,0.4,,0.2,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,in,2-1j,-1+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,in,2+1j,-1-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,out,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,out,1,0,eigenvector,0,,1,0,,1,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,out,1,0,eigenvector,1,,0,1,,0,
+"0: switch(on, 1); 1: mixer(-A, 0)",Clocks,loop,out,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,-0.25,,0.5,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(1, A); 1: mixer(A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,1,,-1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,once,0,1,eigenvector,0,1,,-1,,-1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,in,0,1,eigenvector,1,0,,-0.25,,0.5,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,in,0,1,eigenvector,0,1,,-0.25,,-0.5,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,out,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: switch(1, A); 1: mixer(A, -B)",Change detectors,two routes,out,2,-1,eigenvector,1,0,,1,,-1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,-2,,-1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,-0.75,,-0.5,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(1, A); 1: mixer(-A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,once,0,1,eigenvector,1,,0,0,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,once,0,1,eigenvector,0,,1,1,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,once,1,0,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,in,0,1,eigenvector,1,,0,-0.25,,0.5,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,in,0,1,eigenvector,0,,1,0.25,,0.5,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,out,1,0,eigenvector,0,,0,-1,,1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: switch(1, A); 1: mixer(A, on)",Combiners,two routes,out,2,-1,eigenvector,1,,0,1,,-1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,once,0,1,eigenvector,1,,0,-2,,-1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,once,0,1,eigenvector,0,,1,1,,1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,once,1,0,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,in,0,1,eigenvector,1,,0,-0.75,,-0.5,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,in,0,1,eigenvector,0,,1,0.25,,0.5,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,out,1,0,eigenvector,0,,0,-1,,1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: switch(1, A); 1: mixer(-A, on)",Combiners,two routes,out,2,-1,eigenvector,1,,0,0,,1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,once,0,1,eigenvector,1,,,-0.5,,0.5,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,once,0,1,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,once,2,-1,eigenvector,0,,,1,,-1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,in,0,1,eigenvector,1,,,-0.333333,,0.333333,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,in,1,0,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,in,3,-2,eigenvector,0,,,1,,-1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,out,2,-1,eigenvector,0,,,-1,,1,
+"0: switch(1, A); 1: mixer(A, 0)",Ringers,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,in,0,1,eigenvector,1,,,-0.2,,0.6,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: mixer(A, -0)",Change detectors,loop,out,2,-1,eigenvector,1,,,1,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,once,0,1,eigenvector,1,0,0,-1,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,once,0,1,eigenvector,0,1,0,1,,1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,once,0,1,eigenvector,0,0,1,1,,1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,once,1,0,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,in,0,1,eigenvector,1,0,0,-0.5,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,in,0,1,eigenvector,0,1,0,0.25,,0.5,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,in,0,1,eigenvector,0,0,1,0.25,,0.5,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,in,2,-1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,out,1,0,eigenvector,0,0,0,-1,,1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,out,1,0,eigenvector,0,1,-1,0,,0,
+"0: switch(1, A); 1: mixer(B, on)",Gates,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,1,0,0,-1,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,0,1,0,-1,,-1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,once,0,1,eigenvector,0,0,1,1,,1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,once,1,0,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,1,0,0,-0.5,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,0,1,0,-0.25,,-0.5,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,in,0,1,eigenvector,0,0,1,0.25,,0.5,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,in,2,-1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,0,0,0,-1,,1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: switch(1, A); 1: mixer(-B, on)",Gates,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,once,0,1,eigenvector,0,0,,-0.5,,-0.5,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,once,0,1,turns into the one above,1,0,,-0.25,,0.25,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,once,0,1,eigenvector,1,1,,0,,1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,once,2,-1,eigenvector,0,0,,1,,-1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,in,0,1,eigenvector,1,0,,-0.666667,,-0.333333,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,in,0,1,eigenvector,0,1,,0.333333,,0.666667,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,in,1,0,eigenvector,0,0,,1,,1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,in,3,-2,eigenvector,0,0,,1,,-1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,out,0,1,eigenvector,0,0,,1,,1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,out,1,0,eigenvector,0,1,,-1,,0,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: mixer(B, 0)",Echoes,loop,out,2,-1,eigenvector,0,0,,1,,-1,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,once,0,1,eigenvector,1,0,,-0.5,,0.5,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,in,0,1,eigenvector,1,0,,-0.4,,0.2,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,0.4,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: mixer(B, -0)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,-1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,1,0,,0.25,,0.5,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,-0.5,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,-1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: switch(A, 1); 1: switch(A, B)",Gates,two routes,out,2,-1,eigenvector,1,0,,-1,,-1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,once,0,1,eigenvector,1,,,0.5,,0.5,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,once,0,1,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,once,2,-1,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,in,1,0,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,in,3,-2,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,out,0,1,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,out,2,-1,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: switch(A, 0)",Combiners,loop,out,2,-1,turns into the one above,1,,,0,,0,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,1,0,,2,,-1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,0,1,,-1,,1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,once,1,0,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,1,0,,0.75,,-0.5,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,0,1,,-0.25,,0.5,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,in,2,-1,eigenvector,0,0,,-1,,0,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,out,1,0,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(A, 1); 1: switch(B, A)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,once,0,1,eigenvector,0,0,,0.5,,-0.5,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,once,0,1,turns into the one above,1,0,,0.25,,0.25,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,once,0,1,eigenvector,1,1,,0,,1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,once,2,-1,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,in,0,1,eigenvector,1,0,,0.666667,,-0.333333,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,in,0,1,eigenvector,0,1,,-0.333333,,0.666667,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,in,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,in,3,-2,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,out,0,1,eigenvector,0,0,,1,,-1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: switch(B, 0)",Choosers,loop,out,2,-1,eigenvector,0,0,,1,,1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,1,,0,2,,-1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,0,,1,-1,,1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,once,1,0,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,1,,0,0.75,,-0.5,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,0,,1,-0.25,,0.5,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,in,2,-1,eigenvector,0,,0,-1,,0,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,out,1,0,eigenvector,0,,0,1,,1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: switch(A, 1); 1: switch(on, A)",Combiners,two routes,out,2,-1,eigenvector,1,,0,0,,1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,1,0,0,1,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,0,1,0,1,,-1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,0,0,1,-1,,1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,1,0,0,0.5,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,0,1,0,0.25,,-0.5,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,0,0,1,-0.25,,0.5,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,0,0,0,1,,1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: switch(A, 1); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,in,0,1,eigenvector,1,,,0.6,,-0.2,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0+1j,
+"0: switch(A, 1); 1: switch(0, A)",Combiners,loop,out,2,-1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,once,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,-0.5,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,in,0,1,eigenvector,1,0,,0.4,,0.2,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,-0.4,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(A, 1); 1: switch(0, B)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,once,0,1,eigenvector,1,0,0,-1,,1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,once,0,1,eigenvector,0,1,0,1,,-1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,once,0,1,eigenvector,0,0,1,1,,0,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,once,1,0,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,in,0,1,eigenvector,1,0,0,-0.25,,0.5,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,in,0,1,eigenvector,0,1,0,0.25,,-0.5,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,in,0,1,eigenvector,0,0,1,0.5,,0,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,in,2,-1,eigenvector,0,0,0,-1,,0,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,out,1,0,eigenvector,0,0,0,-1,,-1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,out,1,0,turns into the one above,0,1,0,0,,1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,out,1,0,eigenvector,0,0,1,0,,1,
+"0: switch(on, 1); 1: switch(A, B)",Gates,line,out,1,0,eigenvector,1,1,0,0,,0,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,once,0,1,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,once,0,1,eigenvector,0,1,,-1,,-1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,in,0,1,eigenvector,1,0,,-0.25,,0.5,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,in,0,1,eigenvector,0,1,,-0.25,,-0.5,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,out,1,0,eigenvector,0,0,,1,,-1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,out,1,0,turns into the one above,0,1,,0,,1,
+"0: switch(1, A); 1: switch(A, B)",Change detectors,two routes,out,2,-1,eigenvector,1,0,,1,,-1,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,once,0,1,eigenvector,1,,,0,,1,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,in,0,1,eigenvector,1,,,-0.2,,0.6,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,in,2-1j,-1+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,in,2+1j,-1-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: switch(1, A); 1: switch(A, 0)",Change detectors,loop,out,2,-1,eigenvector,1,,,1,,0,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,1,0,,-2,,-1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,once,0,1,eigenvector,0,1,,1,,1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,once,1,0,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,1,0,,-0.75,,-0.5,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,in,0,1,eigenvector,0,1,,0.25,,0.5,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,in,2,-1,turns into the one above,0,0,,0,,1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,out,1,0,eigenvector,0,0,,-1,,1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(1, A); 1: switch(B, A)",Gates,two routes,out,2,-1,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,once,0,1,eigenvector,1,0,,-0.5,,0.5,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,once,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,in,0,1,eigenvector,1,0,,-0.4,,0.2,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,in,0,1,eigenvector,0,1,,0.2,,0.4,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,in,2-1j,-1+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,in,2+1j,-1-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,out,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,out,1,0,eigenvector,0,1,,1,,0,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(1, A); 1: switch(B, 0)",Gates,loop,out,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,1,,0,-2,,-1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,once,0,1,eigenvector,0,,1,1,,1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,once,1,0,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,once,1,0,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,1,,0,-0.75,,-0.5,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,in,0,1,eigenvector,0,,1,0.25,,0.5,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,in,2,-1,turns into the one above,0,,0,0,,1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,out,1,0,eigenvector,0,,0,-1,,1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: switch(1, A); 1: switch(on, A)",Combiners,two routes,out,2,-1,eigenvector,1,,0,0,,1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,1,0,0,-1,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,0,1,0,-1,,-1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,once,0,1,eigenvector,0,0,1,1,,1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,once,1,0,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,once,1,0,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,1,0,0,-0.5,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,0,1,0,-0.25,,-0.5,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,in,0,1,eigenvector,0,0,1,0.25,,0.5,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,in,2,-1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,in,2,-1,turns into the one above,0,0,0,0,,1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,out,0,1,eigenvector,0,0,0,1,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,0,0,0,-1,,1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,out,1,0,turns into the one above,0,0,1,0,,-1,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,0,1,1,0,,0,
+"0: switch(1, A); 1: switch(on, B)",Gates,line,out,1,0,eigenvector,1,0,0,0,,1,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,once,0,1,eigenvector,0,,,-1,,1,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,once,0,1,turns into the one above,1,,,2,,0,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,in,0,1,eigenvector,1,,,0,,1,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,in,1,0,eigenvector,0,,,1,,-1,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,out,1,0,eigenvector,0,,,1,,1,
+"0: switch(A, 1); 1: keeper(A)",Change detectors,two routes,out,2,-1,eigenvector,1,,,-1,,-1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,once,0,1,eigenvector,0,,0,-1,,1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,once,0,1,turns into the one above,1,,0,1,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,once,0,1,eigenvector,0,,1,1,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,once,1,0,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,in,0,1,eigenvector,1,,0,-0.5,,1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,in,0,1,eigenvector,0,,1,0.5,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,in,1,0,eigenvector,0,,0,1,,-1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,out,1,0,eigenvector,0,,0,1,,1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,out,1,0,turns into the one above,1,,0,0,,-1,
+"0: switch(on, 1); 1: keeper(A)",Holders,line,out,1,0,eigenvector,0,,1,0,,1,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,once,0,1,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,once,0,1,turns into the one above,1,,,-2,,0,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,once,1,0,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,in,0,1,eigenvector,1,,,0,,1,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,in,1,0,eigenvector,0,,,1,,1,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,in,2,-1,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,out,0,1,eigenvector,0,,,1,,0,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,out,1,0,eigenvector,0,,,1,,-1,
+"0: switch(1, A); 1: keeper(A)",Holders,two routes,out,2,-1,eigenvector,1,,,1,,-1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,once,0,1,eigenvector,0,0,,1,,1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,once,0,1,turns into the one above,0,1,,-1,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,once,0,1,eigenvector,1,0,,-1,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,once,1,0,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,in,0,1,eigenvector,1,0,,-0.5,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,in,0,1,eigenvector,0,1,,0.5,,1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,in,1,0,eigenvector,0,0,,1,,1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,in,2,-1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,out,1,0,eigenvector,0,0,,-1,,1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: switch(1, A); 1: keeper(B)",Gated holders,line,out,1,0,eigenvector,1,0,,0,,1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,once,0,1,eigenvector,0,,0,1,,1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,once,0,1,turns into the one above,1,,0,-1,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,once,0,1,eigenvector,0,,1,-1,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,once,1,0,eigenvector,0,,0,1,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,in,0,1,eigenvector,1,,0,0.5,,1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,in,0,1,eigenvector,0,,1,-0.5,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,in,1,0,eigenvector,0,,0,1,,1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,in,2,-1,eigenvector,0,,0,1,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,out,0,1,eigenvector,0,,0,1,,0,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,out,1,0,eigenvector,0,,0,-1,,1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,out,1,0,turns into the one above,1,,0,0,,-1,
+"0: switch(1, on); 1: keeper(A)",Combiners,line,out,1,0,eigenvector,0,,1,0,,1,
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,0.5,,0.5,0.5
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,0-1j,-1
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,0+1j,-1
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0.333333,,0.333333,0.333333
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,1.5-0.866025j,-1.5-0.866025j
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,1.5+0.866025j,-1.5+0.866025j
+"0: switch(A, 1); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,-1,,-1,1
+"0: switch(A, 1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,,0.5,0.5
+"0: switch(A, 1); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,0-1j,-1
+"0: switch(A, 1); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,0+1j,-1
+"0: switch(A, 1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,,0.333333,0.333333
+"0: switch(A, 1); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: switch(A, 1); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: switch(A, 1); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,0,,0,1
+"0: switch(A, 1); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: switch(A, 1); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1.5-0.866025j,-1.5-0.866025j
+"0: switch(A, 1); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1.5+0.866025j,-1.5+0.866025j
+"0: switch(A, 1); 1: turner(on)",Combiners,line,once,0,1,eigenvector,1,,0,1,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,once,0,1,eigenvector,0,,1,-0.5,,0.5,0.5
+"0: switch(A, 1); 1: turner(on)",Combiners,line,once,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,-1
+"0: switch(A, 1); 1: turner(on)",Combiners,line,once,1,0,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,once,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,-1
+"0: switch(A, 1); 1: turner(on)",Combiners,line,in,0,1,eigenvector,1,,0,0.5,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,in,0,1,eigenvector,0,,1,-0.166667,,0.333333,0.333333
+"0: switch(A, 1); 1: turner(on)",Combiners,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: switch(A, 1); 1: turner(on)",Combiners,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: switch(A, 1); 1: turner(on)",Combiners,line,in,2,-1,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,out,0,1,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,out,1,0,eigenvector,0,,1,0,,0,1
+"0: switch(A, 1); 1: turner(on)",Combiners,line,out,1,0,eigenvector,1,,0,-1,,0,0
+"0: switch(A, 1); 1: turner(on)",Combiners,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,1.5-0.866025j,-1.5-0.866025j
+"0: switch(A, 1); 1: turner(on)",Combiners,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,1.5+0.866025j,-1.5+0.866025j
+"0: switch(A, 1); 1: turner(0)",Run away,loop,once,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: switch(A, 1); 1: turner(0)",Run away,loop,once,1-1.41421j,0+1.41421j,eigenvector,0,,,1,,0-1.41421j,-1
+"0: switch(A, 1); 1: turner(0)",Run away,loop,once,1,0,eigenvector,0,,,1,,0,1
+"0: switch(A, 1); 1: turner(0)",Run away,loop,once,1+1.41421j,0-1.41421j,eigenvector,0,,,1,,0+1.41421j,-1
+"0: switch(A, 1); 1: turner(0)",Run away,loop,in,0,1,eigenvector,1,,,0.428571,,0.142857,0.142857
+"0: switch(A, 1); 1: turner(0)",Run away,loop,in,1.43016,-0.43016,eigenvector,0,,,1,,-0.56984,1.32472
+"0: switch(A, 1); 1: turner(0)",Run away,loop,in,1.78492-1.30714j,-0.78492+1.30714j,eigenvector,0,,,1,,-0.21508-1.30714j,-0.662359+0.56228j
+"0: switch(A, 1); 1: turner(0)",Run away,loop,in,1.78492+1.30714j,-0.78492-1.30714j,eigenvector,0,,,1,,-0.21508+1.30714j,-0.662359-0.56228j
+"0: switch(A, 1); 1: turner(0)",Run away,loop,out,1,0,eigenvector,0,,,0.5,,0,0.5
+"0: switch(A, 1); 1: turner(0)",Run away,loop,out,1,0,turns into the one above,1,,,0,,0.5,-0.5
+"0: switch(A, 1); 1: turner(0)",Run away,loop,out,1.5-1.32288j,-0.5+1.32288j,eigenvector,0,,,1,,0.5-1.32288j,-1
+"0: switch(A, 1); 1: turner(0)",Run away,loop,out,1.5+1.32288j,-0.5-1.32288j,eigenvector,0,,,1,,0.5+1.32288j,-1
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,0.5,,0.5,0.5
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,1,0-1j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,1,0+1j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0.333333,,0.333333,0.333333
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,1,-0.5-0.866025j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,1,-0.5+0.866025j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,1.5+0.866025j,1.5-0.866025j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,1.5-0.866025j,1.5+0.866025j
+"0: switch(A, 1y); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,0,,0,1
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,1,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,,0.5,0.5
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,1,0-1j
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,1,0+1j
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,0.5,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,,0.333333,0.333333
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1,-0.5-0.866025j
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1,-0.5+0.866025j
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,1,,1,1
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,-1,,0,0
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,1.5+0.866025j,1.5-0.866025j
+"0: switch(A, 1y); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,1.5-0.866025j,1.5+0.866025j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,once,0,1,eigenvector,1,,0,1,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,once,0,1,eigenvector,0,,1,-0.5,,0.5,0.5
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,once,1-1j,0+1j,eigenvector,0,,0,1,,1,0-1j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,once,1,0,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,once,1+1j,0-1j,eigenvector,0,,0,1,,1,0+1j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,in,0,1,eigenvector,1,,0,0.5,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,in,0,1,eigenvector,0,,1,-0.166667,,0.333333,0.333333
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,1,-0.5-0.866025j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,1,-0.5+0.866025j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,in,2,-1,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,out,0,1,eigenvector,0,,0,1,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,out,1,0,eigenvector,0,,1,1,,1,1
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,out,1,0,eigenvector,1,,0,-1,,0,0
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,1.5+0.866025j,1.5-0.866025j
+"0: switch(A, 1y); 1: turner(on)",Combiners,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,1.5-0.866025j,1.5+0.866025j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,once,0,1,eigenvector,1,,,0.666667,,0.333333,0.333333
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,once,0.658836-1.16154j,0.341164+1.16154j,eigenvector,0,,,1,,1.23279-0.792552j,-0.341164-1.16154j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,once,0.658836+1.16154j,0.341164-1.16154j,eigenvector,0,,,1,,1.23279+0.792552j,-0.341164+1.16154j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,once,1.68233,-0.682328,eigenvector,0,,,1,,-0.465571,0.682328
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,in,0,1,eigenvector,1,,,0.428571,,0.142857,0.142857
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,in,1.22816-1.11514j,-0.228155+1.11514j,eigenvector,0,,,1,,1.41964-0.606291j,-0.771845-1.11514j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,in,1.22816+1.11514j,-0.228155-1.11514j,eigenvector,0,,,1,,1.41964+0.606291j,-0.771845+1.11514j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,in,2.54369,-1.54369,eigenvector,0,,,1,,-0.839287,0.543689
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,out,1-1j,0+1j,eigenvector,0,,,1,,1-1j,0-1j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,out,1,0,eigenvector,1,,,1,,1,1
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,out,1+1j,0-1j,eigenvector,0,,,1,,1+1j,0+1j
+"0: switch(A, 1y); 1: turner(0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,0,1
+"0: switch(on, 1); 1: turner(A)",Ringers,line,once,0,1,eigenvector,1,,0,-0.5,,0.5,0.5
+"0: switch(on, 1); 1: turner(A)",Ringers,line,once,0,1,eigenvector,0,,1,1,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,once,1-1j,0+1j,eigenvector,0,,0,1,,0-1j,-1
+"0: switch(on, 1); 1: turner(A)",Ringers,line,once,1,0,eigenvector,0,,0,1,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,once,1+1j,0-1j,eigenvector,0,,0,1,,0+1j,-1
+"0: switch(on, 1); 1: turner(A)",Ringers,line,in,0,1,eigenvector,1,,0,-0.166667,,0.333333,0.333333
+"0: switch(on, 1); 1: turner(A)",Ringers,line,in,0,1,eigenvector,0,,1,0.5,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,-0.5-0.866025j,-0.5+0.866025j
+"0: switch(on, 1); 1: turner(A)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,-0.5+0.866025j,-0.5-0.866025j
+"0: switch(on, 1); 1: turner(A)",Ringers,line,in,2,-1,eigenvector,0,,0,1,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,out,0,1,eigenvector,0,,0,1,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,out,1,0,eigenvector,0,,1,-1,,0,0
+"0: switch(on, 1); 1: turner(A)",Ringers,line,out,1,0,eigenvector,1,,0,0,,0,1
+"0: switch(on, 1); 1: turner(A)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,1.5-0.866025j,-1.5-0.866025j
+"0: switch(on, 1); 1: turner(A)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,1.5+0.866025j,-1.5+0.866025j
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,-0.5,,0.5,0.5
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,0+1j,1
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,0-1j,1
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,-0.333333,,0.333333,0.333333
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,0.5+0.866025j,0.5-0.866025j
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,0.5-0.866025j,0.5+0.866025j
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1.5+0.866025j,1.5+0.866025j
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1.5-0.866025j,1.5-0.866025j
+"0: switch(1, A); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,1,,-1,1
+"0: switch(1, A); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,-1,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,0.5,,0.5,0.5
+"0: switch(1, A); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,0+1j,1
+"0: switch(1, A); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,0-1j,1
+"0: switch(1, A); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,-0.5,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,0.166667,,0.333333,0.333333
+"0: switch(1, A); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,0.5+0.866025j,0.5-0.866025j
+"0: switch(1, A); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,0.5-0.866025j,0.5+0.866025j
+"0: switch(1, A); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,0,,0,1
+"0: switch(1, A); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,1,,0,0
+"0: switch(1, A); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1.5+0.866025j,1.5+0.866025j
+"0: switch(1, A); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1.5-0.866025j,1.5-0.866025j
+"0: switch(1, A); 1: turner(on)",Clocks,line,once,0,1,eigenvector,1,,0,-1,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,once,0,1,eigenvector,0,,1,0.5,,0.5,0.5
+"0: switch(1, A); 1: turner(on)",Clocks,line,once,1-1j,0+1j,eigenvector,0,,0,1,,0+1j,1
+"0: switch(1, A); 1: turner(on)",Clocks,line,once,1,0,eigenvector,0,,0,1,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,once,1+1j,0-1j,eigenvector,0,,0,1,,0-1j,1
+"0: switch(1, A); 1: turner(on)",Clocks,line,in,0,1,eigenvector,1,,0,-0.5,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,in,0,1,eigenvector,0,,1,0.166667,,0.333333,0.333333
+"0: switch(1, A); 1: turner(on)",Clocks,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,0.5+0.866025j,0.5-0.866025j
+"0: switch(1, A); 1: turner(on)",Clocks,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,0.5-0.866025j,0.5+0.866025j
+"0: switch(1, A); 1: turner(on)",Clocks,line,in,2,-1,eigenvector,0,,0,1,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,out,0,1,eigenvector,0,,0,1,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,out,1,0,eigenvector,0,,1,0,,0,1
+"0: switch(1, A); 1: turner(on)",Clocks,line,out,1,0,eigenvector,1,,0,1,,0,0
+"0: switch(1, A); 1: turner(on)",Clocks,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,-1.5+0.866025j,1.5+0.866025j
+"0: switch(1, A); 1: turner(on)",Clocks,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,-1.5-0.866025j,1.5-0.866025j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,0,,0.5,0.5
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,0.5+0.5j,0.5-0.5j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,0.5-0.5j,0.5+0.5j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0,,0.333333,0.333333
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,0.5+0.288675j,0-0.57735j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,0.5-0.288675j,0+0.57735j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,out,1,0,eigenvector,1,,,0,,0.5,0.5
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,out,2-1j,-1+1j,eigenvector,0,,,1,,-0.5+1.5j,1.5+0.5j
+"0: switch(1, 1y); 1: turner(A)",Ringers,two routes,out,2+1j,-1-1j,eigenvector,0,,,1,,-0.5-1.5j,1.5-0.5j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,-0.5,,0.5,0.5
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,-1,0+1j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,-1,0-1j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,-0.333333,,0.333333,0.333333
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1,0.5+0.866025j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1,0.5-0.866025j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1.5-0.866025j,-1.5+0.866025j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1.5+0.866025j,-1.5-0.866025j
+"0: switch(1y, A); 1: turner(A)",Ringers,two routes,out,2,-1,eigenvector,1,,,0,,0,1
+"0: switch(1y, A); 1: turner(B)",Ringers,line,once,0,1,eigenvector,1,0,,-1,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,once,0,1,eigenvector,0,1,,0.5,,0.5,0.5
+"0: switch(1y, A); 1: turner(B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,,-1,0+1j
+"0: switch(1y, A); 1: turner(B)",Ringers,line,once,1,0,eigenvector,0,0,,1,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,,-1,0-1j
+"0: switch(1y, A); 1: turner(B)",Ringers,line,in,0,1,eigenvector,1,0,,-0.5,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,in,0,1,eigenvector,0,1,,0.166667,,0.333333,0.333333
+"0: switch(1y, A); 1: turner(B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1,0.5+0.866025j
+"0: switch(1y, A); 1: turner(B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1,0.5-0.866025j
+"0: switch(1y, A); 1: turner(B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,out,0,1,eigenvector,0,0,,1,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,out,1,0,eigenvector,0,1,,-1,,1,1
+"0: switch(1y, A); 1: turner(B)",Ringers,line,out,1,0,eigenvector,1,0,,1,,0,0
+"0: switch(1y, A); 1: turner(B)",Ringers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,,-1.5-0.866025j,-1.5+0.866025j
+"0: switch(1y, A); 1: turner(B)",Ringers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,,-1.5+0.866025j,-1.5-0.866025j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,once,0,1,eigenvector,1,,0,-1,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,once,0,1,eigenvector,0,,1,0.5,,0.5,0.5
+"0: switch(1y, A); 1: turner(on)",Clocks,line,once,1-1j,0+1j,eigenvector,0,,0,1,,-1,0+1j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,once,1,0,eigenvector,0,,0,1,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,once,1+1j,0-1j,eigenvector,0,,0,1,,-1,0-1j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,in,0,1,eigenvector,1,,0,-0.5,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,in,0,1,eigenvector,0,,1,0.166667,,0.333333,0.333333
+"0: switch(1y, A); 1: turner(on)",Clocks,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,-1,0.5+0.866025j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,-1,0.5-0.866025j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,in,2,-1,eigenvector,0,,0,1,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,out,0,1,eigenvector,0,,0,1,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,out,1,0,eigenvector,0,,1,-1,,1,1
+"0: switch(1y, A); 1: turner(on)",Clocks,line,out,1,0,eigenvector,1,,0,1,,0,0
+"0: switch(1y, A); 1: turner(on)",Clocks,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,,-1.5-0.866025j,-1.5+0.866025j
+"0: switch(1y, A); 1: turner(on)",Clocks,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,,-1.5+0.866025j,-1.5-0.866025j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,once,0,1,eigenvector,1,,,0,,0.5,0.5
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,once,1-1j,0+1j,eigenvector,0,,,1,,-0.5-0.5j,-0.5+0.5j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,once,1,0,eigenvector,0,,,1,,0,0
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,once,1+1j,0-1j,eigenvector,0,,,1,,-0.5+0.5j,-0.5-0.5j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,in,0,1,eigenvector,1,,,0,,0.333333,0.333333
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5-0.288675j,0+0.57735j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5+0.288675j,0-0.57735j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,in,2,-1,eigenvector,0,,,1,,0,0
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,out,0,1,eigenvector,0,,,1,,0,0
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,out,1,0,eigenvector,1,,,0,,0.5,0.5
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,out,2-1j,-1+1j,eigenvector,0,,,1,,0.5-1.5j,-1.5-0.5j
+"0: switch(1y, 1); 1: turner(A)",Ringers,two routes,out,2+1j,-1-1j,eigenvector,0,,,1,,0.5+1.5j,-1.5+0.5j
+"0: keeper(1); 1: mixer(A, B)",Holders,line,once,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,once,0,1,turns into the one above,1,0,,-1,,1,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,once,0,1,eigenvector,1,-1,,0,,0,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,once,1,0,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,in,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,in,0,1,eigenvector,0,1,,0.5,,0.5,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,in,1,0,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,in,2,-1,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,out,1,0,eigenvector,0,0,,-1,,1,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,out,1,0,turns into the one above,0,1,,0,,-1,
+"0: keeper(1); 1: mixer(A, B)",Holders,line,out,1,0,eigenvector,1,-1,,0,,0,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,once,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,once,0,1,turns into the one above,1,0,,-1,,1,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,once,0,1,eigenvector,1,1,,0,,0,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,once,1,0,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,in,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,in,0,1,eigenvector,0,1,,-0.5,,-0.5,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,in,1,0,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,in,2,-1,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,out,1,0,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,out,1,0,turns into the one above,0,1,,0,,1,
+"0: keeper(1); 1: mixer(A, -B)",Holders,line,out,1,0,eigenvector,1,1,,0,,0,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,once,-0.618034,1.61803,eigenvector,0,,,1,,0.618034,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,once,0,1,eigenvector,1,,,-1,,0,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,once,1.61803,-0.618034,eigenvector,0,,,1,,-1.61803,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,in,0,1,eigenvector,1,,,1,,1,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,in,0.381966,0.618034,eigenvector,0,,,1,,0.618034,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,in,2.61803,-1.61803,eigenvector,0,,,1,,-1.61803,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,out,0,1,eigenvector,0,,,1,,1,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,out,1,0,eigenvector,1,,,-1,,0,
+"0: keeper(1); 1: mixer(A, 0)",Run away,loop,out,2,-1,eigenvector,0,,,1,,-1,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,once,0.5-0.866025j,0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,once,0.5+0.866025j,0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,out,1,0,eigenvector,1,,,1,,0,
+"0: keeper(1); 1: mixer(A, -0)",Ringers,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,once,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,once,0,1,turns into the one above,1,0,,-1,,1,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,once,0,1,eigenvector,1,1,,0,,0,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,once,1,0,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,in,0,1,eigenvector,1,0,,0.5,,0.5,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,in,0,1,eigenvector,0,1,,-0.5,,-0.5,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,in,1,0,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,in,2,-1,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,out,0,1,eigenvector,0,0,,1,,0,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,out,1,0,eigenvector,0,0,,1,,-1,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,out,1,0,turns into the one above,0,1,,0,,1,
+"0: keeper(1); 1: switch(A, B)",Gated holders,line,out,1,0,eigenvector,1,1,,0,,0,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,once,0,1,eigenvector,1,,,1,,0,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,once,0.5-0.866025j,0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,once,0.5+0.866025j,0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,in,0,1,eigenvector,1,,,0.333333,,0.333333,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,out,1-1j,0+1j,eigenvector,0,,,1,,0+1j,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,out,1,0,eigenvector,1,,,1,,0,
+"0: keeper(1); 1: switch(A, 0)",Holders,loop,out,1+1j,0-1j,eigenvector,0,,,1,,0-1j,
+"0: keeper(1); 1: switch(on, A)",Holders,line,once,0,1,eigenvector,0,,0,-1,,0,
+"0: keeper(1); 1: switch(on, A)",Holders,line,once,0,1,turns into the one above,1,,0,1,,-1,
+"0: keeper(1); 1: switch(on, A)",Holders,line,once,0,1,eigenvector,1,,1,0,,0,
+"0: keeper(1); 1: switch(on, A)",Holders,line,once,1,0,eigenvector,0,,0,1,,-1,
+"0: keeper(1); 1: switch(on, A)",Holders,line,in,0,1,eigenvector,1,,0,-0.5,,-0.5,
+"0: keeper(1); 1: switch(on, A)",Holders,line,in,0,1,eigenvector,0,,1,0.5,,0.5,
+"0: keeper(1); 1: switch(on, A)",Holders,line,in,1,0,eigenvector,0,,0,1,,0,
+"0: keeper(1); 1: switch(on, A)",Holders,line,in,2,-1,eigenvector,0,,0,1,,-1,
+"0: keeper(1); 1: switch(on, A)",Holders,line,out,0,1,eigenvector,0,,0,1,,0,
+"0: keeper(1); 1: switch(on, A)",Holders,line,out,1,0,eigenvector,0,,0,-1,,1,
+"0: keeper(1); 1: switch(on, A)",Holders,line,out,1,0,turns into the one above,0,,1,0,,-1,
+"0: keeper(1); 1: switch(on, A)",Holders,line,out,1,0,eigenvector,1,,1,0,,0,
+0: keeper(1); 1: keeper(A),Growers,line,once,0,1,eigenvector,0,,,1,,0,
+0: keeper(1); 1: keeper(A),Growers,line,once,0,1,turns into the one above,0,,,0,,1,
+0: keeper(1); 1: keeper(A),Growers,line,once,0,1,turns into the one above,1,,,0,,0,
+0: keeper(1); 1: keeper(A),Growers,line,in,0,1,eigenvector,1,,,1,,1,
+0: keeper(1); 1: keeper(A),Growers,line,in,1,0,eigenvector,0,,,1,,0,
+0: keeper(1); 1: keeper(A),Growers,line,in,1,0,turns into the one above,0,,,0,,1,
+0: keeper(1); 1: keeper(A),Growers,line,out,0,1,eigenvector,0,,,1,,0,
+0: keeper(1); 1: keeper(A),Growers,line,out,1,0,eigenvector,0,,,-1,,1,
+0: keeper(1); 1: keeper(A),Growers,line,out,1,0,turns into the one above,1,,,0,,-1,
+0: keeper(1); 1: turner(A),Echoes,line,once,0,1,eigenvector,0,,,0.5,,0,0
+0: keeper(1); 1: turner(A),Echoes,line,once,0,1,turns into the one above,1,,,0,,0.5,0.5
+0: keeper(1); 1: turner(A),Echoes,line,once,1-1j,0+1j,eigenvector,0,,,1,,-1+1j,1+1j
+0: keeper(1); 1: turner(A),Echoes,line,once,1+1j,0-1j,eigenvector,0,,,1,,-1-1j,1-1j
+0: keeper(1); 1: turner(A),Echoes,line,in,0,1,eigenvector,1,,,0.333333,,0.333333,0.333333
+0: keeper(1); 1: turner(A),Echoes,line,in,1,0,eigenvector,0,,,1,,0,0
+0: keeper(1); 1: turner(A),Echoes,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-0.5+0.866025j,1
+0: keeper(1); 1: turner(A),Echoes,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-0.5-0.866025j,1
+0: keeper(1); 1: turner(A),Echoes,line,out,0,1,eigenvector,0,,,1,,0,0
+0: keeper(1); 1: turner(A),Echoes,line,out,1,0,eigenvector,1,,,0,,0,1
+0: keeper(1); 1: turner(A),Echoes,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,,-1.5+0.866025j,1.5+0.866025j
+0: keeper(1); 1: turner(A),Echoes,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,,-1.5-0.866025j,1.5-0.866025j
+"0: turner(1); 1: mixer(A, B)",Ringers,line,once,0,1,eigenvector,1,0,,0.5,0.5,1,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,once,0,1,eigenvector,0,1,,0.5,0.5,1,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,once,1,0,eigenvector,0,0,,0,1,1,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,in,0,1,eigenvector,1,0,,0.166667,0.166667,0.5,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,in,0,1,eigenvector,0,1,,0.166667,0.166667,0.5,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,-0.5-0.866025j,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,-0.5+0.866025j,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,-1,-1,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,out,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,out,1,0,eigenvector,0,0,,0,1,1,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,out,1,0,turns into the one above,0,1,,1,0,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,out,1,0,eigenvector,1,-1,,0,0,0,
+"0: turner(1); 1: mixer(A, B)",Ringers,line,out,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,once,0,1,eigenvector,1,0,,0.5,0.5,1,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,-0.5,-1,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,once,1,0,eigenvector,0,0,,0,1,1,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,in,0,1,eigenvector,1,0,,0.166667,0.166667,0.5,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,-0.166667,-0.5,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,-0.5-0.866025j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,-0.5+0.866025j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,-1,-1,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,out,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,out,1,0,eigenvector,0,0,,0,-1,-1,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,out,1,0,turns into the one above,0,1,,-1,0,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,out,1,0,eigenvector,1,1,,0,0,0,
+"0: turner(1); 1: mixer(A, -B)",Ringers,line,out,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,once,0,1,eigenvector,1,,,0.333333,0.333333,0.666667,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,once,1-1.41421j,0+1.41421j,eigenvector,0,,,1,0-0.707107j,0+0.707107j,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,once,1,0,eigenvector,0,,,0,1,1,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,once,1+1.41421j,0-1.41421j,eigenvector,0,,,1,0+0.707107j,0-0.707107j,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,in,0,1,eigenvector,1,,,0.142857,0.142857,0.428571,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,in,1.43016,-0.43016,eigenvector,0,,,1,-2.32472,-1.75488,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,in,1.78492-1.30714j,-0.78492+1.30714j,eigenvector,0,,,1,-0.337641-0.56228j,-0.122561+0.744862j,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,in,1.78492+1.30714j,-0.78492-1.30714j,eigenvector,0,,,1,-0.337641+0.56228j,-0.122561-0.744862j,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,out,1,0,eigenvector,0,,,0,0.5,0.5,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,out,1,0,turns into the one above,1,,,0.5,0,0.5,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,out,1.5-1.32288j,-0.5+1.32288j,eigenvector,0,,,1,-0.25-0.661438j,0.25+0.661438j,
+"0: turner(1); 1: mixer(A, -0)",Run away,loop,out,1.5+1.32288j,-0.5-1.32288j,eigenvector,0,,,1,-0.25+0.661438j,0.25-0.661438j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,once,0,1,eigenvector,1,,,1,1,2,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,once,0.317672,0.682328,eigenvector,0,,,1,1.46557,2.1479,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,once,1.34116-1.16154j,-0.341164+1.16154j,eigenvector,0,,,1,-0.232786-0.792552j,-0.57395+0.368989j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,once,1.34116+1.16154j,-0.341164-1.16154j,eigenvector,0,,,1,-0.232786+0.792552j,-0.57395-0.368989j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,in,0,1,eigenvector,1,,,0.2,0.2,0.6,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,in,1,0,eigenvector,0,,,0,1,1,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,in,2-1j,-1+1j,eigenvector,0,,,1,-0.5-0.5j,-0.5+0.5j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,in,2+1j,-1-1j,eigenvector,0,,,1,-0.5+0.5j,-0.5-0.5j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,out,0.456311,0.543689,eigenvector,0,,,1,0.647799,1.19149,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,out,1,0,eigenvector,1,,,-1,-1,-1,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,out,1.77184-1.11514j,-0.771845+1.11514j,eigenvector,0,,,1,0.176101-0.860717j,-0.595744+0.254426j,
+"0: turner(1); 1: mixer(A, 0y)",Run away,loop,out,1.77184+1.11514j,-0.771845-1.11514j,eigenvector,0,,,1,0.176101+0.860717j,-0.595744-0.254426j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,once,0,1,eigenvector,1,,,0.333333,0.333333,0.666667,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,once,0.658836-1.16154j,0.341164+1.16154j,eigenvector,0,,,1,0.232786-0.792552j,0.57395+0.368989j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,once,0.658836+1.16154j,0.341164-1.16154j,eigenvector,0,,,1,0.232786+0.792552j,0.57395-0.368989j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,once,1.68233,-0.682328,eigenvector,0,,,1,-1.46557,-2.1479,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,in,0,1,eigenvector,1,,,0.142857,0.142857,0.428571,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,in,1.22816-1.11514j,-0.228155+1.11514j,eigenvector,0,,,1,-0.176101-0.860717j,0.595744+0.254426j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,in,1.22816+1.11514j,-0.228155-1.11514j,eigenvector,0,,,1,-0.176101+0.860717j,0.595744-0.254426j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,in,2.54369,-1.54369,eigenvector,0,,,1,-0.647799,-1.19149,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,out,1-1j,0+1j,eigenvector,0,,,1,0.5-0.5j,0.5+0.5j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,out,1,0,eigenvector,1,,,1,1,1,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,out,1+1j,0-1j,eigenvector,0,,,1,0.5+0.5j,0.5-0.5j,
+"0: turner(1); 1: mixer(A, -0y)",Run away,loop,out,2,-1,eigenvector,0,,,0,1,1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,once,0,1,eigenvector,1,0,,0.5,0.5,1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,once,0,1,eigenvector,0,1,,-0.5,-0.5,-1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,once,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,once,1,0,eigenvector,0,0,,0,1,1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,once,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,in,0,1,eigenvector,1,0,,0.166667,0.166667,0.5,
+"0: turner(1); 1: switch(A, B)",Ringers,line,in,0,1,eigenvector,0,1,,-0.166667,-0.166667,-0.5,
+"0: turner(1); 1: switch(A, B)",Ringers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,0,,1,-0.5-0.866025j,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,0,,1,-0.5+0.866025j,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,in,2,-1,eigenvector,0,0,,1,-1,-1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,out,1-1j,0+1j,eigenvector,0,0,,1,0-1j,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,out,1,0,eigenvector,0,0,,0,-1,-1,
+"0: turner(1); 1: switch(A, B)",Ringers,line,out,1,0,turns into the one above,0,1,,-1,0,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,out,1,0,eigenvector,1,1,,0,0,0,
+"0: turner(1); 1: switch(A, B)",Ringers,line,out,1+1j,0-1j,eigenvector,0,0,,1,0+1j,0,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,once,0,1,eigenvector,1,,,0.333333,0.333333,0.666667,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,once,1-1.41421j,0+1.41421j,eigenvector,0,,,1,0-0.707107j,0+0.707107j,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,once,1,0,eigenvector,0,,,0,1,1,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,once,1+1.41421j,0-1.41421j,eigenvector,0,,,1,0+0.707107j,0-0.707107j,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,in,0,1,eigenvector,1,,,0.142857,0.142857,0.428571,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,in,1.43016,-0.43016,eigenvector,0,,,1,-2.32472,-1.75488,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,in,1.78492-1.30714j,-0.78492+1.30714j,eigenvector,0,,,1,-0.337641-0.56228j,-0.122561+0.744862j,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,in,1.78492+1.30714j,-0.78492-1.30714j,eigenvector,0,,,1,-0.337641+0.56228j,-0.122561-0.744862j,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,out,1,0,eigenvector,0,,,0,0.5,0.5,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,out,1,0,turns into the one above,1,,,0.5,0,0.5,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,out,1.5-1.32288j,-0.5+1.32288j,eigenvector,0,,,1,-0.25-0.661438j,0.25+0.661438j,
+"0: turner(1); 1: switch(A, 0)",Run away,loop,out,1.5+1.32288j,-0.5-1.32288j,eigenvector,0,,,1,-0.25+0.661438j,0.25-0.661438j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,once,0,1,eigenvector,1,,,0.333333,0.333333,0.666667,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,once,0.658836-1.16154j,0.341164+1.16154j,eigenvector,0,,,1,0.232786-0.792552j,0.57395+0.368989j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,once,0.658836+1.16154j,0.341164-1.16154j,eigenvector,0,,,1,0.232786+0.792552j,0.57395-0.368989j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,once,1.68233,-0.682328,eigenvector,0,,,1,-1.46557,-2.1479,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,in,0,1,eigenvector,1,,,0.142857,0.142857,0.428571,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,in,1.22816-1.11514j,-0.228155+1.11514j,eigenvector,0,,,1,-0.176101-0.860717j,0.595744+0.254426j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,in,1.22816+1.11514j,-0.228155-1.11514j,eigenvector,0,,,1,-0.176101+0.860717j,0.595744-0.254426j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,in,2.54369,-1.54369,eigenvector,0,,,1,-0.647799,-1.19149,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,out,1-1j,0+1j,eigenvector,0,,,1,0.5-0.5j,0.5+0.5j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,out,1,0,eigenvector,1,,,1,1,1,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,out,1+1j,0-1j,eigenvector,0,,,1,0.5+0.5j,0.5-0.5j,
+"0: turner(1); 1: switch(A, 0y)",Run away,loop,out,2,-1,eigenvector,0,,,0,1,1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,once,0,1,eigenvector,1,,0,-0.5,-0.5,-1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,once,0,1,eigenvector,0,,1,0.5,0.5,1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,once,1-1j,0+1j,eigenvector,0,,0,1,0-1j,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,once,1,0,eigenvector,0,,0,0,1,1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,once,1+1j,0-1j,eigenvector,0,,0,1,0+1j,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,in,0,1,eigenvector,1,,0,-0.166667,-0.166667,-0.5,
+"0: turner(1); 1: switch(on, A)",Clocks,line,in,0,1,eigenvector,0,,1,0.166667,0.166667,0.5,
+"0: turner(1); 1: switch(on, A)",Clocks,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,0,1,-0.5-0.866025j,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,0,1,-0.5+0.866025j,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,in,2,-1,eigenvector,0,,0,1,-1,-1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,out,1-1j,0+1j,eigenvector,0,,0,1,0-1j,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,out,1,0,eigenvector,0,,0,0,1,1,
+"0: turner(1); 1: switch(on, A)",Clocks,line,out,1,0,turns into the one above,0,,1,1,0,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,out,1,0,eigenvector,1,,1,0,0,0,
+"0: turner(1); 1: switch(on, A)",Clocks,line,out,1+1j,0-1j,eigenvector,0,,0,1,0+1j,0,
+0: turner(1); 1: turner(A),Growers,line,once,0,1,eigenvector,1,,,0.25,0.25,0.5,0.5
+0: turner(1); 1: turner(A),Growers,line,once,1-1j,0+1j,eigenvector,0,,,1,0-1j,0,0
+0: turner(1); 1: turner(A),Growers,line,once,1-1j,0+1j,turns into the one above,0,,,0,1,2,0-2j
+0: turner(1); 1: turner(A),Growers,line,once,1+1j,0-1j,eigenvector,0,,,1,0+1j,0,0
+0: turner(1); 1: turner(A),Growers,line,once,1+1j,0-1j,turns into the one above,0,,,0,1,2,0+2j
+0: turner(1); 1: turner(A),Growers,line,in,0,1,eigenvector,1,,,0.111111,0.111111,0.333333,0.333333
+0: turner(1); 1: turner(A),Growers,line,in,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,0.5+0.866025j,0.5-0.866025j,0,0
+0: turner(1); 1: turner(A),Growers,line,in,1.5-0.866025j,-0.5+0.866025j,turns into the one above,0,,,0,1,1.5+0.866025j,0-1.73205j
+0: turner(1); 1: turner(A),Growers,line,in,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,0.5-0.866025j,0.5+0.866025j,0,0
+0: turner(1); 1: turner(A),Growers,line,in,1.5+0.866025j,-0.5-0.866025j,turns into the one above,0,,,0,1,1.5-0.866025j,0+1.73205j
+0: turner(1); 1: turner(A),Growers,line,out,1-1j,0+1j,eigenvector,0,,,1,0-1j,0,0
+0: turner(1); 1: turner(A),Growers,line,out,1,0,eigenvector,1,,,0,0,0,1
+0: turner(1); 1: turner(A),Growers,line,out,1+1j,0-1j,eigenvector,0,,,1,0+1j,0,0
+0: turner(1); 1: turner(A),Growers,line,out,1.5-0.866025j,-0.5+0.866025j,eigenvector,0,,,1,-0.5-0.866025j,-1,0.5+0.866025j
+0: turner(1); 1: turner(A),Growers,line,out,1.5+0.866025j,-0.5-0.866025j,eigenvector,0,,,1,-0.5+0.866025j,-1,0.5-0.866025j
