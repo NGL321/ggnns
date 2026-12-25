@@ -4,6 +4,7 @@ import numpy as np
 
 from ..building import describe
 from ..parsing import monomers, parse
+from ..recursion import find_recursions
 from ..storing import Flat
 from ..unrolling import count, expand, unroll
 from .arrange import arrange
@@ -30,6 +31,7 @@ def network_data(name, network):
     return {
         "name": name,
         "counts": count(shape),
+        "recursions": [str(recursion) for recursion in find_recursions(shape)],
         "text": describe(shape, deep=True),
         "groups": [vars(group) for group in blueprint.groups],
         "layers": [_layer_data(layer, blueprint, flat, names) for layer in blueprint.layers],

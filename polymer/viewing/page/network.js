@@ -2,7 +2,7 @@
 
 class Network {
   constructor(data) {
-    Object.assign(this, { name: data.name, counts: data.counts, text: data.text });
+    Object.assign(this, { name: data.name, counts: data.counts, text: data.text, recursions: data.recursions });
     this.links = data.links;
     this.root = { kind: "group", id: "root", name: data.name, shape: data.name, parent: null, children: [], copies: 0 };
 

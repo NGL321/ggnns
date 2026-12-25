@@ -1,6 +1,7 @@
 """Every example on one page, to explore in a browser."""
 
 from convolution import convolution
+from fractal_network import fractal_network
 from full_size import resnet18
 from gated_memories import gated_memories, with_weights
 from grid_sheet import grid_sheet
@@ -12,7 +13,7 @@ from small_resnet import small_resnet
 from turner import turner
 from two_way_hierarchy import two_way_hierarchy
 
-from polymer import AlexNet, unroll, view
+from polymer import AlexNet, parse, unroll, view, with_levels
 
 
 def gallery():
@@ -29,6 +30,9 @@ def gallery():
         "Two-way hierarchy, parsed": unroll(hierarchy),
         "Nested modules": (modules, unroll(modules)),
         "Nested modules, parsed": unroll(modules),
+        "Fractal network": fractal_network(),
+        "Fractal network, parsed": unroll(fractal_network()),
+        "Fractal network, parsed and grown": with_levels(parse(unroll(fractal_network())), 5),
         "Gated memories": memories,
         "Gated memories, parsed": memories[1],
         "Turner": turner(),

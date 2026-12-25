@@ -77,4 +77,4 @@ view({"One": net, "Two": flat}, "both.html", title="Two networks")
 | Back to the start | `0` |
 | Across or down | *Rotate* |
 
-The panel also has the network as text.
+The panel also has the network as text. If a network [contains itself](recursion.md), it says how many levels deep.

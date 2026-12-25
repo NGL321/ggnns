@@ -52,6 +52,7 @@ class Panel {
         ["Drawn now", drawn.join(", ")],
         ["Standing for", `${plural(neurons, "neuron")}, ${plural(wires, "wire")}`],
         ["Learned weights", number(learned)],
+        ...network.recursions.map((text) => ["Contains itself", text]),
       ]),
       make("p", {}, "Tap anything for details. Tap it again to unroll it, and tap its frame or name to fold it back."),
       examples

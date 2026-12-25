@@ -8,6 +8,7 @@ What a user would notice, newest first. The reasons are in the commit messages.
 
 - `find_recursions` finds the rule behind a shape that contains itself, and `with_levels` uses the rule at another depth. See [Recursion](docs/recursion.md).
 - `parse` finds blocks that are made of smaller versions of themselves, and calls them `A level 0`, `A level 1`, and so on.
+- The viewer says how many levels deep a network contains itself.
 - Example: a fractal network.
 
 ### Changed
