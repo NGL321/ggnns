@@ -11,6 +11,8 @@ What a user would notice, newest first. The reasons are in the commit messages.
 - The viewer says how many levels deep a network contains itself.
 - Example: a fractal network.
 - An experiment with every polymer of two and three monomers, sorted into families, with an atlas page. See [Simple polymers](research/simple_polymers/README.md).
+- An experiment with the eigenvectors of all these polymers, for three ways to count degrees, with a page that draws each one. See [Eigenvectors](research/eigenvectors/README.md).
+- A page with what is known about polymers so far, across experiments. See [What we know so far](research/README.md).
 - The book, with its earlier versions in the history.
 
 ### Changed
