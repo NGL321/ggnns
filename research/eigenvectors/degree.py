@@ -14,4 +14,4 @@ def degree(matrix, signals, count):
     """
     if count == "once":
         return np.array([0.0] * signals + [1.0] * (len(matrix) - signals))
-    return np.abs(matrix).sum(axis={"in": 1, "out": 0}[count])
+    return np.abs(matrix).sum(axis={"in": -1, "out": -2}[count])

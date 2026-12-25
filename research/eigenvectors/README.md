@@ -21,7 +21,7 @@
 | Eigenvalues | exact characteristic polynomial, repeated roots split off exactly | rounding pulls repeated ones apart |
 | Missing eigenvectors | filled with vectors that turn into the one before them | so that every polymer has a full basis |
 | Guessing a family | majority among the other polymers with the same eigenvalues; ties count in part | a polymer never helps to guess itself |
-| Other sizes | 60 draws per polymer, each weight between 1/3 and 3, seed 1; all polymers of one and two monomers and a random 15% of three | |
+| Other sizes | 60 draws per polymer, each weight between 1/3 and 3, seed 1 | every polymer has draws of its own, so that no result can change which weights the next one gets |
 
 Adding up without signs is the "opposing rule" of [Shi, Altafini and Baras](https://arxiv.org/abs/1706.03362). With signs, a mixer that subtracts would get a degree of 0.
 
@@ -56,7 +56,7 @@ Adding up without signs is the "opposing rule" of [Shi, Altafini and Baras](http
 
 In-degree can't see a keeper: its wire to itself adds 1 to the degree and takes 1 away again, so the Laplacian is the one of a relay. This holds for all 2,994 polymers with a keeper. In- and out-degree also depend on how many wires come from outside, so the same loop gets other eigenvalues in other places. In-degree is right where neurons average, as in softmax attention, whose rows add up to 1. Out-degree is the in-degree of the reversed graph, which is the one that backpropagation runs on.
 
-**5. Signs settle the kind of eigenvalue if there is at most one independent loop.** Zero, positive, negative or complex stayed the same for all sizes that were tried in 2,634 of 2,634 polymers with up to one loop, 763 of 1,070 with two, and 122 of 273 with three. Only products around loops matter ([Engel and Schneider 1973](https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf)). With in-degree, whether they are real or complex is settled for only 1,720 of all 3,977.
+**5. Signs settle the kind of eigenvalue if there is at most one independent loop.** Zero, positive, negative or complex stayed the same for all sizes that were tried in 15,197 of 15,197 polymers with up to one loop, 4,822 of 6,864 with two, and 737 of 1,748 with three. Only products around loops matter ([Engel and Schneider 1973](https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf)). With in-degree, even whether they are real or complex is settled for only 9,656 of all 23,809.
 
 **6. With ±1, nothing fades slowly.** Each pattern is gone after a few steps, lasts forever, or comes with another that grows. This is a theorem of Kronecker ([as stated here](https://arxiv.org/abs/2101.06710)), and it holds for all 23,809. So the empty row of the table comes from the choice of weights. The [Linear Recurrent Unit](https://arxiv.org/abs/2303.06349) learns eigenvalues in exactly that row.
 
@@ -76,7 +76,7 @@ In-degree can't see a keeper: its wire to itself adds 1 to the degree and takes 
 
 - `python check_rules.py` checks the rules above on every polymer (under a minute).
 - `python compare_degrees.py` compares the Laplacians.
-- `python turn_dials.py` tries other sizes of weights (a few minutes).
+- `python turn_dials.py` tries other sizes of weights (about a minute).
 - `python write_tables.py` writes `tables/eigenvectors.csv` (every eigenvector of the 156 distinct polymers of one and two monomers) and `tables/eigenvalues.csv` (all 6,239 distinct ones). `python write_tables.py 3` writes the eigenvectors for three monomers as well.
 - `python build_page.py` writes `page/index.html`, where each eigenvector is drawn on its polymer.
 - `find_eigenvectors.py` does the main work, and `answers.py` finds out which patterns a signal wakes up.
