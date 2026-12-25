@@ -548,13 +548,25 @@ function equation(polymer, count, one, level) {
   return `${left}\\;=\\;${right}${level ? `\\;-\\;\\mathbf{v}_{${level}}` : ""}`;
 }
 
-/* Set an equation, and make it a little smaller if it doesn’t fit. */
+/* Make an equation a little smaller if it is wider than its box. */
+function fit(element) {
+  const whole = element.querySelector(".katex");
+  if (!whole) return;
+  element.style.fontSize = "";
+  const { paddingLeft, paddingRight } = getComputedStyle(element);
+  const room = element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - 2;
+  element.style.fontSize = `${Math.min(1, Math.max(0.7, room / whole.getBoundingClientRect().width))}em`;
+}
+
 function setTex(element, tex) {
   if (!window.katex) return;
-  element.style.fontSize = "";
   katex.render(tex, element, TEX);
-  if (element.scrollWidth > element.clientWidth) element.style.fontSize = `${Math.max(0.7, element.clientWidth / element.scrollWidth)}em`;
+  fit(element);
 }
+
+const fitAll = () => document.querySelectorAll(".scroll").forEach(fit);
+document.fonts?.ready.then(fitAll);
+addEventListener("resize", fitAll);
 for (const element of document.querySelectorAll("[data-tex]")) setTex(element, element.dataset.tex);
 
 const LONG = 22;
