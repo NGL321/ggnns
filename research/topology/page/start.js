@@ -1,0 +1,4 @@
+preparePage();
+startHoles();
+startPairs();
+startSurface();

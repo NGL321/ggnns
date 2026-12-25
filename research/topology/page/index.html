@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holes in simple polymers</title>
+<meta name="claude:search" content="Interactive page on the algebraic topology of small neural-network graphs built from relays, mixers, switches, keepers and turners: loops as plain or twisted rings, two routes as the same hole seen from the other side, what linked and separate loops do, and how resting states come in pairs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Holes in simple polymers</h1>
+<p>Topology asks what stays the same when something is bent, stretched or shortened. For a polymer, those are its holes: the ways to walk in a circle through its wires. Shorten a polymer as far as it goes, and its holes are all that’s left.</p>
+</header>
+<main>
+<section id="hole">
+<h2>Pick a hole</h2>
+<div class="pair">
+<div class="pane">
+<div class="segments" role="group" aria-label="Kind of hole"><button type="button" data-key="what" data-value="loop">Loop</button><button type="button" data-key="what" data-value="routes">Two routes</button></div>
+<div class="segments" role="group" aria-label="Steps"><button type="button" data-key="delay" data-value="0">0</button><button type="button" data-key="delay" data-value="1">1</button><button type="button" data-key="delay" data-value="2">2</button><button type="button" data-key="delay" data-value="3">3</button><button type="button" data-key="delay" data-value="4">4 steps</button></div>
+<div class="segments" role="group" aria-label="Sign"><button type="button" data-key="sign" data-value="1">Plain</button><button type="button" data-key="sign" data-value="-1">Twisted</button></div>
+<p id="holesays" aria-live="polite"></p>
+<div id="ring" class="chart" style="max-width:240px;margin:auto"></div>
+</div>
+<div class="pane">
+<p class="note" id="holecount"></p>
+<div class="drawing" id="holeexample"></div>
+<div id="holetraces"></div>
+</div>
+</div>
+<ul class="legend"></ul>
+<p class="note">Pink is positive or exciting, blue is negative or inhibiting. The ringed monomer is the readout. Gold marks show when the signal is on. For two routes, the number of steps is how much later the second one arrives.</p>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Every loop is a ring, plain or twisted.</b> A plain one holds, a twisted one rings. That’s all there is to a single loop.</li>
+<li><b>A loop keeps exactly what two routes can’t see.</b> It’s the same hole, once with the arrows going round and once with them meeting.</li>
+<li><b>Loops that are apart pile up. Loops that share a neuron run away.</b> There are two exceptions.</li>
+<li><b>Resting states come and go in pairs.</b> To have more than one, a polymer needs a loop that flips an even number of times.</li>
+</ul>
+</section>
+
+<section>
+<h2>Shorten it, and only holes are left</h2>
+<p>A relay is just a piece of wire. Take it out, make the wire a step longer, and the readout says the same. In the same way, a mixer that only one other neuron listens to can be merged into its listener. Go on until nothing can be merged.</p>
+<p>A neuron can also be moved in time or turned over. If all wires into it get a step longer and all wires out of it a step shorter, nobody notices. The same goes for flipping its sign along with all its wires. Engineers call the first <a href="https://doi.org/10.1007/bf01759032">retiming</a>. Two polymers that differ only in these ways are of one type.</p>
+<table>
+<thead><tr><th scope="col">Without a switch</th><th scope="col">Types</th><th scope="col">Polymers</th></tr></thead>
+<tbody>
+<tr><td>No hole</td><td>4</td><td>648</td></tr>
+<tr><td>One hole</td><td>84</td><td>2,298</td></tr>
+<tr><td>Two holes</td><td>511</td><td>3,689</td></tr>
+<tr><td>Three holes</td><td>520</td><td>1,259</td></tr>
+</tbody></table>
+<p>So 7,894 polymers become 1,119 types. All of the 648 without a hole do one of four things: they pass one signal on, or add two or three. A switch gets in the way of merging, so the 15,881 polymers with one still have 8,742 types.</p>
+<h3>The monomers as shapes</h3>
+<ul>
+<li><b>Relay:</b> a line. It has no shape of its own.</li>
+<li><b>Mixer:</b> a joint, where wires meet.</li>
+<li><b>Keeper:</b> a plain ring of one step.</li>
+<li><b>Turner:</b> a twisted ring of two steps.</li>
+<li><b>Switch:</b> a joint that can come apart. While it’s closed, every hole that runs through it is open.</li>
+</ul>
+</section>
+
+<section>
+<h2>A loop keeps what two routes can’t see</h2>
+<p>Walk around a hole and add up what you pick up: steps along the way, and sign flips. That gives a delay <i>d</i> and a sign <i>s</i>, and nothing you do to the drawing can change them.</p>
+<div class="pair">
+<div class="pane"><h3>The arrows go round</h3>
+<div class="scroll" data-tex="x_t=\underbrace{s\,x_{t-d}}_{\text{once around}}+\underbrace{A_t}_{\text{new}}">x(t) = s x(t − d) + A(t)</div>
+<p>With no new signal, the loop keeps any pattern that repeats after <i>d</i> steps, times <i>s</i>.</p></div>
+<div class="pane"><h3>The arrows meet</h3>
+<div class="scroll" data-tex="y_t=\underbrace{A_t}_{\text{short route}}+\underbrace{s\,A_{t-d}}_{\text{long route}}">y(t) = A(t) + s A(t − d)</div>
+<p>The readout stays at 0 for any pattern that repeats after <i>d</i> steps, times −<i>s</i>.</p></div>
+</div>
+<p class="note"><i>x</i> is what the loop holds, <i>y</i> the readout, <i>A</i> the signal and <i>t</i> the step.</p>
+<p>So a keeper holds a constant value, and a polymer that detects changes is blind to exactly that. Put one behind the other, and they cancel: all that’s left is a wire.</p>
+<p>Every polymer with a single hole does what its hole says: 1,541 of 1,541 with a loop, and 548 of 548 with two routes for a signal.</p>
+<p>A twisted ring is a Möbius band. A constant value can’t go round it, because it comes back upside down. That’s why a turner on its own can’t hold a value.</p>
+<h3>Holding and piling up are one thing</h3>
+<p>A plain ring keeps any value it’s given. For the same reason, it can’t digest a steady push: it goes up and up. A twisted ring can’t hold, but it takes a steady push without piling up. In every polymer without a switch, the number of values it can hold equals the number of steady pushes that it can’t absorb.</p>
+</section>
+
+<section id="pairs">
+<h2>Two loops: apart or linked</h2>
+<p>In chemistry, two rings can sit side by side or share an atom. For loops, that makes all the difference.</p>
+<div class="pair">
+<div class="pane">
+<div class="pickers"><label for="first">One loop<select id="first"></select></label><label for="second">The other<select id="second"></select></label></div>
+<div class="segments" role="group" aria-label="How they are joined"><button type="button" data-linked="true">Share a neuron</button><button type="button" data-linked="false">Apart</button></div>
+<div class="drawing" id="pairdrawing"></div>
+</div>
+<div class="pane"><h3>What’s left of one tap</h3><div class="chart" id="pairtrace"></div><p id="pairsays" aria-live="polite"></p></div>
+</div>
+<p>Of the 781 polymers without a switch whose loops are apart, none runs away. Of the 1,499 with exactly two loops that share a neuron, 1,265 do. The other 234 are of just two kinds:</p>
+<ul>
+<li>The loops are equally long, and one has a twist. Whatever comes back is cancelled.</li>
+<li>One loop is twice as long as the other, and the longer one has a twist. Then they settle on a rhythm that neither of them has alone.</li>
+</ul>
+<details class="pane"><summary><b>All 13 linked pairs that occur</b></summary>
+<table><thead><tr><th scope="col">Loop</th><th scope="col">Loop</th><th scope="col">Together</th><th scope="col">Polymers</th></tr></thead><tbody id="pairtable"></tbody></table></details>
+</section>
+
+<section>
+<h2>Resting states come in pairs</h2>
+<p>Hold both signals, and ask where a polymer can rest. Over all pairs of held signals, the resting states form a surface. This one belongs to the chooser, two switches that close each other. It’s folded like a letter Z.</p>
+<div class="pair">
+<div class="pane"><div class="chart" id="surface" style="max-width:420px;margin:auto"></div></div>
+<div class="pane">
+<label for="heldA">Signal A</label><input type="range" id="heldA" min="0.1" max="2" step="0.05" value="1.2">
+<label for="heldB">Signal B</label><input type="range" id="heldB" min="0.1" max="2" step="0.05" value="1">
+<p id="restsays" aria-live="polite"></p>
+<p class="note">Height is what the readout says. Pink: its switch is open. Blue: it’s closed. Gray: both are half open, which can’t hold. Drawn with a control that pushes with 2 instead of 20, so that the sheets can be told apart.</p>
+</div>
+</div>
+<p>You can’t get from one sheet to three without going over a fold, and at a fold, two sheets appear at once. So the number of resting states goes up and down by two. This holds for all polymers with a switch in which nothing can slide without a push: 1 and 3 (410 polymers), 0 and 2 (1,016), or always the same number. In 26 of them, two resting states lie on top of each other for some signals.</p>
+<p>And there’s a condition. All 1,726 polymers with more than one resting state have a loop that flips an even number of times, counting each control as a flip. For systems in continuous time, <a href="https://arxiv.org/abs/q-bio/0403033">Soulé proved</a> that this has to be so.</p>
+</section>
+
+<section>
+<h2>The usual tools see little here</h2>
+<p>Two kinds of homology are common for networks with directions. Both were made for large networks, and both fill in small holes. Here, small holes are all there is.</p>
+<div class="bars">
+<div><span>Directed cliques</span><i style="--w:84.8%"></i><b>85%</b></div>
+<div><span>Path homology</span><i style="--w:26.3%"></i><b>26%</b></div>
+</div>
+<p class="note">Share of the 19,177 polymers with a loop in which each one finds any hole.</p>
+<p><a href="https://arxiv.org/abs/1207.2834">Path homology</a> fills in two neurons that push each other, and so does away with the most common loop. <a href="https://doi.org/10.3389/fncom.2017.00048">Directed cliques</a>, which have been used on simulated brain tissue, keep that one but have no place for a neuron that hears itself. Neither knows about signs or delays, and those are what decides what a loop does.</p>
+</section>
+
+<section>
+<h2>Questions this raises</h2>
+<ul>
+<li>If a hole is fully described by a delay and a sign, what does learning do? Real weights make the ring leaky. Is that a third number, next to delay and sign?</li>
+<li>Linked loops run away, but trained networks are full of linked loops. What keeps them in check: switches, small weights, or cancellation like in the table above?</li>
+<li>A closed switch cuts every hole it’s part of. Can you tell from the drawing which memories a polymer can forget, and which it can’t?</li>
+<li>Blocks of a network could be classified by the holes that cross their borders. Is that the right notion of a joint between superstructures?</li>
+</ul>
+</section>
+
+<section>
+<h2>Where this stops working</h2>
+<ul>
+<li><b>Switches.</b> A switch can’t be turned over, so types with a switch are many and small. The surfaces of resting states help, but they say nothing about clocks, which have a resting state and never reach it.</li>
+<li><b>Weights other than 1 and −1.</b> Delay and sign stay the same for any weights. Whether two routes cancel exactly doesn’t.</li>
+<li><b>Size.</b> Up to three monomers, two signals and one readout.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>In the language of topology</h2>
+<p>Take the drawing as a graph <i>G</i>. The delays are a class in H¹(<i>G</i>; ℤ), and the signs are one in H¹(<i>G</i>; ℤ/2). Moving neurons in time and turning them over adds coboundaries. A switch pins the sign, so with switches the second class is relative to them. The signs also make <i>G</i> carry a sheaf, as in <a href="https://doi.org/10.1007/s41468-019-00038-7">Hansen and Ghrist</a>: H⁰ is what can stand still, and H¹ is what can’t be absorbed. Both have the same size because each neuron brings one unknown and one equation. The number of resting states follows from the degree of a map.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* A hole as a ring: one bead for every step around it. A twist turns over whatever passes it. */
+const RING = 58;
+
+function beadAt(place, steps) {
+  const turn = (2 * Math.PI * place) / steps - Math.PI / 2;
+  return [90 + RING * Math.cos(turn), 82 + RING * Math.sin(turn)];
+}
+
+function drawTwist([x, y], degrees = 0) {
+  return `<g transform="translate(${x},${y}) rotate(${degrees})"><rect x="-11" y="-9" width="22" height="18" fill="var(--pane)"/><path d="M-11 -5C-3 -5 3 5 11 5M-11 5C-3 5 3 -5 11 -5" fill="none" stroke="var(--ink)" stroke-width="2.4"/></g>`;
+}
+
+function drawRing(steps, sign, held) {
+  const beads = held.map((value, place) => {
+    const [x, y] = beadAt(place, steps);
+    return `<circle cx="${x}" cy="${y}" r="16" fill="var(--pane)" stroke="var(--mute)" stroke-width="2"/>
+      <circle cx="${x}" cy="${y}" r="${value ? 13 : 0}" fill="${value < 0 ? "var(--neg)" : "var(--pos)"}"/>`;
+  });
+  const twist = sign > 0 ? "" : drawTwist(beadAt(steps - 0.5, steps), (360 * (steps - 0.5)) / steps);
+  return `<svg viewBox="0 0 180 164" role="img" aria-label="A ring of ${plural(steps, "step")}, ${sign > 0 ? "plain" : "with a twist"}">
+    <circle cx="90" cy="82" r="${RING}" fill="none" stroke="var(--soft)" stroke-width="10"/>${twist}${beads.join("")}</svg>`;
+}
+
+/* Pick a hole, and see what a loop and what two routes make of it. */
+const chosen = { what: "loop", delay: 1, sign: 1 };
+const STEPS = 22;
+let turning = null;
+
+const hears = (name, steps = STEPS) => [...Array(steps)].map((_, step) => ((name === "tap" ? step === 1 : step >= 1) ? 1 : 0));
+
+/* What the steady push does on its own is taken away, so that only the answer to the signal is left. */
+function answerTo(polymer, name) {
+  const asA = polymer.wires.some(([source]) => source === "A");
+  const run = (signal) => runPolymer(polymer, signal.map((on) => (asA ? [on, 0] : [0, on]))).map((all) => all[0][0]);
+  const silent = run(hears(name).map(() => 0));
+  return run(hears(name)).map((value, step) => value - silent[step]);
+}
+
+function sayHole({ what, delay, sign }) {
+  if (what === "loop") {
+    const back = delay === 1 ? "after every step" : `every ${delay} steps`;
+    return sign > 0
+      ? `What goes in comes back ${back}, unchanged. So it stays forever, and a held signal piles up.`
+      : `What goes in comes back ${back}, upside down. It takes two rounds, ${2 * delay} steps, to be the same again. So it rings, and a held signal never piles up.`;
+  }
+  if (!delay) return "The signal arrives twice at the same moment, so it counts double.";
+  const apart = plural(delay, "step");
+  return sign > 0
+    ? `The signal arrives twice, ${apart} apart, and adds up. A signal that flips every ${apart} cancels itself out.`
+    : `The signal arrives twice, ${apart} apart, the second time upside down. A signal that stays the same cancels itself out, so it only shows when it comes on.`;
+}
+
+function showHole() {
+  const hole = HOLES.find((one) => one.what === chosen.what && one.delay === chosen.delay && one.sign === chosen.sign);
+  pressOne(document.querySelectorAll("#hole [data-key]"), ({ dataset }) => String(chosen[dataset.key]) === dataset.value);
+  clearInterval(turning);
+  byId("ring").hidden = chosen.what !== "loop" || !hole;
+  if (!hole) {
+    const reason = chosen.delay ? "No polymer of up to three monomers has only this hole." : chosen.what === "loop" ? "A loop takes at least one step." : "Two opposite routes of the same length cancel each other completely.";
+    byId("holesays").textContent = reason;
+    for (const id of ["holecount", "holeexample", "holetraces"]) byId(id).innerHTML = "";
+    return;
+  }
+  const [example] = hole.examples;
+  byId("holesays").textContent = sayHole(chosen);
+  byId("holecount").textContent = `${plural(hole.count, "polymer has", "polymers have")} this hole and no other. This is ${example.name}.`;
+  byId("holeexample").innerHTML = drawPolymer(example, { labels: true });
+  byId("holetraces").innerHTML = ["tap", "hold"].map((name) => `<div><h3>${name === "tap" ? "Its answer to a tap" : "To a held signal"}</h3><div class="chart">${drawTrace(answerTo(example, name), { marks: hears(name) })}</div></div>`).join("");
+  if (chosen.what === "loop") turnRing();
+}
+
+function turnRing() {
+  let held = [1, ...Array(chosen.delay - 1).fill(0)];
+  const show = () => (byId("ring").innerHTML = drawRing(chosen.delay, chosen.sign, held));
+  show();
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  turning = setInterval(() => {
+    held = [held.at(-1) * chosen.sign, ...held.slice(0, -1)];
+    show();
+  }, 700);
+}
+
+function startHoles() {
+  for (const button of document.querySelectorAll("#hole [data-key]"))
+    button.addEventListener("click", ({ currentTarget: { dataset } }) => {
+      chosen[dataset.key] = dataset.key === "what" ? dataset.value : Number(dataset.value);
+      showHole();
+    });
+  showHole();
+}
+
+/* Two loops that share a neuron, or that sit one behind the other. */
+const loops = { first: "1,1", second: "2,-1", linked: true };
+const bothLoops = () => [loops.first, loops.second].map((text) => text.split(",").map(Number));
+
+function runLoops(steps = 26) {
+  const [[d1, s1], [d2, s2]] = bothLoops();
+  const [one, two] = [[], []];
+  const at = (list, step) => list[step] ?? 0;
+  for (let step = 0; step < steps; step++) {
+    const input = step === 1 ? 1 : 0;
+    if (loops.linked) one.push(input + s1 * at(one, step - d1) + s2 * at(one, step - d2));
+    else {
+      one.push(input + s1 * at(one, step - d1));
+      two.push(at(one, step - 1) + s2 * at(two, step - d2));
+    }
+  }
+  return loops.linked ? one : two;
+}
+
+function sayPair() {
+  const [[d1, s1], [d2, s2]] = bothLoops();
+  if (!loops.linked) {
+    const late = Math.max(...runLoops().slice(-8).map(Math.abs));
+    return late > 1 ? "Apart: it grows by the same amount every round. It piles up, but it never runs away." : "Apart: each one does its own thing, and nothing runs away.";
+  }
+  if (d1 === d2 && s1 !== s2) return "Linked: what comes back through one loop is cancelled by the other, so nothing stays.";
+  const [[short, plain], [long, sign]] = d1 < d2 ? [[d1, s1], [d2, s2]] : [[d2, s2], [d1, s1]];
+  if (long === 2 * short && sign < 0) return `Linked, but it doesn’t run away. One loop is twice as long as the other and has a twist. Together they make a new rhythm of ${(plain > 0 ? 6 : 3) * short} steps, which neither of them has.`;
+  return "Linked: every round feeds both loops, so it runs away.";
+}
+
+function drawLoops() {
+  const [[d1, s1], [d2, s2]] = bothLoops();
+  const ring = (x, steps, sign) => `<circle cx="${x}" cy="60" r="36" fill="none" stroke="var(--soft)" stroke-width="9"/>${sign > 0 ? "" : drawTwist([x, 24])}<text x="${x}" y="58" text-anchor="middle">${steps}</text><text x="${x}" y="72" text-anchor="middle" style="font-weight:500">${steps > 1 ? "steps" : "step"}</text>`;
+  const dot = (x) => `<circle cx="${x}" cy="60" r="11" fill="var(--mixer)"/>`;
+  const inside = loops.linked
+    ? ring(94, d1, s1) + ring(166, d2, s2) + dot(130)
+    : `${ring(64, d1, s1)}${ring(196, d2, s2)}<path d="M112 60H142" stroke="var(--pos)" stroke-width="2.4"/><path d="M149 60l-9 -5v10z" fill="var(--pos)"/>${dot(100)}${dot(160)}`;
+  return `<svg viewBox="0 0 260 118" role="img" aria-label="Two loops, ${loops.linked ? "sharing a neuron" : "one behind the other"}">${inside}</svg>`;
+}
+
+function showPairs() {
+  byId("pairdrawing").innerHTML = drawLoops();
+  byId("pairtrace").innerHTML = drawTrace(runLoops(), { marks: hears("tap", 26) });
+  byId("pairsays").textContent = sayPair();
+  pressOne(document.querySelectorAll("#pairs [data-linked]"), ({ dataset }) => String(loops.linked) === dataset.linked);
+}
+
+function startPairs() {
+  const kinds = [1, 2, 3, 4].flatMap((delay) => [1, -1].map((sign) => [delay, sign])).filter(([delay, sign]) => delay > 1 || sign > 0);
+  for (const id of ["first", "second"]) {
+    for (const [delay, sign] of kinds) byId(id).add(new Option(`${plural(delay, "step")}, ${sign > 0 ? "plain" : "twisted"}`, `${delay},${sign}`));
+    byId(id).value = loops[id];
+    byId(id).addEventListener("change", () => ((loops[id] = byId(id).value), showPairs()));
+  }
+  for (const button of document.querySelectorAll("#pairs [data-linked]"))
+    button.addEventListener("click", () => ((loops.linked = button.dataset.linked === "true"), showPairs()));
+  const say = (delay, sign) => `${delay} ${sign > 0 ? "plain" : "twisted"}`;
+  const ends = (growth) => (growth === 0 ? "<b>cancels</b>" : growth === 1 ? "<b>new rhythm</b>" : `×${growth.toFixed(2)} a step`);
+  byId("pairtable").innerHTML = PAIRS.map(([d1, s1, d2, s2, count, growth]) => `<tr><td>${say(d1, s1)}</td><td>${say(d2, s2)}</td><td>${ends(growth)}</td><td>${count}</td></tr>`).join("");
+  showPairs();
+}
+
+/* The resting states of the chooser over all pairs of held signals. Drawn with a control of 2, so that the sheets can be told apart. */
+const PUSH = 2;
+const spot = (a, b, height) => [132 + a * 70 - b * 52, 116 + a * 16 + b * 38 - height * 46];
+
+const SHEETS = [
+  { color: "var(--neg)", holds: true, height: () => 0, corners: [[0, 0], [2, 1], [2, 2], [0, 2]] },
+  { color: "var(--mute)", holds: false, height: (a, b) => (PUSH * b - a) / (PUSH * PUSH - 1), corners: [[0, 0], [2, 1], [2, 2], [1, 2]] },
+  { color: "var(--pos)", holds: true, height: (a) => a, corners: [[0, 0], [2, 0], [2, 2], [1, 2]] },
+];
+
+/* The closed sheet reaches as far as B is strong enough, the open one as far as A is, and the middle one joins them. */
+function restingStates(a, b) {
+  const fits = [a <= PUSH * b, a <= PUSH * b && b <= PUSH * a, b <= PUSH * a];
+  return SHEETS.filter((_, number) => fits[number]).map((sheet) => ({ sheet, height: sheet.height(a, b) }));
+}
+
+function showSurface() {
+  const [a, b] = [Number(byId("heldA").value), Number(byId("heldB").value)];
+  const states = restingStates(a, b);
+  const outline = (corners, height) => `M${corners.map(([x, y]) => spot(x, y, height(x, y))).join("L")}Z`;
+  const sheets = SHEETS.map((sheet) => `<path d="${outline(sheet.corners, sheet.height)}" fill="${sheet.color}" fill-opacity=".34" stroke="${sheet.color}" stroke-width="1.6"/>`);
+  const floor = `<path d="${outline([[0, 0], [2, 0], [2, 2], [0, 2]], () => -0.9)}" fill="none" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+  const [foot, top] = [spot(a, b, -0.9), spot(a, b, 2)];
+  const dots = states.map(({ sheet, height }) => {
+    const [x, y] = spot(a, b, height);
+    return `<circle cx="${x}" cy="${y}" r="6" fill="${sheet.holds ? sheet.color : "var(--pane)"}" stroke="var(--ink)" stroke-width="2"/>`;
+  });
+  const [right, left] = [spot(1.5, 0, -0.9), spot(0, 1.2, -0.9)];
+  byId("surface").innerHTML = `<svg viewBox="0 0 300 276" role="img" aria-label="${plural(states.length, "resting state")} with A at ${a} and B at ${b}">${floor}${sheets.join("")}
+    <path d="M${foot}L${top}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${foot[0]}" cy="${foot[1]}" r="3.5" fill="var(--ink)"/>${dots.join("")}
+    <text x="${right[0] + 4}" y="${right[1] - 8}" text-anchor="middle">more A</text><text x="${left[0] - 8}" y="${left[1] + 12}" text-anchor="end">more B</text></svg>`;
+  byId("restsays").textContent = states.length === 1 ? "One resting state. The stronger signal wins, no matter which came first." : "Three resting states: open, closed, and one in between that can’t hold. Whichever signal came first decides.";
+}
+
+function startSurface() {
+  for (const id of ["heldA", "heldB"]) byId(id).addEventListener("input", showSurface);
+  showSurface();
+}
+
+preparePage();
+startHoles();
+startPairs();
+startSurface();
+
+}
+</script>
+</body>
+</html>

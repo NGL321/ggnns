@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holes in simple polymers</title>
+<meta name="claude:search" content="Interactive page on the algebraic topology of small neural-network graphs built from relays, mixers, switches, keepers and turners: loops as plain or twisted rings, two routes as the same hole seen from the other side, what linked and separate loops do, and how resting states come in pairs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Holes in simple polymers</h1>
+<p>Topology asks what stays the same when something is bent, stretched or shortened. For a polymer, those are its holes: the ways to walk in a circle through its wires. Shorten a polymer as far as it goes, and its holes are all that’s left.</p>
+</header>
+<main>
+<section id="hole">
+<h2>Pick a hole</h2>
+<div class="pair">
+<div class="pane">
+<div class="segments" role="group" aria-label="Kind of hole"><button type="button" data-key="what" data-value="loop">Loop</button><button type="button" data-key="what" data-value="routes">Two routes</button></div>
+<div class="segments" role="group" aria-label="Steps"><button type="button" data-key="delay" data-value="0">0</button><button type="button" data-key="delay" data-value="1">1</button><button type="button" data-key="delay" data-value="2">2</button><button type="button" data-key="delay" data-value="3">3</button><button type="button" data-key="delay" data-value="4">4 steps</button></div>
+<div class="segments" role="group" aria-label="Sign"><button type="button" data-key="sign" data-value="1">Plain</button><button type="button" data-key="sign" data-value="-1">Twisted</button></div>
+<p id="holesays" aria-live="polite"></p>
+<div id="ring" class="chart" style="max-width:240px;margin:auto"></div>
+</div>
+<div class="pane">
+<p class="note" id="holecount"></p>
+<div class="drawing" id="holeexample"></div>
+<div id="holetraces"></div>
+</div>
+</div>
+<ul class="legend"></ul>
+<p class="note">Pink is positive or exciting, blue is negative or inhibiting. The ringed monomer is the readout. Gold marks show when the signal is on. For two routes, the number of steps is how much later the second one arrives.</p>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Every loop is a ring, plain or twisted.</b> A plain one holds, a twisted one rings. That’s all there is to a single loop.</li>
+<li><b>A loop keeps exactly what two routes can’t see.</b> It’s the same hole, once with the arrows going round and once with them meeting.</li>
+<li><b>Loops that are apart pile up. Loops that share a neuron run away.</b> There are two exceptions.</li>
+<li><b>Resting states come and go in pairs.</b> To have more than one, a polymer needs a loop that flips an even number of times.</li>
+</ul>
+</section>
+
+<section>
+<h2>Shorten it, and only holes are left</h2>
+<p>A relay is just a piece of wire. Take it out, make the wire a step longer, and the readout says the same. In the same way, a mixer that only one other neuron listens to can be merged into its listener. Go on until nothing can be merged.</p>
+<p>A neuron can also be moved in time or turned over. If all wires into it get a step longer and all wires out of it a step shorter, nobody notices. The same goes for flipping its sign along with all its wires. Engineers call the first <a href="https://doi.org/10.1007/bf01759032">retiming</a>. Two polymers that differ only in these ways are of one type.</p>
+<table>
+<thead><tr><th scope="col">Without a switch</th><th scope="col">Types</th><th scope="col">Polymers</th></tr></thead>
+<tbody>
+<tr><td>No hole</td><td>4</td><td>648</td></tr>
+<tr><td>One hole</td><td>84</td><td>2,298</td></tr>
+<tr><td>Two holes</td><td>511</td><td>3,689</td></tr>
+<tr><td>Three holes</td><td>520</td><td>1,259</td></tr>
+</tbody></table>
+<p>So 7,894 polymers become 1,119 types. All of the 648 without a hole do one of four things: they pass one signal on, or add two or three. A switch gets in the way of merging, so the 15,881 polymers with one still have 8,742 types.</p>
+<h3>The monomers as shapes</h3>
+<ul>
+<li><b>Relay:</b> a line. It has no shape of its own.</li>
+<li><b>Mixer:</b> a joint, where wires meet.</li>
+<li><b>Keeper:</b> a plain ring of one step.</li>
+<li><b>Turner:</b> a twisted ring of two steps.</li>
+<li><b>Switch:</b> a joint that can come apart. While it’s closed, every hole that runs through it is open.</li>
+</ul>
+</section>
+
+<section>
+<h2>A loop keeps what two routes can’t see</h2>
+<p>Walk around a hole and add up what you pick up: steps along the way, and sign flips. That gives a delay <i>d</i> and a sign <i>s</i>, and nothing you do to the drawing can change them.</p>
+<div class="pair">
+<div class="pane"><h3>The arrows go round</h3>
+<div class="scroll" data-tex="x_t=\underbrace{s\,x_{t-d}}_{\text{once around}}+\underbrace{A_t}_{\text{new}}">x(t) = s x(t − d) + A(t)</div>
+<p>With no new signal, the loop keeps any pattern that repeats after <i>d</i> steps, times <i>s</i>.</p></div>
+<div class="pane"><h3>The arrows meet</h3>
+<div class="scroll" data-tex="y_t=\underbrace{A_t}_{\text{short route}}+\underbrace{s\,A_{t-d}}_{\text{long route}}">y(t) = A(t) + s A(t − d)</div>
+<p>The readout stays at 0 for any pattern that repeats after <i>d</i> steps, times −<i>s</i>.</p></div>
+</div>
+<p class="note"><i>x</i> is what the loop holds, <i>y</i> the readout, <i>A</i> the signal and <i>t</i> the step.</p>
+<p>So a keeper holds a constant value, and a polymer that detects changes is blind to exactly that. Put one behind the other, and they cancel: all that’s left is a wire.</p>
+<p>Every polymer with a single hole does what its hole says: 1,541 of 1,541 with a loop, and 548 of 548 with two routes for a signal.</p>
+<p>A twisted ring is a Möbius band. A constant value can’t go round it, because it comes back upside down. That’s why a turner on its own can’t hold a value.</p>
+<h3>Holding and piling up are one thing</h3>
+<p>A plain ring keeps any value it’s given. For the same reason, it can’t digest a steady push: it goes up and up. A twisted ring can’t hold, but it takes a steady push without piling up. In every polymer without a switch, the number of values it can hold equals the number of steady pushes that it can’t absorb.</p>
+</section>
+
+<section id="pairs">
+<h2>Two loops: apart or linked</h2>
+<p>In chemistry, two rings can sit side by side or share an atom. For loops, that makes all the difference.</p>
+<div class="pair">
+<div class="pane">
+<div class="pickers"><label for="first">One loop<select id="first"></select></label><label for="second">The other<select id="second"></select></label></div>
+<div class="segments" role="group" aria-label="How they are joined"><button type="button" data-linked="true">Share a neuron</button><button type="button" data-linked="false">Apart</button></div>
+<div class="drawing" id="pairdrawing"></div>
+</div>
+<div class="pane"><h3>What’s left of one tap</h3><div class="chart" id="pairtrace"></div><p id="pairsays" aria-live="polite"></p></div>
+</div>
+<p>Of the 781 polymers without a switch whose loops are apart, none runs away. Of the 1,499 with exactly two loops that share a neuron, 1,265 do. The other 234 are of just two kinds:</p>
+<ul>
+<li>The loops are equally long, and one has a twist. Whatever comes back is cancelled.</li>
+<li>One loop is twice as long as the other, and the longer one has a twist. Then they settle on a rhythm that neither of them has alone.</li>
+</ul>
+<details class="pane"><summary><b>All 13 linked pairs that occur</b></summary>
+<table><thead><tr><th scope="col">Loop</th><th scope="col">Loop</th><th scope="col">Together</th><th scope="col">Polymers</th></tr></thead><tbody id="pairtable"></tbody></table></details>
+</section>
+
+<section>
+<h2>Resting states come in pairs</h2>
+<p>Hold both signals, and ask where a polymer can rest. Over all pairs of held signals, the resting states form a surface. This one belongs to the chooser, two switches that close each other. It’s folded like a letter Z.</p>
+<div class="pair">
+<div class="pane"><div class="chart" id="surface" style="max-width:420px;margin:auto"></div></div>
+<div class="pane">
+<label for="heldA">Signal A</label><input type="range" id="heldA" min="0.1" max="2" step="0.05" value="1.2">
+<label for="heldB">Signal B</label><input type="range" id="heldB" min="0.1" max="2" step="0.05" value="1">
+<p id="restsays" aria-live="polite"></p>
+<p class="note">Height is what the readout says. Pink: its switch is open. Blue: it’s closed. Gray: both are half open, which can’t hold. Drawn with a control that pushes with 2 instead of 20, so that the sheets can be told apart.</p>
+</div>
+</div>
+<p>You can’t get from one sheet to three without going over a fold, and at a fold, two sheets appear at once. So the number of resting states goes up and down by two. This holds for all polymers with a switch in which nothing can slide without a push: 1 and 3 (410 polymers), 0 and 2 (1,016), or always the same number. In 26 of them, two resting states lie on top of each other for some signals.</p>
+<p>And there’s a condition. All 1,726 polymers with more than one resting state have a loop that flips an even number of times, counting each control as a flip. For systems in continuous time, <a href="https://arxiv.org/abs/q-bio/0403033">Soulé proved</a> that this has to be so.</p>
+</section>
+
+<section>
+<h2>The usual tools see little here</h2>
+<p>Two kinds of homology are common for networks with directions. Both were made for large networks, and both fill in small holes. Here, small holes are all there is.</p>
+<div class="bars">
+<div><span>Directed cliques</span><i style="--w:84.8%"></i><b>85%</b></div>
+<div><span>Path homology</span><i style="--w:26.3%"></i><b>26%</b></div>
+</div>
+<p class="note">Share of the 19,177 polymers with a loop in which each one finds any hole.</p>
+<p><a href="https://arxiv.org/abs/1207.2834">Path homology</a> fills in two neurons that push each other, and so does away with the most common loop. <a href="https://doi.org/10.3389/fncom.2017.00048">Directed cliques</a>, which have been used on simulated brain tissue, keep that one but have no place for a neuron that hears itself. Neither knows about signs or delays, and those are what decides what a loop does.</p>
+</section>
+
+<section>
+<h2>Questions this raises</h2>
+<ul>
+<li>If a hole is fully described by a delay and a sign, what does learning do? Real weights make the ring leaky. Is that a third number, next to delay and sign?</li>
+<li>Linked loops run away, but trained networks are full of linked loops. What keeps them in check: switches, small weights, or cancellation like in the table above?</li>
+<li>A closed switch cuts every hole it’s part of. Can you tell from the drawing which memories a polymer can forget, and which it can’t?</li>
+<li>Blocks of a network could be classified by the holes that cross their borders. Is that the right notion of a joint between superstructures?</li>
+</ul>
+</section>
+
+<section>
+<h2>Where this stops working</h2>
+<ul>
+<li><b>Switches.</b> A switch can’t be turned over, so types with a switch are many and small. The surfaces of resting states help, but they say nothing about clocks, which have a resting state and never reach it.</li>
+<li><b>Weights other than 1 and −1.</b> Delay and sign stay the same for any weights. Whether two routes cancel exactly doesn’t.</li>
+<li><b>Size.</b> Up to three monomers, two signals and one readout.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>In the language of topology</h2>
+<p>Take the drawing as a graph <i>G</i>. The delays are a class in H¹(<i>G</i>; ℤ), and the signs are one in H¹(<i>G</i>; ℤ/2). Moving neurons in time and turning them over adds coboundaries. A switch pins the sign, so with switches the second class is relative to them. The signs also make <i>G</i> carry a sheaf, as in <a href="https://doi.org/10.1007/s41468-019-00038-7">Hansen and Ghrist</a>: H⁰ is what can stand still, and H¹ is what can’t be absorbed. Both have the same size because each neuron brings one unknown and one equation. The number of resting states follows from the degree of a map.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
