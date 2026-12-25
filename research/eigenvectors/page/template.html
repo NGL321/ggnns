@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eigenvectors of simple polymers</title>
+<meta name="claude:search" content="Interactive page with every eigenvector of 156 small neural-network graphs built from relays, mixers, switches, keepers and turners. Pick a graph and a way to count degrees, see each Laplacian eigenvector drawn on it, run it, and read the matrix. Below: what eigenvalues, loops, weights and degrees say about behavior.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Eigenvectors of simple polymers</h1>
+<p>An eigenvector is a pattern that keeps its shape while the polymer runs. Pick a polymer to see its patterns drawn on it. The menu has all 156 that do something distinct with one or two monomers.</p>
+</header>
+<main>
+<div id="explorer">
+<div class="pickers">
+<div><label for="polymer">Polymer</label><div class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></div></div>
+<fieldset class="count"><legend>Degree of each neuron</legend><div class="segments">
+<label><input type="radio" name="count" id="count-once" value="once" checked><span>1 each</span></label>
+<label><input type="radio" name="count" id="count-in" value="in"><span>In-degree</span></label>
+<label><input type="radio" name="count" id="count-out" value="out"><span>Out-degree</span></label></div></fieldset>
+</div>
+<div class="pane">
+<div class="top"><strong id="family"></strong><button type="button" class="play" id="play">Run it</button></div>
+<div id="drawing"></div>
+<div id="chips" role="group" aria-label="Eigenvectors, by eigenvalue"></div>
+<p id="meaning" aria-live="polite"></p>
+<p class="note" id="bends" hidden>This one has a switch. Its patterns come from the wiring alone: as if the switch never closed, and its control pushed no harder than any other wire.</p>
+</div>
+<div class="side">
+<div class="pane"><h3>As matrices</h3><div class="scroll" id="equation"></div>
+<p class="note">Rows hear and columns send. <b>L</b> is the Laplacian, <b>D</b> has the degrees on its diagonal, <b>W</b> holds the weights, <b>v</b> is the eigenvector and μ its eigenvalue.</p></div>
+<div class="pane two">
+<div><h3>Eigenvalues</h3><div id="plane"></div></div>
+<div><h3>Hold a signal</h3><div class="answers" id="answers"></div><div id="answer"></div><p class="note" id="answernote"></p></div>
+</div>
+</div>
+</div>
+<p class="note">Pink is positive or exciting, and blue is negative or inhibiting. A wire that ends in a purple dot closes a switch. The arrow on the right leaves from the readout, and ↩ in a name points back to a monomer named before. Circles show sizes by area. In a complex pattern, hands that point the same way move together. A dashed box fills a gap where an eigenvector is missing.</p>
+
+<section id="loops">
+<h2>Loops make the eigenvalues. Routes only show in the eigenvectors.</h2>
+<p>Give every neuron a degree of 1, and cut every wire that lies on no loop. No eigenvalue changes, in any of the 23,809 polymers of up to three monomers. That’s because without loops, the neurons can be put in an order where <b>L</b> is triangular, and a triangular matrix has its eigenvalues on its diagonal.</p>
+<p>So these two, which differ by one sign, have the same eigenvalues: 0, 1 and 1. Only the eigenvector for 0 tells them apart. It shows where everything settles while A is held.</p>
+<div class="pair">
+<div class="pane"><h3>A combiner</h3>
+<div class="scroll" data-tex="\begin{array}{r}\text{\footnotesize A}\\\text{\footnotesize relay}\\\text{\footnotesize mixer}\end{array}\;\underbrace{\begin{bmatrix}0&0&0\\\htmlClass{pick}{-1}&1&0\\-1&-1&1\end{bmatrix}}_{\mathbf L}\underbrace{\begin{bmatrix}1\\1\\\htmlClass{pick}{2}\end{bmatrix}}_{\mathbf v}=0\,\mathbf v">L (1, 1, 2) = 0</div>
+<p>The readout settles at 2, so A keeps coming through.</p>
+<button type="button" class="link" data-show="mixer(A, relay(A))">See it above</button></div>
+<div class="pane"><h3>A change detector</h3>
+<div class="scroll" data-tex="\begin{array}{r}\text{\footnotesize A}\\\text{\footnotesize relay}\\\text{\footnotesize mixer}\end{array}\;\underbrace{\begin{bmatrix}0&0&0\\\htmlClass{pick}{1}&1&0\\-1&-1&1\end{bmatrix}}_{\mathbf L}\underbrace{\begin{bmatrix}1\\-1\\\htmlClass{pick}{0}\end{bmatrix}}_{\mathbf v}=0\,\mathbf v">L (1, −1, 0) = 0</div>
+<p>The readout settles at 0, so the answer dies away.</p>
+<button type="button" class="link" data-show="mixer(A, relay(−A))">See it above</button></div>
+</div>
+<p>This has a use. A polymer keeps its eigenvalues inside a bigger one, as long as no new loop runs through it. The bigger one only decides which signals reach them, and which of them can be seen.</p>
+</section>
+
+<section id="families">
+<h2>Families differ in how far a pattern turns, and how long it lasts</h2>
+<p>One step multiplies a pattern by λ = 1 − μ. The angle of λ says how far the pattern turns, and its size says how long the pattern lasts. Together they sort the families.</p>
+<table>
+<thead><tr><td></td><th scope="col">Keeps its direction</th><th scope="col">Turns</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gone in a few steps</th><td colspan="2"><b>Combiners</b><small>or change detectors, if the readout settles at 0</small></td></tr>
+<tr class="unseen"><th scope="row">Fades slowly</th><td><b>Leaky holders</b><small>not in the atlas</small></td><td><b>Damped ringers</b><small>not in the atlas</small></td></tr>
+<tr><th scope="row">Lasts</th><td><b>Holders</b><small>and echoes, which are in both columns</small></td><td><b>Ringers</b><small>or clocks, if a steady push wakes it up</small></td></tr>
+<tr><th scope="row">Lasts, but an eigenvector is missing</th><td><b>Growers</b><small>the same amount more each time</small></td><td><b>Growers</b><small>that swing wider and wider</small></td></tr>
+<tr><th scope="row">Grows</th><td><b>Run away</b></td><td><b>Run away</b><small>while swinging</small></td></tr>
+<tr><th scope="row">Grows until a switch closes</th><td><b>Choosers</b></td><td><b>Clocks</b></td></tr>
+</tbody></table>
+<p>Gates aren’t in the table, because they swap the whole matrix.</p>
+<p>Without a switch, the eigenvectors are enough to tell the family. They give the same one as running the polymer, in 7,909 of 7,910 cases. The other one is three keepers in a row: it grows like t², and the test had called that running away.</p>
+<p>The eigenvalues alone get 6,073 right. They don’t say whether a signal reaches a pattern, or whether the readout takes part in it.</p>
+</section>
+
+<section id="weights">
+<h2>Weights of 1 and −1 are the right place to start</h2>
+<p>Measure one neuron in different units: its weights change, but the polymer does the same. Do that everywhere, and the eigenvalues depend on just one number for each independent loop, which is the product of the weights around it. (<a href="https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf">Engel and Schneider, 1973</a>, proved this for networks where every neuron can reach every other.) So each independent loop is one dial, and weights of ±1 set every dial to exactly 1 or −1.</p>
+<p>Two routes have a dial as well: how strong one is against the other. It moves no eigenvalue, only eigenvectors. The change detector above works because its two routes cancel exactly.</p>
+<h3>What the signs settle</h3>
+<div class="bars">
+<div class="best"><span>Up to one dial</span><i style="--w:100%"></i><b>100%</b></div>
+<div class="best"><span>Two dials</span><i style="--w:71%"></i><b>71%</b></div>
+<div class="best"><span>Three dials</span><i style="--w:45%"></i><b>45%</b></div>
+</div>
+<p class="note">Share of polymers where each eigenvalue stays zero, positive, negative or complex for 60 random sets of weights with the same signs and sizes between ⅓ and 3. Tested on 3,977 polymers.</p>
+<h3>What they hide</h3>
+<p>Nothing can fade slowly. With whole-number weights, every pattern is gone after a few steps, lasts forever, or comes with another one that grows (<a href="https://arxiv.org/abs/2101.06710">a theorem of Kronecker</a>). That’s the only reason why a row of the table is empty. Turn a dial, and it fills up.</p>
+<div class="pane dial">
+<label for="loop">Loop<select id="loop"><option value="keeper">A keeper: one neuron, pushes on</option><option value="echo">Two neurons, push on</option><option value="ring" selected>Two neurons, push back</option><option value="three">Three neurons, push back</option></select></label>
+<label for="gain">Strength of the loop<input type="range" id="gain" min="0.5" max="1.5" step="0.05" value="0.8"></label>
+<div class="two"><div id="dialplane"></div><div><div id="dialtrace"></div><p class="note" id="dialsays" aria-live="polite"></p></div></div>
+</div>
+<p>Real networks live in that row. The <a href="https://arxiv.org/abs/2303.06349">Linear Recurrent Unit</a> learns the size and the angle of every eigenvalue directly, and keeps each size below 1.</p>
+</section>
+
+<section id="degrees">
+<h2>A degree of 1 for every neuron works best</h2>
+<p>Hide the family of a polymer, and guess it from the others with the same eigenvalues. This is how often the guess is right:</p>
+<div class="bars">
+<div class="best"><span>1 for every neuron</span><i style="--w:93.6%"></i><b>94%</b></div>
+<div><span>In-degree</span><i style="--w:84.4%"></i><b>84%</b></div>
+<div><span>Out-degree</span><i style="--w:66.2%"></i><b>66%</b></div>
+<div class="plain"><span>Its monomers and shape</span><i style="--w:69.7%"></i><b>70%</b></div>
+<div class="plain"><span>Always the largest family</span><i style="--w:42.7%"></i><b>43%</b></div>
+</div>
+<p class="note">All 752 distinct polymers of three monomers without a switch.</p>
+<h3>In-degree can’t see a keeper</h3>
+<p>A keeper’s wire to itself adds 1 to its degree, and then takes 1 away again. What’s left is a relay.</p>
+<div class="scroll pane" style="margin-bottom:14px" data-tex="\underbrace{\begin{bmatrix}0&0\\0&2\end{bmatrix}-\begin{bmatrix}0&0\\1&\htmlClass{pick}{1}\end{bmatrix}}_{\text{keeper: }\mathbf D-\mathbf W}\;=\;\begin{bmatrix}0&0\\-1&1\end{bmatrix}\;=\;\underbrace{\begin{bmatrix}0&0\\0&1\end{bmatrix}-\begin{bmatrix}0&0\\1&\htmlClass{pick}{0}\end{bmatrix}}_{\text{relay: }\mathbf D-\mathbf W}">keeper: 2 − 1 = 1, relay: 1 − 0 = 1</div>
+<p>In-degree also counts wires from outside. Two neurons that push each other on get eigenvalues of 2 and 0, of 2.62 and 0.38, or of 3 and 1, depending on whether no, one or two wires come in from outside. What the loop does is the same each time.</p>
+<h3>Where the other two are right</h3>
+<p><b>In-degree</b> fits neurons that average what they hear. In softmax attention, each row of weights adds up to 1. So every in-degree is 1, and both Laplacians are the same matrix.</p>
+<p><b>Out-degree</b> asks the question backwards. It’s the in-degree Laplacian of the graph with all wires reversed (<a href="https://arxiv.org/abs/2002.02605">Veerman and Lyons</a>), and that’s the graph that backpropagation runs on.</p>
+</section>
+
+<section id="complex">
+<h2>Real or complex says whether it can swing</h2>
+<p>Of the 149 polymers with two monomers, 81 have only real eigenvalues. A real one can do no more than keep a pattern’s sign or flip it. Any slower turn takes a complex pair, and only a loop can make one.</p>
+<p>In 76 of the 149, the output swings in at least one test. Every one of them has an eigenvalue λ that is negative or complex. Ten more have one but never swing, and eight of those have a switch.</p>
+<p>You can force all eigenvalues to be real: let every wire go both ways, or turn directions into angles with a <a href="https://arxiv.org/abs/2209.00546">magnetic Laplacian</a>. Either one brings the score above down from 94% to 68%.</p>
+</section>
+
+<section id="switches">
+<h2>A switch swaps the matrix</h2>
+<p>An open switch passes its signal on, and a closed one passes nothing. So a polymer with switches has another matrix for every combination of open and closed. With just one of them, the guess above is right only 54% of the time. That part isn’t solved yet. But eigenvectors do explain two of the most interesting families.</p>
+<div class="pair">
+<div class="pane"><h3>The chooser</h3>
+<p>Two switches that close each other, with both signals on. A control really has a weight of −20. So if both are open, each rests at 1/21, and around that point one step does this:</p>
+<div class="scroll" data-tex="\begin{aligned}\underbrace{\begin{bmatrix}0&-20\\-20&0\end{bmatrix}}_{\text{both open}}\begin{bmatrix}1\\-1\end{bmatrix}&=\underbrace{20}_{\lambda}\begin{bmatrix}1\\-1\end{bmatrix}\\[4pt]\begin{bmatrix}0&-20\\-20&0\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}&=\underbrace{-20}_{\lambda}\begin{bmatrix}1\\1\end{bmatrix}\end{aligned}">(1, −1) is multiplied by 20, and (1, 1) by −20</div>
+<p>The first pattern is the decision: the smallest lead grows until one switch closes the other. The second is a tie: if both signals arrive in the same step, the switches open and close together forever.</p>
+<button type="button" class="link" data-show="switch(A, switch(B, ↩switch))">See it above</button></div>
+<div class="pane"><h3>The clock</h3>
+<p>A switch that closes itself through a relay, while A is held. It rests at 1/21 as well, and there one step does this:</p>
+<div class="scroll" data-tex="\underbrace{\begin{bmatrix}0&1\\-20&0\end{bmatrix}}_{\text{open}}\begin{bmatrix}1\\4.47i\end{bmatrix}=\underbrace{4.47i}_{\lambda}\begin{bmatrix}1\\4.47i\end{bmatrix}">(1, 4.47i) is multiplied by 4.47i</div>
+<p>The pattern turns by a quarter and grows, until the switch closes and it all starts again.</p>
+<button type="button" class="link" data-show="relay(switch(A, ↩relay))">See it above</button></div>
+</div>
+<p>Without switches, both would run away. A switch can’t go below zero, and that turns a loop that pushes on into a choice, and one that pushes back into a clock.</p>
+<h3>Fourteen to look at again</h3>
+<p>These tick, but only while a signal is held, and the <a href="https://claude.ai/artifact/VxEbzZca5QvoZyokTQ6EE7">atlas of simple polymers</a> has no name for that. It has 6 of them under Combiners, 6 under Gates and 2 under Ringers. Their eigenvalues gave them away. They look like clocks: a clock needs a steady push, and a held signal is one. They’re in a group of their own at the end of the menu.</p>
+<button type="button" class="link" data-show="relay(switch(A, ↩relay))">Show the first one</button>
+</section>
+
+<section id="limits">
+<h2>Where this stops working</h2>
+<ul>
+<li><b>Networks without loops.</b> A plain MLP, or a transformer that reads its input once, has no loop. All its neurons get the same eigenvalue, and everything it does is in the patterns that fill the gaps. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2674525/">Goldman</a> describes a network of 100 neurons that holds a memory for about 10 seconds with every eigenvalue at zero. The usual tool there is singular vectors.</li>
+<li><b>Switches</b>, as above.</li>
+<li><b>Size.</b> These polymers have at most three monomers, two signals and one readout.</li>
+<li><b>Repeated eigenvalues.</b> When an eigenvalue occurs several times, any mix of its eigenvectors is as good. Here, each held signal gets its own, and the rest have a 1 at the readout or as close to it as possible.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf">Engel and Schneider 1973</a>: weights with the same products around loops differ only by units (Corollary 4.4)</li>
+<li><a href="https://arxiv.org/abs/2101.06710">Pritsker 2021</a>: states Kronecker’s theorem on whole-number polynomials</li>
+<li><a href="https://arxiv.org/abs/2002.02605">Veerman and Lyons 2020</a>: Laplacians of directed graphs</li>
+<li><a href="https://arxiv.org/abs/1706.03362">Shi, Altafini and Baras 2019</a>: Laplacians with negative weights. Degrees here add up sizes without signs, which they call the opposing rule</li>
+<li><a href="https://arxiv.org/abs/2209.00546">He et al. 2022</a>: the magnetic signed Laplacian</li>
+<li><a href="https://arxiv.org/abs/2303.06349">Orvieto et al. 2023</a>: the Linear Recurrent Unit</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2674525/">Goldman 2009</a>: memory without feedback</li>
+</ul>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>

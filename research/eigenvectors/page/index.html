@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eigenvectors of simple polymers</title>
+<meta name="claude:search" content="Interactive page with every eigenvector of 156 small neural-network graphs built from relays, mixers, switches, keepers and turners. Pick a graph and a way to count degrees, see each Laplacian eigenvector drawn on it, run it, and read the matrix. Below: what eigenvalues, loops, weights and degrees say about behavior.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--switch:light-dark(#6b3fd1,#b99cff);--pick:light-dark(#d98e00,#ffbf3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1120px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:26px 0 6px}
+p,ul{max-width:68ch;margin:0 0 14px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scroll{overflow-x:auto;overflow-y:hidden}
+.pair .scroll{margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px}
+.note{font-size:14px;color:var(--mute)}
+
+#explorer{display:grid;gap:12px;margin:16px 0 10px}
+.pickers{display:grid;gap:10px}
+.pickers label,.count legend{font-weight:600;font-size:14px;display:block;margin-bottom:4px;padding:0}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+.choose select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px}
+.choose button,.play,.link{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.count{border:0;margin:0;padding:0}
+.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pane);border-radius:8px;padding:3px}
+.segments label{margin:0;text-align:center;font-weight:500;font-size:14px;cursor:pointer}
+.segments input{position:absolute;opacity:0;pointer-events:none}
+.segments span{display:block;padding:9px 4px;border-radius:6px}
+.segments :checked+span{background:var(--ink);color:var(--bg)}
+.segments :focus-visible+span{outline:3px solid var(--pos)}
+#drawing svg{display:block;width:100%;height:auto;max-height:330px}
+#drawing text{font:500 13px Inter,system-ui,sans-serif;fill:var(--ink)}
+#drawing .value{font-weight:700}
+#drawing .fill{transform-box:fill-box;transform-origin:center;transition:transform .42s,fill .2s}
+#drawing .hand{transition:transform .42s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top strong{font-weight:600}
+.play{padding:0 16px;background:var(--soft);font-weight:600;font-size:15px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
+#chips button{flex:none;scroll-snap-align:start;min-height:52px;border:2px solid transparent;border-radius:9px;background:var(--soft);padding:5px 12px;text-align:left;line-height:1.25;cursor:pointer}
+#chips b{display:block;font-weight:700}
+#chips small{font-size:13px}
+#chips .gap{border:2px dashed var(--mute);background:none}
+#chips [aria-pressed=true]{border:2px solid var(--pick)}
+#meaning{margin:4px 0 0;min-height:3.2em}
+#bends{margin:8px 0 0}
+#equation{margin-top:2px;padding-block:4px}
+.side{display:grid;gap:12px;align-content:start}
+.side h3{margin:0 0 6px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
+#plane svg,#dialplane svg,#answer svg,#dialtrace svg{display:block;width:100%;height:auto}
+#plane text,#dialplane text,#answer text,#dialtrace text{font:500 11px Inter,system-ui,sans-serif;fill:var(--mute)}
+#plane g[role=button]{cursor:pointer}
+.answers{display:flex;gap:6px;margin-bottom:4px}
+.answers button{min-height:36px;min-width:44px;border:0;border-radius:7px;background:var(--soft);cursor:pointer;padding:0 12px}
+.answers [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:860px){#explorer{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}.pickers{grid-column:1/-1;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}}
+
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+.pair p:last-child{margin-bottom:0}
+.link{background:var(--soft);padding:0 14px;font-weight:600;font-size:15px;margin-top:4px}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px;table-layout:fixed}
+th{text-align:left;font-weight:600;vertical-align:top;padding:8px 6px}
+thead th{padding-bottom:2px}
+td{background:var(--pane);border-radius:8px;padding:9px 10px;vertical-align:top}
+td b{display:block}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+tr.unseen td{background:none;outline:2px dashed var(--mute);outline-offset:-2px}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:7px 2px;width:27%}td{padding:8px 7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:680px}
+.bars div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.dial{display:grid;gap:10px;margin-bottom:14px}
+.dial label{font-weight:600;font-size:15px}
+.dial select{width:100%;max-width:420px;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--soft);font-size:16px;display:block;margin-top:4px}
+.dial input{width:100%;max-width:420px;height:36px;accent-color:var(--pos);display:block}
+.dial .two{max-width:760px}
+footer{padding-block:26px 50px;font-size:15px}
+footer li{margin-bottom:6px}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}
+@media(max-width:560px){.katex{font-size:.98em}}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Eigenvectors of simple polymers</h1>
+<p>An eigenvector is a pattern that keeps its shape while the polymer runs. Pick a polymer to see its patterns drawn on it. The menu has all 156 that do something distinct with one or two monomers.</p>
+</header>
+<main>
+<div id="explorer">
+<div class="pickers">
+<div><label for="polymer">Polymer</label><div class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></div></div>
+<fieldset class="count"><legend>Degree of each neuron</legend><div class="segments">
+<label><input type="radio" name="count" id="count-once" value="once" checked><span>1 each</span></label>
+<label><input type="radio" name="count" id="count-in" value="in"><span>In-degree</span></label>
+<label><input type="radio" name="count" id="count-out" value="out"><span>Out-degree</span></label></div></fieldset>
+</div>
+<div class="pane">
+<div class="top"><strong id="family"></strong><button type="button" class="play" id="play">Run it</button></div>
+<div id="drawing"></div>
+<div id="chips" role="group" aria-label="Eigenvectors, by eigenvalue"></div>
+<p id="meaning" aria-live="polite"></p>
+<p class="note" id="bends" hidden>This one has a switch. Its patterns come from the wiring alone: as if the switch never closed, and its control pushed no harder than any other wire.</p>
+</div>
+<div class="side">
+<div class="pane"><h3>As matrices</h3><div class="scroll" id="equation"></div>
+<p class="note">Rows hear and columns send. <b>L</b> is the Laplacian, <b>D</b> has the degrees on its diagonal, <b>W</b> holds the weights, <b>v</b> is the eigenvector and μ its eigenvalue.</p></div>
+<div class="pane two">
+<div><h3>Eigenvalues</h3><div id="plane"></div></div>
+<div><h3>Hold a signal</h3><div class="answers" id="answers"></div><div id="answer"></div><p class="note" id="answernote"></p></div>
+</div>
+</div>
+</div>
+<p class="note">Pink is positive or exciting, and blue is negative or inhibiting. A wire that ends in a purple dot closes a switch. The arrow on the right leaves from the readout, and ↩ in a name points back to a monomer named before. Circles show sizes by area. In a complex pattern, hands that point the same way move together. A dashed box fills a gap where an eigenvector is missing.</p>
+
+<section id="loops">
+<h2>Loops make the eigenvalues. Routes only show in the eigenvectors.</h2>
+<p>Give every neuron a degree of 1, and cut every wire that lies on no loop. No eigenvalue changes, in any of the 23,809 polymers of up to three monomers. That’s because without loops, the neurons can be put in an order where <b>L</b> is triangular, and a triangular matrix has its eigenvalues on its diagonal.</p>
+<p>So these two, which differ by one sign, have the same eigenvalues: 0, 1 and 1. Only the eigenvector for 0 tells them apart. It shows where everything settles while A is held.</p>
+<div class="pair">
+<div class="pane"><h3>A combiner</h3>
+<div class="scroll" data-tex="\begin{array}{r}\text{\footnotesize A}\\\text{\footnotesize relay}\\\text{\footnotesize mixer}\end{array}\;\underbrace{\begin{bmatrix}0&0&0\\\htmlClass{pick}{-1}&1&0\\-1&-1&1\end{bmatrix}}_{\mathbf L}\underbrace{\begin{bmatrix}1\\1\\\htmlClass{pick}{2}\end{bmatrix}}_{\mathbf v}=0\,\mathbf v">L (1, 1, 2) = 0</div>
+<p>The readout settles at 2, so A keeps coming through.</p>
+<button type="button" class="link" data-show="mixer(A, relay(A))">See it above</button></div>
+<div class="pane"><h3>A change detector</h3>
+<div class="scroll" data-tex="\begin{array}{r}\text{\footnotesize A}\\\text{\footnotesize relay}\\\text{\footnotesize mixer}\end{array}\;\underbrace{\begin{bmatrix}0&0&0\\\htmlClass{pick}{1}&1&0\\-1&-1&1\end{bmatrix}}_{\mathbf L}\underbrace{\begin{bmatrix}1\\-1\\\htmlClass{pick}{0}\end{bmatrix}}_{\mathbf v}=0\,\mathbf v">L (1, −1, 0) = 0</div>
+<p>The readout settles at 0, so the answer dies away.</p>
+<button type="button" class="link" data-show="mixer(A, relay(−A))">See it above</button></div>
+</div>
+<p>This has a use. A polymer keeps its eigenvalues inside a bigger one, as long as no new loop runs through it. The bigger one only decides which signals reach them, and which of them can be seen.</p>
+</section>
+
+<section id="families">
+<h2>Families differ in how far a pattern turns, and how long it lasts</h2>
+<p>One step multiplies a pattern by λ = 1 − μ. The angle of λ says how far the pattern turns, and its size says how long the pattern lasts. Together they sort the families.</p>
+<table>
+<thead><tr><td></td><th scope="col">Keeps its direction</th><th scope="col">Turns</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gone in a few steps</th><td colspan="2"><b>Combiners</b><small>or change detectors, if the readout settles at 0</small></td></tr>
+<tr class="unseen"><th scope="row">Fades slowly</th><td><b>Leaky holders</b><small>not in the atlas</small></td><td><b>Damped ringers</b><small>not in the atlas</small></td></tr>
+<tr><th scope="row">Lasts</th><td><b>Holders</b><small>and echoes, which are in both columns</small></td><td><b>Ringers</b><small>or clocks, if a steady push wakes it up</small></td></tr>
+<tr><th scope="row">Lasts, but an eigenvector is missing</th><td><b>Growers</b><small>the same amount more each time</small></td><td><b>Growers</b><small>that swing wider and wider</small></td></tr>
+<tr><th scope="row">Grows</th><td><b>Run away</b></td><td><b>Run away</b><small>while swinging</small></td></tr>
+<tr><th scope="row">Grows until a switch closes</th><td><b>Choosers</b></td><td><b>Clocks</b></td></tr>
+</tbody></table>
+<p>Gates aren’t in the table, because they swap the whole matrix.</p>
+<p>Without a switch, the eigenvectors are enough to tell the family. They give the same one as running the polymer, in 7,909 of 7,910 cases. The other one is three keepers in a row: it grows like t², and the test had called that running away.</p>
+<p>The eigenvalues alone get 6,073 right. They don’t say whether a signal reaches a pattern, or whether the readout takes part in it.</p>
+</section>
+
+<section id="weights">
+<h2>Weights of 1 and −1 are the right place to start</h2>
+<p>Measure one neuron in different units: its weights change, but the polymer does the same. Do that everywhere, and the eigenvalues depend on just one number for each independent loop, which is the product of the weights around it. (<a href="https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf">Engel and Schneider, 1973</a>, proved this for networks where every neuron can reach every other.) So each independent loop is one dial, and weights of ±1 set every dial to exactly 1 or −1.</p>
+<p>Two routes have a dial as well: how strong one is against the other. It moves no eigenvalue, only eigenvectors. The change detector above works because its two routes cancel exactly.</p>
+<h3>What the signs settle</h3>
+<div class="bars">
+<div class="best"><span>Up to one dial</span><i style="--w:100%"></i><b>100%</b></div>
+<div class="best"><span>Two dials</span><i style="--w:71%"></i><b>71%</b></div>
+<div class="best"><span>Three dials</span><i style="--w:45%"></i><b>45%</b></div>
+</div>
+<p class="note">Share of polymers where each eigenvalue stays zero, positive, negative or complex for 60 random sets of weights with the same signs and sizes between ⅓ and 3. Tested on 3,977 polymers.</p>
+<h3>What they hide</h3>
+<p>Nothing can fade slowly. With whole-number weights, every pattern is gone after a few steps, lasts forever, or comes with another one that grows (<a href="https://arxiv.org/abs/2101.06710">a theorem of Kronecker</a>). That’s the only reason why a row of the table is empty. Turn a dial, and it fills up.</p>
+<div class="pane dial">
+<label for="loop">Loop<select id="loop"><option value="keeper">A keeper: one neuron, pushes on</option><option value="echo">Two neurons, push on</option><option value="ring" selected>Two neurons, push back</option><option value="three">Three neurons, push back</option></select></label>
+<label for="gain">Strength of the loop<input type="range" id="gain" min="0.5" max="1.5" step="0.05" value="0.8"></label>
+<div class="two"><div id="dialplane"></div><div><div id="dialtrace"></div><p class="note" id="dialsays" aria-live="polite"></p></div></div>
+</div>
+<p>Real networks live in that row. The <a href="https://arxiv.org/abs/2303.06349">Linear Recurrent Unit</a> learns the size and the angle of every eigenvalue directly, and keeps each size below 1.</p>
+</section>
+
+<section id="degrees">
+<h2>A degree of 1 for every neuron works best</h2>
+<p>Hide the family of a polymer, and guess it from the others with the same eigenvalues. This is how often the guess is right:</p>
+<div class="bars">
+<div class="best"><span>1 for every neuron</span><i style="--w:93.6%"></i><b>94%</b></div>
+<div><span>In-degree</span><i style="--w:84.4%"></i><b>84%</b></div>
+<div><span>Out-degree</span><i style="--w:66.2%"></i><b>66%</b></div>
+<div class="plain"><span>Its monomers and shape</span><i style="--w:69.7%"></i><b>70%</b></div>
+<div class="plain"><span>Always the largest family</span><i style="--w:42.7%"></i><b>43%</b></div>
+</div>
+<p class="note">All 752 distinct polymers of three monomers without a switch.</p>
+<h3>In-degree can’t see a keeper</h3>
+<p>A keeper’s wire to itself adds 1 to its degree, and then takes 1 away again. What’s left is a relay.</p>
+<div class="scroll pane" style="margin-bottom:14px" data-tex="\underbrace{\begin{bmatrix}0&0\\0&2\end{bmatrix}-\begin{bmatrix}0&0\\1&\htmlClass{pick}{1}\end{bmatrix}}_{\text{keeper: }\mathbf D-\mathbf W}\;=\;\begin{bmatrix}0&0\\-1&1\end{bmatrix}\;=\;\underbrace{\begin{bmatrix}0&0\\0&1\end{bmatrix}-\begin{bmatrix}0&0\\1&\htmlClass{pick}{0}\end{bmatrix}}_{\text{relay: }\mathbf D-\mathbf W}">keeper: 2 − 1 = 1, relay: 1 − 0 = 1</div>
+<p>In-degree also counts wires from outside. Two neurons that push each other on get eigenvalues of 2 and 0, of 2.62 and 0.38, or of 3 and 1, depending on whether no, one or two wires come in from outside. What the loop does is the same each time.</p>
+<h3>Where the other two are right</h3>
+<p><b>In-degree</b> fits neurons that average what they hear. In softmax attention, each row of weights adds up to 1. So every in-degree is 1, and both Laplacians are the same matrix.</p>
+<p><b>Out-degree</b> asks the question backwards. It’s the in-degree Laplacian of the graph with all wires reversed (<a href="https://arxiv.org/abs/2002.02605">Veerman and Lyons</a>), and that’s the graph that backpropagation runs on.</p>
+</section>
+
+<section id="complex">
+<h2>Real or complex says whether it can swing</h2>
+<p>Of the 149 polymers with two monomers, 81 have only real eigenvalues. A real one can do no more than keep a pattern’s sign or flip it. Any slower turn takes a complex pair, and only a loop can make one.</p>
+<p>In 76 of the 149, the output swings in at least one test. Every one of them has an eigenvalue λ that is negative or complex. Ten more have one but never swing, and eight of those have a switch.</p>
+<p>You can force all eigenvalues to be real: let every wire go both ways, or turn directions into angles with a <a href="https://arxiv.org/abs/2209.00546">magnetic Laplacian</a>. Either one brings the score above down from 94% to 68%.</p>
+</section>
+
+<section id="switches">
+<h2>A switch swaps the matrix</h2>
+<p>An open switch passes its signal on, and a closed one passes nothing. So a polymer with switches has another matrix for every combination of open and closed. With just one of them, the guess above is right only 54% of the time. That part isn’t solved yet. But eigenvectors do explain two of the most interesting families.</p>
+<div class="pair">
+<div class="pane"><h3>The chooser</h3>
+<p>Two switches that close each other, with both signals on. A control really has a weight of −20. So if both are open, each rests at 1/21, and around that point one step does this:</p>
+<div class="scroll" data-tex="\begin{aligned}\underbrace{\begin{bmatrix}0&-20\\-20&0\end{bmatrix}}_{\text{both open}}\begin{bmatrix}1\\-1\end{bmatrix}&=\underbrace{20}_{\lambda}\begin{bmatrix}1\\-1\end{bmatrix}\\[4pt]\begin{bmatrix}0&-20\\-20&0\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}&=\underbrace{-20}_{\lambda}\begin{bmatrix}1\\1\end{bmatrix}\end{aligned}">(1, −1) is multiplied by 20, and (1, 1) by −20</div>
+<p>The first pattern is the decision: the smallest lead grows until one switch closes the other. The second is a tie: if both signals arrive in the same step, the switches open and close together forever.</p>
+<button type="button" class="link" data-show="switch(A, switch(B, ↩switch))">See it above</button></div>
+<div class="pane"><h3>The clock</h3>
+<p>A switch that closes itself through a relay, while A is held. It rests at 1/21 as well, and there one step does this:</p>
+<div class="scroll" data-tex="\underbrace{\begin{bmatrix}0&1\\-20&0\end{bmatrix}}_{\text{open}}\begin{bmatrix}1\\4.47i\end{bmatrix}=\underbrace{4.47i}_{\lambda}\begin{bmatrix}1\\4.47i\end{bmatrix}">(1, 4.47i) is multiplied by 4.47i</div>
+<p>The pattern turns by a quarter and grows, until the switch closes and it all starts again.</p>
+<button type="button" class="link" data-show="relay(switch(A, ↩relay))">See it above</button></div>
+</div>
+<p>Without switches, both would run away. A switch can’t go below zero, and that turns a loop that pushes on into a choice, and one that pushes back into a clock.</p>
+<h3>Fourteen to look at again</h3>
+<p>These tick, but only while a signal is held, and the <a href="https://claude.ai/artifact/VxEbzZca5QvoZyokTQ6EE7">atlas of simple polymers</a> has no name for that. It has 6 of them under Combiners, 6 under Gates and 2 under Ringers. Their eigenvalues gave them away. They look like clocks: a clock needs a steady push, and a held signal is one. They’re in a group of their own at the end of the menu.</p>
+<button type="button" class="link" data-show="relay(switch(A, ↩relay))">Show the first one</button>
+</section>
+
+<section id="limits">
+<h2>Where this stops working</h2>
+<ul>
+<li><b>Networks without loops.</b> A plain MLP, or a transformer that reads its input once, has no loop. All its neurons get the same eigenvalue, and everything it does is in the patterns that fill the gaps. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2674525/">Goldman</a> describes a network of 100 neurons that holds a memory for about 10 seconds with every eigenvalue at zero. The usual tool there is singular vectors.</li>
+<li><b>Switches</b>, as above.</li>
+<li><b>Size.</b> These polymers have at most three monomers, two signals and one readout.</li>
+<li><b>Repeated eigenvalues.</b> When an eigenvalue occurs several times, any mix of its eigenvectors is as good. Here, each held signal gets its own, and the rest have a 1 at the readout or as close to it as possible.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://people.math.wisc.edu/hans/paper_archive/other_papers/hs042.pdf">Engel and Schneider 1973</a>: weights with the same products around loops differ only by units (Corollary 4.4)</li>
+<li><a href="https://arxiv.org/abs/2101.06710">Pritsker 2021</a>: states Kronecker’s theorem on whole-number polynomials</li>
+<li><a href="https://arxiv.org/abs/2002.02605">Veerman and Lyons 2020</a>: Laplacians of directed graphs</li>
+<li><a href="https://arxiv.org/abs/1706.03362">Shi, Altafini and Baras 2019</a>: Laplacians with negative weights. Degrees here add up sizes without signs, which they call the opposing rule</li>
+<li><a href="https://arxiv.org/abs/2209.00546">He et al. 2022</a>: the magnetic signed Laplacian</li>
+<li><a href="https://arxiv.org/abs/2303.06349">Orvieto et al. 2023</a>: the Linear Recurrent Unit</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2674525/">Goldman 2009</a>: memory without feedback</li>
+</ul>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Complex numbers are pairs. A plain number stands for one without an imaginary part. */
+const pair = (one) => (Array.isArray(one) ? one : [one, 0]);
+const plus = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const times = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const size = (one) => Math.hypot(...pair(one));
+const angle = (one) => Math.atan2(pair(one)[1], pair(one)[0]);
+const power = (one, times) => {
+  if (times === 0) return [1, 0];
+  const [far, turn] = [size(one) ** times, angle(one) * times];
+  return [far * Math.cos(turn), far * Math.sin(turn)];
+};
+const choose = (n, k) => (k === 0 ? 1 : (choose(n, k - 1) * (n - k + 1)) / k);
+
+/* What one step does: x becomes x − Lx. */
+const stepOf = (value) => plus([1, 0], [-pair(value)[0], -pair(value)[1]]);
+
+const short = (number) => String(Math.round(number * 100) / 100).replace("-", "−");
+
+/* Such as 1, −i or 0.5 + 0.87i. */
+function say(one) {
+  const [real, imaginary] = pair(one).map((part) => Math.round(part * 100) / 100);
+  if (!imaginary) return short(real);
+  const turned = Math.abs(imaginary) === 1 ? "i" : `${short(Math.abs(imaginary))}i`;
+  if (!real) return (imaginary < 0 ? "−" : "") + turned;
+  return `${short(real)} ${imaginary < 0 ? "−" : "+"} ${turned}`;
+}
+
+const RADIUS = 22;
+const MIDDLE = 106;
+
+/* What every signal and neuron is called. */
+function titles({ names, signals, kinds, monomers }) {
+  const alike = kinds.length > 1 && kinds[0] === kinds.at(-1) && monomers.at(-1) === 1;
+  return names.map((name, place) => {
+    if (place < signals) return name;
+    const [kind, monomer] = [kinds[place - signals], monomers[place - signals]];
+    return kind + (name.endsWith("y") ? " 2" : "") + (alike && monomer === 0 ? " out" : "");
+  });
+}
+
+/* Where each one sits: signals on the left, the readout on the right. A turner is two neurons, one above the other. */
+function places({ names, signals, monomers }) {
+  const rows = { 1: [MIDDLE], 2: [54, 158], 3: [36, MIDDLE, 176] }[signals];
+  const columns = monomers.at(-1) === 1 ? [272, 156] : [206];
+  return names.map((name, place) => {
+    if (place < signals) return [40, rows[place]];
+    const monomer = monomers[place - signals];
+    const second = monomers.filter((one) => one === monomer).length > 1;
+    return [columns[monomer], MIDDLE + (second ? (name.endsWith("y") ? 48 : -48) : 0)];
+  });
+}
+
+/* Where its name goes: below, or above for the upper neuron of a turner. */
+function labelSpots(polymer, at) {
+  return at.map(([x, y], place) => [x, polymer.names[place + 1]?.endsWith("y") ? y - RADIUS - 8 : y + RADIUS + 15]);
+}
+
+const along = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function curve(polymer, at, from, to, returns) {
+  const [start, end] = [at[from], at[to]];
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const bends = returns ? [30, 60, 90, 120] : [0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150];
+  const spots = labelSpots(polymer, at);
+  const wide = titles(polymer).map((name) => 3.3 * (name.length + 6));
+  const inTheWay = ([x, y]) => y < 4 || y > 210
+    || at.some((one, place) => place !== from && place !== to && Math.hypot(one[0] - x, one[1] - y) < RADIUS + 7)
+    || at.some((one, place) => polymer.wires[place][place] && Math.hypot(one[0] - x, one[1] - RADIUS - 16 - y) < 17)
+    || spots.some(([left, top], place) => Math.abs(left - x) < wide[place] && y > top - 13 && y < top + 5);
+  const outside = (point) => [start, end].every((one) => Math.hypot(one[0] - point[0], one[1] - point[1]) > RADIUS);
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(39)].map((_, i) => along(start, middle, end, (i + 1) / 40)).filter(outside);
+    return [points.filter(inTheWay).length, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+const wireColor = (does) => (does > 0 ? "var(--pos)" : does < 0 ? "var(--neg)" : "var(--switch)");
+const toward = (point, target, far) => {
+  const [x, y] = [target[0] - point[0], target[1] - point[1]];
+  const length = Math.hypot(x, y);
+  return [point[0] + (x / length) * far, point[1] + (y / length) * far];
+};
+
+function drawHead(end, from, does) {
+  if (!does) return `<circle cx="${end[0]}" cy="${end[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(end[1] - from[1], end[0] - from[0]) * 180) / Math.PI;
+  return `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${end}) rotate(${turn})"/>`;
+}
+
+function drawWire(polymer, at, listener, source, does, returns) {
+  if (listener === source) {
+    const [x, y] = at[source];
+    const top = y - RADIUS - 2;
+    return `<path d="M${x - 9} ${top}C${x - 34} ${top - 34} ${x + 34} ${top - 34} ${x + 10} ${top - 3}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`
+      + drawHead([x + 9, top - 2], [x + 18, top - 16], does);
+  }
+  const middle = curve(polymer, at, source, listener, returns);
+  const [start, end] = [toward(at[source], middle, RADIUS + 1), toward(at[listener], middle, RADIUS + 6)];
+  return `<path d="M${start}Q${middle} ${end}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>` + drawHead(end, middle, does);
+}
+
+function drawWires(polymer, at) {
+  const { wires, controls } = polymer;
+  const closes = (listener, source) => controls.some(([a, b]) => a === listener && b === source);
+  return wires.flatMap((row, listener) => row.map((does, source) => {
+    if (!does) return "";
+    return drawWire(polymer, at, listener, source, closes(listener, source) ? 0 : does, source !== listener && wires[source][listener] !== 0);
+  })).join("");
+}
+
+/* The polymer with a pattern on it. Areas show sizes, and hands show angles. */
+function drawPattern(polymer, vector, turns) {
+  const [at, called] = [places(polymer), titles(polymer)];
+  const spots = labelSpots(polymer, at);
+  const largest = Math.max(...vector.map(size));
+  const readout = at[polymer.signals];
+  const neurons = at.map(([x, y], place) => {
+    const far = RADIUS * Math.sqrt(size(vector[place]) / largest);
+    const hand = turns && far > 1
+      ? `<circle cx="${x}" cy="${y}" r="${far}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+         <g class="hand" data-place="${place}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y}V${y - far}" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g>` : "";
+    return `<circle cx="${x}" cy="${y}" r="${RADIUS}" fill="var(--pane)" stroke="var(--soft)" stroke-width="2.5"/>
+      <circle class="fill" data-place="${place}" cx="${x}" cy="${y}" r="${RADIUS}"/>${hand}
+      <text x="${x}" y="${spots[place][1]}" text-anchor="middle">${called[place]} = <tspan class="value">${say(vector[place])}</tspan></text>`;
+  });
+  const out = `<path d="M${readout[0] + RADIUS + 4} ${readout[1]}h18" stroke="var(--ink)" stroke-width="2"/><path d="M${readout[0] + RADIUS + 27} ${readout[1]}l-8 -4.4v8.8z" fill="var(--ink)"/>`;
+  return `<svg viewBox="0 0 330 216" role="img" aria-label="${called.map((name, place) => `${name} ${say(vector[place])}`).join(", ")}">${drawWires(polymer, at)}${out}${neurons.join("")}</svg>`;
+}
+
+/* Show the pattern at one moment: `state` holds a complex number for each place, and `largest` fills a circle. */
+function fillPattern(box, state, largest) {
+  for (const circle of box.querySelectorAll(".fill")) {
+    const now = state[circle.dataset.place][0];
+    circle.style.transform = `scale(${Math.min(1, Math.sqrt(Math.abs(now) / largest)).toFixed(3)})`;
+    circle.style.fill = now < 0 ? "var(--neg)" : "var(--pos)";
+  }
+  for (const hand of box.querySelectorAll(".hand")) {
+    const degrees = (-angle(state[hand.dataset.place]) * 180) / Math.PI;
+    const last = Number(hand.dataset.degrees ?? degrees);
+    const next = degrees + 360 * Math.round((last - degrees) / 360);
+    hand.dataset.degrees = next;
+    hand.style.transform = `rotate(${next.toFixed(1)}deg)`;
+  }
+}
+
+/* Eigenvalues as points. With degrees counted once, the circle around 1 separates what fades from what grows. */
+function drawPlane(values, chosen, once, reach = {}) {
+  const spread = [...values, 0, 1].map(pair);
+  const right = Math.max(reach.right ?? 0, once ? 2.15 : 2.5, ...spread.map(([x]) => x + 0.3));
+  const left = Math.min(reach.left ?? 0, once ? -0.25 : -0.6, ...spread.map(([x]) => x - 0.3));
+  const high = Math.max(reach.high ?? 0, 1.2, ...spread.map(([, y]) => Math.abs(y) + 0.25));
+  const [unit, wide] = [200 / (right - left), 200];
+  const tall = 2 * high * unit;
+  const place = ([x, y]) => [(x - left) * unit, (high - y) * unit];
+  const [zero, one] = [place([0, 0]), place([1, 0])];
+  const ground = once
+    ? `<circle cx="${one[0]}" cy="${one[1]}" r="${unit}" fill="var(--soft)" stroke="var(--mute)" stroke-width="1"/>
+       <text x="${one[0]}" y="${one[1] + unit * 0.55}" text-anchor="middle">fades</text><text x="${wide - 2}" y="${tall - 4}" text-anchor="end">grows</text>`
+    : `<rect x="${zero[0]}" y="0" width="${wide - zero[0]}" height="${tall}" fill="var(--soft)"/><text x="${wide - 4}" y="${tall - 5}" text-anchor="end">fades</text>`;
+  const axes = `<path d="M0 ${zero[1]}H${wide}" stroke="var(--mute)" stroke-width=".8"/><path d="M${one[0]} ${one[1] - 3}v6M${zero[0]} ${zero[1] - 3}v6" stroke="var(--mute)"/>
+    <text x="${one[0] + 3}" y="${one[1] + 13}">1</text><text x="${zero[0] - 3}" y="${zero[1] + 13}" text-anchor="end">0</text>`;
+  const spots = new Map();
+  values.forEach((value, index) => spots.set(say(value), [...(spots.get(say(value)) ?? []), index]));
+  const dots = [...spots.values()].map((all) => {
+    const [x, y] = place(pair(values[all[0]]));
+    const on = all.includes(chosen);
+    return `<g ${chosen === null ? "" : `role="button" tabindex="0" data-first="${all[0]}" aria-label="Eigenvalue ${say(values[all[0]])}"`}>
+      <circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 7 : 5.5}" fill="${on ? "var(--pick)" : "var(--ink)"}" stroke="var(--pane)" stroke-width="1.5"/>
+      ${all.length > 1 ? `<text x="${x + 8}" y="${y - 7}">×${all.length}</text>` : ""}</g>`;
+  });
+  return `<svg viewBox="0 0 ${wide} ${tall.toFixed(1)}">${ground}${axes}${dots.join("")}</svg>`;
+}
+
+const NEAR = 1e-3;
+const FRACTIONS = { 3: ["⅓", "a third of a turn"], 4: ["¼", "a quarter turn"], 5: ["⅕", "a fifth of a turn"], 6: ["⅙", "a sixth of a turn"], 8: ["⅛", "an eighth of a turn"] };
+
+/* How far one step turns a pattern: [short, long, steps until it is back or nothing]. */
+function turning(step) {
+  const part = (2 * Math.PI) / Math.abs(angle(step));
+  const whole = Math.round(part);
+  if (Math.abs(part - whole) < NEAR && FRACTIONS[whole]) return [`${FRACTIONS[whole][0]} turn`, `gives it ${FRACTIONS[whole][1]}`, whole];
+  const degrees = Math.round((Math.abs(angle(step)) * 180) / Math.PI);
+  return [`turns ${degrees}°`, `turns it by ${degrees}°`, 0];
+}
+
+function heldSignals({ names, signals }, vector) {
+  return names.slice(0, signals).filter((_, place) => size(vector[place]) > NEAR).map((name) => [name, vector[names.indexOf(name)]]);
+}
+
+/* Such as "While A is held at 1 and B at −1". */
+function sayHeld(held) {
+  const signals = held.filter(([name]) => name !== "on").map(([name, value]) => (say(value) === "1" ? name : `${name} at ${say(value)}`));
+  const push = held.length > signals.length ? "the steady push is on" : "";
+  if (!signals.length) return `While only ${push}`;
+  return `While ${signals.join(" and ")} ${signals.length > 1 ? "are" : "is"} held${push && ` and ${push}`}`;
+}
+
+/* [a few words, a sentence or two] for one eigenvector, or for a pattern that fills a gap. */
+function describePattern(polymer, count, one, level) {
+  const vector = one.vectors[level];
+  if (count !== "once") return describeCalm(polymer, count, one, level, vector);
+  const step = stepOf(one.value);
+  const [far, real] = [size(step), Math.abs(step[1]) < NEAR];
+  if (level) {
+    if (far < NEAR) return ["on its way", "This eigenvalue has fewer eigenvectors than it should. This pattern fills the gap: one step turns it into the one before it. It’s a signal on its way through."];
+    if (size(one.value) < NEAR) return ["builds up", "This eigenvalue has fewer eigenvectors than it should. This pattern fills the gap: every step adds the one before it, so it never settles."];
+    return ["swells", "This eigenvalue has fewer eigenvectors than it should. This pattern fills the gap: every step adds more of the one before it, so the swing gets wider."];
+  }
+  if (size(one.value) < NEAR) {
+    const held = heldSignals(polymer, vector);
+    if (!held.length) return ["stays", `Once this pattern is there, it stays for good.${whoWakes(polymer, one)}`];
+    const bends = polymer.kinds.includes("switch");
+    const zero = size(vector[polymer.signals]) < NEAR;
+    const quiet = !zero ? "" : bends ? " The readout would be at 0." : " The readout is at 0, so its answer has died away.";
+    return [`${held.map(([name, value]) => (pair(value)[0] < 0 ? "−" : "") + name).join(", ")} held`, `${sayHeld(held)}, everything ${bends ? "would settle" : "settles"} here.${quiet}`];
+  }
+  if (far < NEAR) return ["gone next step", "One step, and it’s gone. Nobody passes it on."];
+  const lasts = Math.abs(far - 1) < NEAR;
+  const change = lasts ? "It never fades." : far > 1 ? `It also gets ${short(far)} times as large.` : `It also shrinks to ${short(far)} of its size.`;
+  const ending = lasts ? "" : far > 1 ? " and grows" : " and fades";
+  if (real && step[0] > 0) return [far > 1 ? "grows" : "fades", `Every step ${far > 1 ? `makes it ${short(far)} times as large` : `shrinks it to ${short(far)} of its size`}.${whoWakes(polymer, one)}`];
+  if (real) return [`flips${ending}`, `Every step turns it upside down. ${change}${whoWakes(polymer, one)}`];
+  const [few, many, back] = turning(step);
+  return [`${few}${ending}`, `Every step ${many}${lasts && back ? `, so it’s back after ${back}` : ""}. ${change}${whoWakes(polymer, one)}`];
+}
+
+/* Whether a signal reaches the pattern, and whether it can be seen from outside. */
+function whoWakes({ names, signals }, one) {
+  const awake = names.slice(0, signals).filter((_, place) => one.woken.some((row) => size(row[place]) > NEAR));
+  const seen = one.vectors.some((vector) => size(vector[signals]) > NEAR);
+  if (!awake.length) return " No signal wakes it up.";
+  const who = awake.map((name) => (name === "on" ? "the steady push" : name)).join(" and ");
+  const start = ` ${who[0].toUpperCase()}${who.slice(1)} ${awake.length > 1 ? "wake" : "wakes"} it up`;
+  return seen ? `${start}, and the readout takes part.` : `${start}, but the readout takes no part, so it can’t be seen from outside.`;
+}
+
+/* Counted by in- or out-degree, everything either stays or fades. */
+function describeCalm(polymer, count, one, level, vector) {
+  if (level) return ["on its way", "This eigenvalue has fewer eigenvectors than it should. This pattern fills the gap: it fades into the one before it."];
+  if (size(one.value) < NEAR) {
+    if (count === "out") return ["collects", "If every neuron hands out what it has, this is where it all ends up."];
+    const held = heldSignals(polymer, vector);
+    if (!held.length) return ["agrees", "The neurons on this loop agree with each other, and nothing disturbs them."];
+    const whose = held.map(([name]) => (name === "on" ? "the steady push" : name)).join(" and ");
+    return [`share of ${held.map(([name]) => name).join(", ")}`, `If every neuron takes the average of what it hears, this is how much of ${whose} ends up in each.`];
+  }
+  if (Math.abs(pair(one.value)[1]) < NEAR) return ["fades", "It fades. The larger the eigenvalue, the faster."];
+  return ["fades, turning", "It turns while it fades. The first part of the eigenvalue says how fast it fades, and the part with i says how fast it turns."];
+}
+
+const TEX = { trust: true, strict: false, throwOnError: false };
+const toTex = (one) => {
+  const text = say(one).replaceAll("−", "-").replaceAll(" ", "");
+  const real = pair(one)[0];
+  return Math.abs(pair(one)[1]) > 1e-9 || !real ? text : `\\htmlClass{${real < 0 ? "neg" : "pos"}}{${text}}`;
+};
+const column = (vector) => `\\begin{bmatrix}${vector.map(toTex).join("\\\\")}\\end{bmatrix}`;
+const grid = (rows) => `\\begin{bmatrix}${rows.map((row) => row.join("&")).join("\\\\")}\\end{bmatrix}`;
+const labels = (words) => `\\begin{array}{r}${words.map((word) => `\\text{\\footnotesize ${word}}`).join("\\\\")}\\end{array}`;
+
+/* The degrees on the diagonal, minus the wires. */
+function laplacianOf({ wires, signals }, count) {
+  const add = (list) => list.reduce((sum, value) => sum + Math.abs(value), 0);
+  return wires.map((row, place) => {
+    const degree = count === "once" ? Number(place >= signals) : count === "in" ? add(row) : add(wires.map((other) => other[place]));
+    return row.map((value, source) => (source === place ? degree : 0) - value + 0);
+  });
+}
+
+function equation(polymer, count, one, level) {
+  const vector = one.vectors[level];
+  const mark = level ? `_{${level + 1}}` : one.vectors.length > 1 ? "_{1}" : "";
+  const left = `${labels(titles(polymer))}\\;\\underbrace{${grid(laplacianOf(polymer, count))}}_{\\mathbf{L}\\,=\\,\\mathbf{D}-\\mathbf{W}}\\underbrace{${column(vector)}}_{\\mathbf{v}${mark}}`;
+  const value = say(one.value).replaceAll("−", "-");
+  const right = `\\underbrace{\\htmlClass{pick}{${value.includes(" ") ? `(${value})` : value}}}_{\\mu}\\,\\mathbf{v}${mark}`;
+  return `${left}\\;=\\;${right}${level ? `\\;-\\;\\mathbf{v}_{${level}}` : ""}`;
+}
+
+/* Set an equation, and make it a little smaller if it doesn’t fit. */
+function setTex(element, tex) {
+  if (!window.katex) return;
+  element.style.fontSize = "";
+  katex.render(tex, element, TEX);
+  if (element.scrollWidth > element.clientWidth) element.style.fontSize = `${Math.max(0.7, element.clientWidth / element.scrollWidth)}em`;
+}
+for (const element of document.querySelectorAll("[data-tex]")) setTex(element, element.dataset.tex);
+
+const LONG = 22;
+
+/* What one eigenvector, with the patterns that lead to it, adds to the readout `time` steps after a signal came on. */
+function share(polymer, one, signal, time) {
+  const step = stepOf(one.value);
+  let sum = [0, 0];
+  one.vectors.forEach((vector, seen) => one.woken.forEach((row, woken) => {
+    const late = woken - seen;
+    if (late < 0 || late > time) return;
+    const part = times(pair(vector[polymer.signals]), pair(row[signal]));
+    sum = plus(sum, times(part, times([choose(time, late), 0], power(step, time - late))));
+  }));
+  return sum[0];
+}
+
+function drawAnswer(polymer, chosen, signal) {
+  const all = polymer.degrees.once;
+  const one = all[chosen];
+  const moments = [...Array(LONG).keys()];
+  const total = moments.map((time) => all.reduce((sum, some) => sum + share(polymer, some, signal, time), 0));
+  const twice = Math.abs(pair(one.value)[1]) > 1e-6 ? 2 : 1; /* a complex eigenvalue and its mirror image act together */
+  const part = moments.map((time) => twice * share(polymer, one, signal, time));
+  const none = part.every((value) => Math.abs(value) < 1e-3);
+  return [drawTrace(total, part), none];
+}
+
+/* A line for the whole, over an area for a part of it. */
+function drawTrace(total, part) {
+  const [low, high] = [Math.min(0, ...total, ...part), Math.max(0, ...total, ...part)];
+  const span = Math.max(high - low, 0.5);
+  const x = (step) => 4 + (step / total.length) * 232;
+  const y = (value) => 92 - ((value - low) / span) * 78;
+  const stairs = (values) => values.map((value, step) => `${step ? "V" : `M${x(0)} `}${y(value).toFixed(1)}H${x(step + 1).toFixed(1)}`).join("");
+  const top = Math.abs(high) >= Math.abs(low) ? high : low;
+  const area = part.length ? `<path d="${stairs(part)}V${y(0)}H${x(0)}z" fill="var(--pick)" opacity=".75"/>` : "";
+  return `<svg viewBox="0 0 240 98" role="img" aria-label="Largest value ${short(top)}, last value ${short(total.at(-1))}">${area}
+    <path d="M4 ${y(0)}H236" stroke="var(--mute)" stroke-width=".8"/><path d="${stairs(total)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <text x="236" y="10" text-anchor="end">${Math.abs(top) > 9999 ? "over 9999" : short(top)}</text></svg>`;
+}
+
+const element = (id) => document.getElementById(id);
+const ORDER = ["Holders", "Gated holders", "Echoes", "Growers", "Ringers", "Clocks", "Change detectors", "Choosers", "Gates", "Combiners", "Run away"];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const now = { polymer: 0, count: "once", chosen: 0, level: 0, signal: 0, timer: 0 };
+
+const current = () => POLYMERS[now.polymer];
+const found = () => current().degrees[now.count];
+const once = () => now.count === "once";
+
+function fillMenu() {
+  const group = (label, members) => {
+    const box = Object.assign(document.createElement("optgroup"), { label: `${label} (${members.length})` });
+    box.append(...members.map((one) => new Option(one.name, POLYMERS.indexOf(one))));
+    return box;
+  };
+  const alone = POLYMERS.filter((one) => one.monomers.at(-1) === 0);
+  const joined = POLYMERS.filter((one) => one.monomers.at(-1) === 1);
+  element("polymer").append(group("One monomer", alone));
+  for (const family of ORDER) element("polymer").append(group(family, joined.filter((one) => one.family === family)));
+  element("polymer").append(group("Tick only while a signal is held", POLYMERS.filter((one) => one.held)));
+}
+
+/* The pattern after some steps, starting from the chosen one. */
+function patternAt(one, level, time) {
+  const value = pair(one.value);
+  const calmTime = time * 0.4;
+  const fade = Math.exp(-value[0] * calmTime);
+  const whole = once() ? null : [fade * Math.cos(-value[1] * calmTime), fade * Math.sin(-value[1] * calmTime)];
+  let state = one.vectors[0].map(() => [0, 0]);
+  for (let back = 0; back <= level && (back <= time || !once()); back++) {
+    const weight = once()
+      ? times([choose(time, back), 0], power(stepOf(value), time - back))
+      : times([calmTime ** back / [1, 1, 2, 6, 24][back], 0], whole);
+    state = state.map((sum, place) => plus(sum, times(weight, pair(one.vectors[level - back][place]))));
+  }
+  return state;
+}
+
+function stop() {
+  clearInterval(now.timer);
+  now.timer = 0;
+  element("play").textContent = "Run it";
+}
+
+function play() {
+  if (now.timer) {
+    stop();
+    return showPattern();
+  }
+  const one = found()[now.chosen];
+  const gone = once() && size(stepOf(one.value)) < 1e-3;
+  const last = gone ? now.level + 2 : 12;
+  const moments = [...Array(last + 1).keys()].map((time) => patternAt(one, now.level, time));
+  const largest = Math.max(...moments.flat().map(size));
+  let time = 0;
+  const tick = () => fillPattern(element("drawing"), moments[time++ % moments.length], largest);
+  tick();
+  now.timer = setInterval(tick, calm.matches ? 1200 : 620);
+  element("play").textContent = "Stop";
+}
+
+function showPattern() {
+  const one = found()[now.chosen];
+  const vector = one.vectors[now.level];
+  const turns = Math.abs(pair(one.value)[1]) > 1e-6;
+  element("drawing").innerHTML = drawPattern(current(), vector, turns);
+  fillPattern(element("drawing"), vector.map(pair), Math.max(...vector.map(size)));
+}
+
+function showChips() {
+  element("chips").innerHTML = found().flatMap((one, index) => one.vectors.map((_, level) => {
+    const [few] = describePattern(current(), now.count, one, level);
+    const on = index === now.chosen && level === now.level;
+    return `<button type="button" class="${level ? "gap" : ""}" data-chosen="${index}" data-level="${level}" aria-pressed="${on}"><b>${say(one.value)}</b><small>${few}</small></button>`;
+  })).join("");
+  element("chips").querySelector("[aria-pressed=true]").scrollIntoView?.({ block: "nearest", inline: "nearest" });
+}
+
+function showAnswer() {
+  const polymer = current();
+  const bends = polymer.kinds.includes("switch");
+  const possible = once() && !bends;
+  element("answers").hidden = !possible;
+  element("answer").innerHTML = "";
+  if (!possible) {
+    element("answernote").textContent = bends && once()
+      ? "With a switch, the patterns don’t add up to what the polymer does."
+      : "Only degrees that count each neuron once describe what the polymer does, step by step.";
+    return;
+  }
+  const names = polymer.names.slice(0, polymer.signals);
+  element("answers").innerHTML = names.map((name, place) => `<button type="button" data-signal="${place}" aria-pressed="${place === now.signal}">${name}</button>`).join("");
+  const [picture, none] = drawAnswer(polymer, now.chosen, now.signal);
+  element("answer").innerHTML = picture;
+  element("answernote").textContent = none
+    ? "This eigenvector has no part in the answer. The others add up to the line."
+    : "Yellow is this eigenvector’s part. All parts together make the line.";
+}
+
+function show() {
+  stop();
+  const polymer = current();
+  const one = found()[now.chosen];
+  element("polymer").value = now.polymer;
+  element("family").textContent = `${polymer.family}${polymer.held ? ", but ticks while a signal is held" : ""}`;
+  showPattern();
+  showChips();
+  element("meaning").textContent = describePattern(polymer, now.count, one, now.level)[1];
+  element("bends").hidden = !polymer.kinds.includes("switch");
+  setTex(element("equation"), equation(polymer, now.count, one, now.level));
+  element("plane").innerHTML = drawPlane(found().flatMap((some) => some.vectors.map(() => some.value)), found().slice(0, now.chosen).reduce((sum, some) => sum + some.vectors.length, 0), once());
+  showAnswer();
+}
+
+/* Start with the pattern that says the most: one that stays by itself, or else one that lasts, turns or grows. */
+function startWith(index) {
+  Object.assign(now, { polymer: index, chosen: 0, level: 0, signal: 0 });
+  const { signals } = current();
+  const tests = [
+    (one) => size(one.value) < 1e-3 && one.vectors[0].slice(0, signals).every((value) => size(value) < 1e-3),
+    (one) => size(one.value) > 1e-3 && size(stepOf(one.value)) > 1e-3,
+  ];
+  const telling = once() ? tests.map((test) => found().findIndex(test)).find((place) => place >= 0) : 0;
+  now.chosen = telling ?? 0;
+  show();
+}
+
+function showByName(name) {
+  startWith(POLYMERS.findIndex((one) => one.name === name));
+  element("explorer").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+}
+
+element("polymer").addEventListener("change", (event) => startWith(Number(event.target.value)));
+for (const [id, by] of [["before", -1], ["after", 1]]) {
+  element(id).addEventListener("click", () => {
+    const options = [...element("polymer").options];
+    const next = (element("polymer").selectedIndex + by + options.length) % options.length;
+    startWith(Number(options[next].value));
+    element("polymer").selectedIndex = next;
+  });
+}
+for (const radio of document.querySelectorAll("[name=count]")) {
+  radio.addEventListener("change", () => {
+    now.count = radio.value;
+    startWith(now.polymer);
+  });
+}
+element("chips").addEventListener("click", (event) => {
+  const chip = event.target.closest("button");
+  if (!chip) return;
+  Object.assign(now, { chosen: Number(chip.dataset.chosen), level: Number(chip.dataset.level) });
+  show();
+});
+const pickPoint = (event) => {
+  const point = event.target.closest("[data-first]");
+  if (!point || (event.type === "keydown" && !["Enter", " "].includes(event.key))) return;
+  event.preventDefault();
+  const places = found().flatMap((one, index) => one.vectors.map((_, level) => [index, level]));
+  [now.chosen, now.level] = places[point.dataset.first];
+  show();
+};
+element("plane").addEventListener("click", pickPoint);
+element("plane").addEventListener("keydown", pickPoint);
+element("answers").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  now.signal = Number(button.dataset.signal);
+  showAnswer();
+});
+element("play").addEventListener("click", play);
+for (const button of document.querySelectorAll("[data-show]")) button.addEventListener("click", () => showByName(button.dataset.show));
+
+fillMenu();
+startWith(POLYMERS.findIndex((one) => one.name === "mixer(A, mixer(B, −↩mixer))"));
+
+const LOOPS = {
+  keeper: { neurons: 1, sign: 1, balanced: "a holder" },
+  echo: { neurons: 2, sign: 1, balanced: "an echo" },
+  ring: { neurons: 2, sign: -1, balanced: "a ringer" },
+  three: { neurons: 3, sign: -1, balanced: "a ringer" },
+};
+
+function showDial() {
+  const { neurons, sign, balanced } = LOOPS[element("loop").value];
+  const around = Number(element("gain").value);
+  const far = around ** (1 / neurons);
+  const values = [...Array(neurons).keys()].map((k) => {
+    const turn = (2 * Math.PI * k + (sign < 0 ? Math.PI : 0)) / neurons;
+    return [1 - far * Math.cos(turn), -far * Math.sin(turn)];
+  });
+  element("dialplane").innerHTML = drawPlane(values, null, true, { right: 2.6, left: -0.6, high: 1.45 });
+  const tap = [...Array(LONG).keys()].map((time) => (time % neurons ? 0 : (sign * around) ** (time / neurons)));
+  element("dialtrace").innerHTML = drawTrace(tap, []);
+  const ending = around < 1 ? "so a tap fades away" : around > 1 ? "so a tap grows without end" : `so a tap lasts: this is ${balanced}`;
+  element("dialsays").textContent = `The product around the loop is ${short(sign * around)}. One step multiplies each pattern by ${short(far)} in size, ${ending}.`;
+}
+for (const id of ["loop", "gain"]) element(id).addEventListener("input", showDial);
+showDial();
+
+}
+</script>
+</body>
+</html>
