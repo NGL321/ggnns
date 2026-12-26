@@ -1,6 +1,6 @@
 """python -m research.hiding.write_sharing: let more and more parts share the same neurons, and look for them.
 
-Takes about ten minutes.
+Takes about a quarter of an hour.
 """
 
 from multiprocessing import Pool

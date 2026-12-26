@@ -1,6 +1,6 @@
 """python -m research.hiding.write_cable: let many neurons talk through thinner and thinner cables.
 
-Takes about two minutes.
+Takes about half a minute.
 """
 
 from multiprocessing import Pool

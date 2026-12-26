@@ -1,6 +1,6 @@
 """python -m research.hiding.write_repetition: roll parts out into layers, and try to fold them again.
 
-Takes about ten minutes.
+Takes about a quarter of an hour.
 """
 
 from multiprocessing import Pool

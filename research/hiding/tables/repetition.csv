@@ -1,0 +1,505 @@
+kind,layers,copies,clutter,parts,works,found,proven,works but not found,shared
+holds amounts,all the same,2,0.70711,60,0,0,0,0,0.993
+holds amounts,all the same,2,0.5,60,0,0,0,0,0.972
+holds amounts,all the same,2,0.35355,60,0,0,0,0,0.977
+holds amounts,all the same,2,0.25,60,1,4,1,1,0.988
+holds amounts,all the same,2,0.17678,60,2,14,5,0,0.982
+holds amounts,all the same,2,0.125,60,3,14,5,2,0.986
+holds amounts,all the same,2,0.08839,60,6,15,7,4,0.99
+holds amounts,all the same,2,0.0625,60,20,19,18,11,0.996
+holds amounts,all the same,2,0.04419,60,31,14,29,22,0.997
+holds amounts,all the same,2,0.03125,60,37,13,37,27,0.995
+holds amounts,all the same,2,0.0221,60,43,15,45,30,0.998
+holds amounts,all the same,2,0.01562,60,48,14,48,34,0.998
+holds amounts,all the same,2,0.01105,60,49,14,49,35,1.0
+holds amounts,all the same,2,0.00781,60,49,17,49,32,0.999
+holds amounts,all different,2,0.70711,60,,,0,,0.961
+holds amounts,all different,2,0.5,60,,,0,,0.975
+holds amounts,all different,2,0.35355,60,,,0,,0.974
+holds amounts,all different,2,0.25,60,,,0,,0.959
+holds amounts,all different,2,0.17678,60,,,1,,0.952
+holds amounts,all different,2,0.125,60,,,1,,0.949
+holds amounts,all different,2,0.08839,60,,,2,,0.927
+holds amounts,all different,2,0.0625,60,,,7,,0.927
+holds amounts,all different,2,0.04419,60,,,13,,0.918
+holds amounts,all different,2,0.03125,60,,,14,,0.914
+holds amounts,all different,2,0.0221,60,,,15,,0.908
+holds amounts,all different,2,0.01562,60,,,17,,0.904
+holds amounts,all different,2,0.01105,60,,,16,,0.901
+holds amounts,all different,2,0.00781,60,,,17,,0.9
+passes amounts on,all the same,2,0.70711,60,0,0,0,0,0.968
+passes amounts on,all the same,2,0.5,60,0,0,0,0,0.962
+passes amounts on,all the same,2,0.35355,60,0,0,0,0,0.975
+passes amounts on,all the same,2,0.25,60,1,11,2,1,0.975
+passes amounts on,all the same,2,0.17678,60,4,46,6,0,0.984
+passes amounts on,all the same,2,0.125,60,5,46,14,1,0.99
+passes amounts on,all the same,2,0.08839,60,15,45,16,3,0.991
+passes amounts on,all the same,2,0.0625,60,21,48,26,4,0.996
+passes amounts on,all the same,2,0.04419,60,42,45,45,8,0.999
+passes amounts on,all the same,2,0.03125,60,47,45,46,10,0.998
+passes amounts on,all the same,2,0.0221,60,49,47,51,8,0.998
+passes amounts on,all the same,2,0.01562,60,54,47,55,10,0.999
+passes amounts on,all the same,2,0.01105,60,55,48,55,9,0.999
+passes amounts on,all the same,2,0.00781,60,55,45,55,13,0.999
+passes amounts on,all different,2,0.70711,60,,,0,,0.969
+passes amounts on,all different,2,0.5,60,,,0,,0.969
+passes amounts on,all different,2,0.35355,60,,,0,,0.958
+passes amounts on,all different,2,0.25,60,,,0,,0.953
+passes amounts on,all different,2,0.17678,60,,,2,,0.922
+passes amounts on,all different,2,0.125,60,,,4,,0.905
+passes amounts on,all different,2,0.08839,60,,,3,,0.868
+passes amounts on,all different,2,0.0625,60,,,8,,0.846
+passes amounts on,all different,2,0.04419,60,,,7,,0.832
+passes amounts on,all different,2,0.03125,60,,,10,,0.814
+passes amounts on,all different,2,0.0221,60,,,10,,0.807
+passes amounts on,all different,2,0.01562,60,,,12,,0.803
+passes amounts on,all different,2,0.01105,60,,,11,,0.799
+passes amounts on,all different,2,0.00781,60,,,11,,0.799
+on/off,all the same,2,0.70711,60,12,0,15,12,0.975
+on/off,all the same,2,0.5,60,16,0,15,16,0.973
+on/off,all the same,2,0.35355,60,19,0,23,19,0.98
+on/off,all the same,2,0.25,60,36,6,36,32,0.975
+on/off,all the same,2,0.17678,60,51,29,52,23,0.977
+on/off,all the same,2,0.125,60,58,32,58,27,0.977
+on/off,all the same,2,0.08839,60,60,31,60,29,0.989
+on/off,all the same,2,0.0625,60,60,27,60,33,1.001
+on/off,all the same,2,0.04419,60,60,29,60,31,1.0
+on/off,all the same,2,0.03125,60,60,30,60,30,0.999
+on/off,all the same,2,0.0221,60,60,28,60,32,0.998
+on/off,all the same,2,0.01562,60,60,29,60,31,0.998
+on/off,all the same,2,0.01105,60,60,30,60,30,1.0
+on/off,all the same,2,0.00781,60,60,32,60,28,1.0
+on/off,all different,2,0.70711,60,,,23,,0.974
+on/off,all different,2,0.5,60,,,19,,0.971
+on/off,all different,2,0.35355,60,,,17,,0.971
+on/off,all different,2,0.25,60,,,21,,0.958
+on/off,all different,2,0.17678,60,,,41,,0.939
+on/off,all different,2,0.125,60,,,50,,0.945
+on/off,all different,2,0.08839,60,,,50,,0.932
+on/off,all different,2,0.0625,60,,,53,,0.915
+on/off,all different,2,0.04419,60,,,49,,0.911
+on/off,all different,2,0.03125,60,,,52,,0.899
+on/off,all different,2,0.0221,60,,,51,,0.895
+on/off,all different,2,0.01562,60,,,52,,0.894
+on/off,all different,2,0.01105,60,,,48,,0.892
+on/off,all different,2,0.00781,60,,,46,,0.891
+holds amounts,all the same,4,0.70711,60,0,0,0,0,0.427
+holds amounts,all the same,4,0.5,60,0,0,0,0,0.43
+holds amounts,all the same,4,0.35355,60,0,0,0,0,0.442
+holds amounts,all the same,4,0.25,60,0,5,0,0,0.472
+holds amounts,all the same,4,0.17678,60,0,16,0,0,0.531
+holds amounts,all the same,4,0.125,60,1,23,1,1,0.621
+holds amounts,all the same,4,0.08839,60,2,31,2,2,0.715
+holds amounts,all the same,4,0.0625,60,11,34,9,3,0.781
+holds amounts,all the same,4,0.04419,60,17,37,11,9,0.812
+holds amounts,all the same,4,0.03125,60,30,39,21,12,0.855
+holds amounts,all the same,4,0.0221,60,45,37,28,20,0.843
+holds amounts,all the same,4,0.01562,60,47,33,24,22,0.845
+holds amounts,all the same,4,0.01105,60,57,38,36,20,0.861
+holds amounts,all the same,4,0.00781,60,59,36,36,23,0.853
+holds amounts,all different,4,0.70711,60,,,0,,0.423
+holds amounts,all different,4,0.5,60,,,0,,0.43
+holds amounts,all different,4,0.35355,60,,,0,,0.427
+holds amounts,all different,4,0.25,60,,,0,,0.436
+holds amounts,all different,4,0.17678,60,,,0,,0.441
+holds amounts,all different,4,0.125,60,,,0,,0.451
+holds amounts,all different,4,0.08839,60,,,0,,0.461
+holds amounts,all different,4,0.0625,60,,,0,,0.471
+holds amounts,all different,4,0.04419,60,,,0,,0.47
+holds amounts,all different,4,0.03125,60,,,0,,0.455
+holds amounts,all different,4,0.0221,60,,,0,,0.459
+holds amounts,all different,4,0.01562,60,,,0,,0.446
+holds amounts,all different,4,0.01105,60,,,0,,0.448
+holds amounts,all different,4,0.00781,60,,,0,,0.443
+passes amounts on,all the same,4,0.70711,60,0,0,0,0,0.428
+passes amounts on,all the same,4,0.5,60,0,0,0,0,0.435
+passes amounts on,all the same,4,0.35355,60,0,6,0,0,0.454
+passes amounts on,all the same,4,0.25,60,0,28,0,0,0.507
+passes amounts on,all the same,4,0.17678,60,1,41,1,0,0.581
+passes amounts on,all the same,4,0.125,60,1,53,1,0,0.687
+passes amounts on,all the same,4,0.08839,60,6,59,5,0,0.802
+passes amounts on,all the same,4,0.0625,60,9,58,12,0,0.878
+passes amounts on,all the same,4,0.04419,60,17,59,26,0,0.933
+passes amounts on,all the same,4,0.03125,60,36,59,35,0,0.961
+passes amounts on,all the same,4,0.0221,60,43,59,42,1,0.975
+passes amounts on,all the same,4,0.01562,60,57,58,56,2,0.98
+passes amounts on,all the same,4,0.01105,60,60,57,56,3,0.984
+passes amounts on,all the same,4,0.00781,60,60,58,58,2,0.988
+passes amounts on,all different,4,0.70711,60,,,0,,0.425
+passes amounts on,all different,4,0.5,60,,,0,,0.428
+passes amounts on,all different,4,0.35355,60,,,0,,0.432
+passes amounts on,all different,4,0.25,60,,,0,,0.444
+passes amounts on,all different,4,0.17678,60,,,0,,0.457
+passes amounts on,all different,4,0.125,60,,,0,,0.469
+passes amounts on,all different,4,0.08839,60,,,0,,0.488
+passes amounts on,all different,4,0.0625,60,,,0,,0.494
+passes amounts on,all different,4,0.04419,60,,,0,,0.496
+passes amounts on,all different,4,0.03125,60,,,0,,0.491
+passes amounts on,all different,4,0.0221,60,,,0,,0.49
+passes amounts on,all different,4,0.01562,60,,,0,,0.488
+passes amounts on,all different,4,0.01105,60,,,0,,0.48
+passes amounts on,all different,4,0.00781,60,,,0,,0.473
+on/off,all the same,4,0.70711,60,0,0,19,0,0.424
+on/off,all the same,4,0.5,60,0,0,6,0,0.432
+on/off,all the same,4,0.35355,60,1,4,10,1,0.448
+on/off,all the same,4,0.25,60,3,13,3,2,0.486
+on/off,all the same,4,0.17678,60,23,29,10,14,0.556
+on/off,all the same,4,0.125,60,41,45,35,6,0.676
+on/off,all the same,4,0.08839,60,57,54,51,6,0.789
+on/off,all the same,4,0.0625,60,60,50,48,10,0.852
+on/off,all the same,4,0.04419,60,60,54,55,6,0.914
+on/off,all the same,4,0.03125,60,60,53,54,7,0.93
+on/off,all the same,4,0.0221,60,60,56,55,4,0.957
+on/off,all the same,4,0.01562,60,60,54,55,6,0.956
+on/off,all the same,4,0.01105,60,60,56,56,4,0.973
+on/off,all the same,4,0.00781,60,60,53,54,7,0.953
+on/off,all different,4,0.70711,60,,,10,,0.428
+on/off,all different,4,0.5,60,,,9,,0.425
+on/off,all different,4,0.35355,60,,,9,,0.433
+on/off,all different,4,0.25,60,,,6,,0.443
+on/off,all different,4,0.17678,60,,,7,,0.452
+on/off,all different,4,0.125,60,,,14,,0.476
+on/off,all different,4,0.08839,60,,,20,,0.488
+on/off,all different,4,0.0625,60,,,21,,0.495
+on/off,all different,4,0.04419,60,,,15,,0.498
+on/off,all different,4,0.03125,60,,,20,,0.49
+on/off,all different,4,0.0221,60,,,21,,0.493
+on/off,all different,4,0.01562,60,,,21,,0.487
+on/off,all different,4,0.01105,60,,,22,,0.492
+on/off,all different,4,0.00781,60,,,20,,0.477
+holds amounts,all the same,8,0.70711,60,0,0,0,0,0.28
+holds amounts,all the same,8,0.5,60,0,0,0,0,0.287
+holds amounts,all the same,8,0.35355,60,0,5,0,0,0.308
+holds amounts,all the same,8,0.25,60,0,29,0,0,0.378
+holds amounts,all the same,8,0.17678,60,1,46,0,0,0.502
+holds amounts,all the same,8,0.125,60,1,49,2,0,0.626
+holds amounts,all the same,8,0.08839,60,3,56,3,0,0.769
+holds amounts,all the same,8,0.0625,60,9,58,9,0,0.864
+holds amounts,all the same,8,0.04419,60,14,56,12,0,0.919
+holds amounts,all the same,8,0.03125,60,22,56,17,2,0.946
+holds amounts,all the same,8,0.0221,60,39,59,42,1,0.982
+holds amounts,all the same,8,0.01562,60,50,59,49,1,0.99
+holds amounts,all the same,8,0.01105,60,53,59,51,1,0.993
+holds amounts,all the same,8,0.00781,60,60,59,59,1,0.991
+holds amounts,all different,8,0.70711,60,,,0,,0.279
+holds amounts,all different,8,0.5,60,,,0,,0.285
+holds amounts,all different,8,0.35355,60,,,0,,0.288
+holds amounts,all different,8,0.25,60,,,0,,0.294
+holds amounts,all different,8,0.17678,60,,,0,,0.311
+holds amounts,all different,8,0.125,60,,,0,,0.328
+holds amounts,all different,8,0.08839,60,,,0,,0.342
+holds amounts,all different,8,0.0625,60,,,0,,0.353
+holds amounts,all different,8,0.04419,60,,,0,,0.35
+holds amounts,all different,8,0.03125,60,,,0,,0.343
+holds amounts,all different,8,0.0221,60,,,0,,0.345
+holds amounts,all different,8,0.01562,60,,,0,,0.336
+holds amounts,all different,8,0.01105,60,,,0,,0.332
+holds amounts,all different,8,0.00781,60,,,0,,0.331
+passes amounts on,all the same,8,0.70711,60,0,0,0,0,0.284
+passes amounts on,all the same,8,0.5,60,0,2,0,0,0.29
+passes amounts on,all the same,8,0.35355,60,0,14,0,0,0.317
+passes amounts on,all the same,8,0.25,60,0,45,0,0,0.386
+passes amounts on,all the same,8,0.17678,60,0,56,0,0,0.5
+passes amounts on,all the same,8,0.125,60,0,57,0,0,0.624
+passes amounts on,all the same,8,0.08839,60,3,59,2,0,0.755
+passes amounts on,all the same,8,0.0625,60,11,59,10,1,0.847
+passes amounts on,all the same,8,0.04419,60,22,59,21,1,0.914
+passes amounts on,all the same,8,0.03125,60,32,60,35,0,0.956
+passes amounts on,all the same,8,0.0221,60,49,60,47,0,0.976
+passes amounts on,all the same,8,0.01562,60,55,59,54,1,0.98
+passes amounts on,all the same,8,0.01105,60,59,59,57,1,0.986
+passes amounts on,all the same,8,0.00781,60,60,59,59,1,0.993
+passes amounts on,all different,8,0.70711,60,,,0,,0.282
+passes amounts on,all different,8,0.5,60,,,0,,0.286
+passes amounts on,all different,8,0.35355,60,,,0,,0.291
+passes amounts on,all different,8,0.25,60,,,0,,0.302
+passes amounts on,all different,8,0.17678,60,,,0,,0.317
+passes amounts on,all different,8,0.125,60,,,0,,0.337
+passes amounts on,all different,8,0.08839,60,,,0,,0.356
+passes amounts on,all different,8,0.0625,60,,,0,,0.366
+passes amounts on,all different,8,0.04419,60,,,0,,0.364
+passes amounts on,all different,8,0.03125,60,,,0,,0.362
+passes amounts on,all different,8,0.0221,60,,,0,,0.365
+passes amounts on,all different,8,0.01562,60,,,0,,0.356
+passes amounts on,all different,8,0.01105,60,,,0,,0.35
+passes amounts on,all different,8,0.00781,60,,,0,,0.353
+on/off,all the same,8,0.70711,60,0,0,4,0,0.284
+on/off,all the same,8,0.5,60,0,1,5,0,0.289
+on/off,all the same,8,0.35355,60,0,5,4,0,0.314
+on/off,all the same,8,0.25,60,0,49,0,0,0.4
+on/off,all the same,8,0.17678,60,3,59,3,0,0.524
+on/off,all the same,8,0.125,60,31,59,31,0,0.654
+on/off,all the same,8,0.08839,60,56,57,55,3,0.769
+on/off,all the same,8,0.0625,60,60,60,60,0,0.866
+on/off,all the same,8,0.04419,60,60,58,59,2,0.922
+on/off,all the same,8,0.03125,60,60,59,60,1,0.962
+on/off,all the same,8,0.0221,60,60,60,60,0,0.98
+on/off,all the same,8,0.01562,60,60,60,60,0,0.99
+on/off,all the same,8,0.01105,60,60,59,60,1,0.995
+on/off,all the same,8,0.00781,60,60,59,60,1,0.997
+on/off,all different,8,0.70711,60,,,11,,0.281
+on/off,all different,8,0.5,60,,,5,,0.287
+on/off,all different,8,0.35355,60,,,2,,0.29
+on/off,all different,8,0.25,60,,,2,,0.302
+on/off,all different,8,0.17678,60,,,3,,0.327
+on/off,all different,8,0.125,60,,,8,,0.354
+on/off,all different,8,0.08839,60,,,7,,0.371
+on/off,all different,8,0.0625,60,,,5,,0.386
+on/off,all different,8,0.04419,60,,,7,,0.392
+on/off,all different,8,0.03125,60,,,5,,0.388
+on/off,all different,8,0.0221,60,,,6,,0.388
+on/off,all different,8,0.01562,60,,,5,,0.383
+on/off,all different,8,0.01105,60,,,6,,0.382
+on/off,all different,8,0.00781,60,,,6,,0.387
+holds amounts,all the same,16,0.70711,60,0,0,0,0,0.229
+holds amounts,all the same,16,0.5,60,0,0,0,0,0.233
+holds amounts,all the same,16,0.35355,60,0,19,0,0,0.262
+holds amounts,all the same,16,0.25,60,0,50,0,0,0.368
+holds amounts,all the same,16,0.17678,60,0,58,1,0,0.498
+holds amounts,all the same,16,0.125,60,2,59,0,0,0.638
+holds amounts,all the same,16,0.08839,60,1,58,1,0,0.767
+holds amounts,all the same,16,0.0625,60,3,59,3,0,0.864
+holds amounts,all the same,16,0.04419,60,7,58,9,0,0.926
+holds amounts,all the same,16,0.03125,60,18,59,21,0,0.961
+holds amounts,all the same,16,0.0221,60,26,59,28,1,0.98
+holds amounts,all the same,16,0.01562,60,39,59,41,0,0.99
+holds amounts,all the same,16,0.01105,60,48,59,50,0,0.995
+holds amounts,all the same,16,0.00781,60,58,58,57,2,0.997
+holds amounts,all different,16,0.70711,60,,,0,,0.226
+holds amounts,all different,16,0.5,60,,,0,,0.227
+holds amounts,all different,16,0.35355,60,,,0,,0.23
+holds amounts,all different,16,0.25,60,,,0,,0.239
+holds amounts,all different,16,0.17678,60,,,0,,0.255
+holds amounts,all different,16,0.125,60,,,0,,0.271
+holds amounts,all different,16,0.08839,60,,,0,,0.283
+holds amounts,all different,16,0.0625,60,,,0,,0.291
+holds amounts,all different,16,0.04419,60,,,0,,0.293
+holds amounts,all different,16,0.03125,60,,,0,,0.298
+holds amounts,all different,16,0.0221,60,,,0,,0.294
+holds amounts,all different,16,0.01562,60,,,0,,0.294
+holds amounts,all different,16,0.01105,60,,,0,,0.29
+holds amounts,all different,16,0.00781,60,,,1,,0.286
+passes amounts on,all the same,16,0.70711,60,0,0,0,0,0.229
+passes amounts on,all the same,16,0.5,60,0,2,0,0,0.238
+passes amounts on,all the same,16,0.35355,60,0,25,0,0,0.27
+passes amounts on,all the same,16,0.25,60,0,55,0,0,0.358
+passes amounts on,all the same,16,0.17678,60,0,60,0,0,0.477
+passes amounts on,all the same,16,0.125,60,0,60,0,0,0.614
+passes amounts on,all the same,16,0.08839,60,4,60,4,0,0.748
+passes amounts on,all the same,16,0.0625,60,13,60,9,0,0.85
+passes amounts on,all the same,16,0.04419,60,20,60,18,0,0.916
+passes amounts on,all the same,16,0.03125,60,33,59,35,0,0.952
+passes amounts on,all the same,16,0.0221,60,47,60,49,0,0.977
+passes amounts on,all the same,16,0.01562,60,57,60,58,0,0.989
+passes amounts on,all the same,16,0.01105,60,58,60,59,0,0.994
+passes amounts on,all the same,16,0.00781,60,58,60,58,0,0.997
+passes amounts on,all different,16,0.70711,60,,,0,,0.226
+passes amounts on,all different,16,0.5,60,,,0,,0.228
+passes amounts on,all different,16,0.35355,60,,,0,,0.236
+passes amounts on,all different,16,0.25,60,,,0,,0.244
+passes amounts on,all different,16,0.17678,60,,,0,,0.26
+passes amounts on,all different,16,0.125,60,,,0,,0.277
+passes amounts on,all different,16,0.08839,60,,,0,,0.292
+passes amounts on,all different,16,0.0625,60,,,0,,0.301
+passes amounts on,all different,16,0.04419,60,,,0,,0.302
+passes amounts on,all different,16,0.03125,60,,,0,,0.301
+passes amounts on,all different,16,0.0221,60,,,0,,0.301
+passes amounts on,all different,16,0.01562,60,,,0,,0.298
+passes amounts on,all different,16,0.01105,60,,,0,,0.293
+passes amounts on,all different,16,0.00781,60,,,0,,0.294
+on/off,all the same,16,0.70711,60,0,0,8,0,0.228
+on/off,all the same,16,0.5,60,1,1,2,1,0.235
+on/off,all the same,16,0.35355,60,0,18,1,0,0.266
+on/off,all the same,16,0.25,60,0,55,0,0,0.363
+on/off,all the same,16,0.17678,60,3,59,3,0,0.488
+on/off,all the same,16,0.125,60,31,60,31,0,0.628
+on/off,all the same,16,0.08839,60,57,60,57,0,0.758
+on/off,all the same,16,0.0625,60,60,60,60,0,0.857
+on/off,all the same,16,0.04419,60,60,59,60,1,0.922
+on/off,all the same,16,0.03125,60,60,60,60,0,0.959
+on/off,all the same,16,0.0221,60,60,60,60,0,0.978
+on/off,all the same,16,0.01562,60,60,60,60,0,0.989
+on/off,all the same,16,0.01105,60,60,60,60,0,0.995
+on/off,all the same,16,0.00781,60,60,60,60,0,0.997
+on/off,all different,16,0.70711,60,,,6,,0.227
+on/off,all different,16,0.5,60,,,10,,0.23
+on/off,all different,16,0.35355,60,,,4,,0.235
+on/off,all different,16,0.25,60,,,3,,0.249
+on/off,all different,16,0.17678,60,,,3,,0.269
+on/off,all different,16,0.125,60,,,9,,0.296
+on/off,all different,16,0.08839,60,,,11,,0.318
+on/off,all different,16,0.0625,60,,,10,,0.332
+on/off,all different,16,0.04419,60,,,7,,0.338
+on/off,all different,16,0.03125,60,,,7,,0.34
+on/off,all different,16,0.0221,60,,,8,,0.339
+on/off,all different,16,0.01562,60,,,8,,0.337
+on/off,all different,16,0.01105,60,,,6,,0.337
+on/off,all different,16,0.00781,60,,,4,,0.337
+holds amounts,all the same,32,0.70711,60,0,0,0,0,0.195
+holds amounts,all the same,32,0.5,60,0,0,0,0,0.202
+holds amounts,all the same,32,0.35355,60,0,16,0,0,0.235
+holds amounts,all the same,32,0.25,60,0,52,0,0,0.346
+holds amounts,all the same,32,0.17678,60,0,57,0,0,0.486
+holds amounts,all the same,32,0.125,60,1,60,2,0,0.632
+holds amounts,all the same,32,0.08839,60,0,57,2,0,0.765
+holds amounts,all the same,32,0.0625,60,4,59,2,0,0.861
+holds amounts,all the same,32,0.04419,60,3,58,4,0,0.922
+holds amounts,all the same,32,0.03125,60,8,57,8,0,0.96
+holds amounts,all the same,32,0.0221,60,9,59,8,0,0.98
+holds amounts,all the same,32,0.01562,60,14,57,17,2,0.986
+holds amounts,all the same,32,0.01105,60,32,57,34,2,0.991
+holds amounts,all the same,32,0.00781,60,50,58,50,1,0.994
+holds amounts,all different,32,0.70711,60,,,0,,0.193
+holds amounts,all different,32,0.5,60,,,0,,0.196
+holds amounts,all different,32,0.35355,60,,,0,,0.199
+holds amounts,all different,32,0.25,60,,,0,,0.208
+holds amounts,all different,32,0.17678,60,,,0,,0.224
+holds amounts,all different,32,0.125,60,,,0,,0.245
+holds amounts,all different,32,0.08839,60,,,0,,0.264
+holds amounts,all different,32,0.0625,60,,,0,,0.274
+holds amounts,all different,32,0.04419,60,,,0,,0.281
+holds amounts,all different,32,0.03125,60,,,0,,0.282
+holds amounts,all different,32,0.0221,60,,,0,,0.282
+holds amounts,all different,32,0.01562,60,,,0,,0.283
+holds amounts,all different,32,0.01105,60,,,0,,0.282
+holds amounts,all different,32,0.00781,60,,,0,,0.281
+passes amounts on,all the same,32,0.70711,60,0,0,0,0,0.197
+passes amounts on,all the same,32,0.5,60,0,0,0,0,0.206
+passes amounts on,all the same,32,0.35355,60,0,39,0,0,0.244
+passes amounts on,all the same,32,0.25,60,0,59,0,0,0.333
+passes amounts on,all the same,32,0.17678,60,0,60,0,0,0.455
+passes amounts on,all the same,32,0.125,60,1,60,1,0,0.596
+passes amounts on,all the same,32,0.08839,60,3,60,4,0,0.733
+passes amounts on,all the same,32,0.0625,60,9,60,8,0,0.841
+passes amounts on,all the same,32,0.04419,60,18,60,19,0,0.912
+passes amounts on,all the same,32,0.03125,60,36,60,35,0,0.954
+passes amounts on,all the same,32,0.0221,60,47,60,43,0,0.976
+passes amounts on,all the same,32,0.01562,60,56,60,57,0,0.988
+passes amounts on,all the same,32,0.01105,60,59,60,59,0,0.994
+passes amounts on,all the same,32,0.00781,60,59,60,59,0,0.997
+passes amounts on,all different,32,0.70711,60,,,0,,0.195
+passes amounts on,all different,32,0.5,60,,,0,,0.198
+passes amounts on,all different,32,0.35355,60,,,0,,0.203
+passes amounts on,all different,32,0.25,60,,,0,,0.213
+passes amounts on,all different,32,0.17678,60,,,0,,0.23
+passes amounts on,all different,32,0.125,60,,,0,,0.249
+passes amounts on,all different,32,0.08839,60,,,0,,0.266
+passes amounts on,all different,32,0.0625,60,,,0,,0.275
+passes amounts on,all different,32,0.04419,60,,,0,,0.279
+passes amounts on,all different,32,0.03125,60,,,0,,0.278
+passes amounts on,all different,32,0.0221,60,,,0,,0.275
+passes amounts on,all different,32,0.01562,60,,,0,,0.275
+passes amounts on,all different,32,0.01105,60,,,0,,0.274
+passes amounts on,all different,32,0.00781,60,,,0,,0.272
+on/off,all the same,32,0.70711,60,2,0,9,2,0.195
+on/off,all the same,32,0.5,60,0,3,3,0,0.204
+on/off,all the same,32,0.35355,60,0,33,1,0,0.245
+on/off,all the same,32,0.25,60,0,58,0,0,0.341
+on/off,all the same,32,0.17678,60,7,60,7,0,0.463
+on/off,all the same,32,0.125,60,27,59,27,0,0.605
+on/off,all the same,32,0.08839,60,54,60,54,0,0.74
+on/off,all the same,32,0.0625,60,60,60,60,0,0.846
+on/off,all the same,32,0.04419,60,60,60,60,0,0.916
+on/off,all the same,32,0.03125,60,60,60,60,0,0.955
+on/off,all the same,32,0.0221,60,60,59,60,1,0.977
+on/off,all the same,32,0.01562,60,60,60,60,0,0.988
+on/off,all the same,32,0.01105,60,60,60,60,0,0.994
+on/off,all the same,32,0.00781,60,60,60,60,0,0.997
+on/off,all different,32,0.70711,60,,,10,,0.194
+on/off,all different,32,0.5,60,,,4,,0.198
+on/off,all different,32,0.35355,60,,,5,,0.204
+on/off,all different,32,0.25,60,,,1,,0.218
+on/off,all different,32,0.17678,60,,,4,,0.24
+on/off,all different,32,0.125,60,,,9,,0.268
+on/off,all different,32,0.08839,60,,,10,,0.29
+on/off,all different,32,0.0625,60,,,8,,0.304
+on/off,all different,32,0.04419,60,,,7,,0.312
+on/off,all different,32,0.03125,60,,,8,,0.315
+on/off,all different,32,0.0221,60,,,6,,0.314
+on/off,all different,32,0.01562,60,,,2,,0.315
+on/off,all different,32,0.01105,60,,,7,,0.314
+on/off,all different,32,0.00781,60,,,7,,0.312
+holds amounts,all the same,64,0.70711,60,0,0,0,0,0.176
+holds amounts,all the same,64,0.5,60,0,0,0,0,0.183
+holds amounts,all the same,64,0.35355,60,0,30,0,0,0.226
+holds amounts,all the same,64,0.25,60,0,56,0,0,0.331
+holds amounts,all the same,64,0.17678,60,0,58,0,0,0.465
+holds amounts,all the same,64,0.125,60,0,58,0,0,0.612
+holds amounts,all the same,64,0.08839,60,2,58,2,0,0.749
+holds amounts,all the same,64,0.0625,60,2,59,2,0,0.851
+holds amounts,all the same,64,0.04419,60,5,56,4,0,0.916
+holds amounts,all the same,64,0.03125,60,6,59,9,0,0.953
+holds amounts,all the same,64,0.0221,60,12,58,14,0,0.973
+holds amounts,all the same,64,0.01562,60,8,58,11,0,0.978
+holds amounts,all the same,64,0.01105,60,27,58,27,1,0.989
+holds amounts,all the same,64,0.00781,60,38,58,40,2,0.992
+holds amounts,all different,64,0.70711,60,,,0,,0.174
+holds amounts,all different,64,0.5,60,,,0,,0.176
+holds amounts,all different,64,0.35355,60,,,0,,0.18
+holds amounts,all different,64,0.25,60,,,0,,0.19
+holds amounts,all different,64,0.17678,60,,,0,,0.207
+holds amounts,all different,64,0.125,60,,,0,,0.23
+holds amounts,all different,64,0.08839,60,,,0,,0.248
+holds amounts,all different,64,0.0625,60,,,0,,0.259
+holds amounts,all different,64,0.04419,60,,,0,,0.264
+holds amounts,all different,64,0.03125,60,,,0,,0.266
+holds amounts,all different,64,0.0221,60,,,0,,0.266
+holds amounts,all different,64,0.01562,60,,,0,,0.266
+holds amounts,all different,64,0.01105,60,,,0,,0.267
+holds amounts,all different,64,0.00781,60,,,0,,0.266
+passes amounts on,all the same,64,0.70711,60,0,0,0,0,0.177
+passes amounts on,all the same,64,0.5,60,0,3,0,0,0.186
+passes amounts on,all the same,64,0.35355,60,0,42,0,0,0.228
+passes amounts on,all the same,64,0.25,60,0,58,0,0,0.326
+passes amounts on,all the same,64,0.17678,60,0,59,0,0,0.451
+passes amounts on,all the same,64,0.125,60,0,58,0,0,0.595
+passes amounts on,all the same,64,0.08839,60,1,59,1,0,0.735
+passes amounts on,all the same,64,0.0625,60,6,59,6,0,0.841
+passes amounts on,all the same,64,0.04419,60,17,59,16,1,0.909
+passes amounts on,all the same,64,0.03125,60,28,60,30,0,0.955
+passes amounts on,all the same,64,0.0221,60,43,59,44,1,0.977
+passes amounts on,all the same,64,0.01562,60,56,60,57,0,0.988
+passes amounts on,all the same,64,0.01105,60,57,59,57,1,0.989
+passes amounts on,all the same,64,0.00781,60,60,59,60,1,0.997
+passes amounts on,all different,64,0.70711,60,,,0,,0.175
+passes amounts on,all different,64,0.5,60,,,0,,0.178
+passes amounts on,all different,64,0.35355,60,,,0,,0.184
+passes amounts on,all different,64,0.25,60,,,0,,0.194
+passes amounts on,all different,64,0.17678,60,,,0,,0.212
+passes amounts on,all different,64,0.125,60,,,0,,0.232
+passes amounts on,all different,64,0.08839,60,,,0,,0.249
+passes amounts on,all different,64,0.0625,60,,,0,,0.258
+passes amounts on,all different,64,0.04419,60,,,0,,0.259
+passes amounts on,all different,64,0.03125,60,,,0,,0.259
+passes amounts on,all different,64,0.0221,60,,,0,,0.257
+passes amounts on,all different,64,0.01562,60,,,0,,0.256
+passes amounts on,all different,64,0.01105,60,,,0,,0.255
+passes amounts on,all different,64,0.00781,60,,,0,,0.253
+on/off,all the same,64,0.70711,60,0,0,8,0,0.177
+on/off,all the same,64,0.5,60,0,3,2,0,0.186
+on/off,all the same,64,0.35355,60,0,45,1,0,0.238
+on/off,all the same,64,0.25,60,0,60,0,0,0.333
+on/off,all the same,64,0.17678,60,5,60,5,0,0.459
+on/off,all the same,64,0.125,60,30,60,30,0,0.606
+on/off,all the same,64,0.08839,60,55,60,55,0,0.744
+on/off,all the same,64,0.0625,60,59,60,59,0,0.85
+on/off,all the same,64,0.04419,60,60,60,60,0,0.917
+on/off,all the same,64,0.03125,60,60,60,60,0,0.957
+on/off,all the same,64,0.0221,60,60,60,60,0,0.978
+on/off,all the same,64,0.01562,60,60,60,60,0,0.989
+on/off,all the same,64,0.01105,60,60,60,60,0,0.994
+on/off,all the same,64,0.00781,60,60,60,60,0,0.997
+on/off,all different,64,0.70711,60,,,5,,0.175
+on/off,all different,64,0.5,60,,,6,,0.178
+on/off,all different,64,0.35355,60,,,1,,0.185
+on/off,all different,64,0.25,60,,,0,,0.2
+on/off,all different,64,0.17678,60,,,3,,0.224
+on/off,all different,64,0.125,60,,,3,,0.251
+on/off,all different,64,0.08839,60,,,5,,0.273
+on/off,all different,64,0.0625,60,,,4,,0.286
+on/off,all different,64,0.04419,60,,,3,,0.291
+on/off,all different,64,0.03125,60,,,4,,0.293
+on/off,all different,64,0.0221,60,,,3,,0.294
+on/off,all different,64,0.01562,60,,,4,,0.293
+on/off,all different,64,0.01105,60,,,2,,0.293
+on/off,all different,64,0.00781,60,,,2,,0.293

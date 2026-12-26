@@ -1,6 +1,6 @@
 """python -m research.hiding.write_clutter: hide parts in clutter, more and more of it, and look for them.
 
-Takes about a quarter of an hour, most of it for the largest networks.
+Takes about 20 minutes on two cores, most of it for the largest networks.
 """
 
 from multiprocessing import Pool
