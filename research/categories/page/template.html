@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Many pictures, one meaning</title>
+<meta name="claude:search" content="Interactive page on category theory for small neural-network graphs: which polymers of up to three monomers mean the same, twelve rules that redraw one into another, each polymer as a formula in the delay z with switches, and which properties survive when polymers feed each other, are added, or hear themselves.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Many pictures, one meaning</h1>
+<p>“2 + 3” and “5” look different and mean the same. So do many polymers. When do two of them mean the same, and what can you count on when you build something larger from them?</p>
+</header>
+<main>
+<section>
+<h2>In short</h2>
+<ul class="short">
+<li><b>{{ALL}} pictures, {{MEANINGS}} meanings.</b> Two polymers mean the same if they say the same whatever comes in: any numbers, not just on and off.</li>
+<li><b>Twelve rules explain nearly all of it.</b> With them, one picture can be redrawn into the other in {{EXPLAINED}}% of all cases.</li>
+<li><b>Loops are where things get lost.</b> All eight properties we tested survive when polymers feed each other or are added. Close a loop, and forgetting, rest and bounds are no longer safe.</li>
+<li><b>Parts can be swapped.</b> Put in another one with the same meaning, and the whole never changes.</li>
+</ul>
+</section>
+
+<section id="explorer">
+<h2>See what it means</h2>
+<p>Each polymer can be written as a formula. <i>z</i> means one step later, so <i>z</i>² is two steps later. A switch passes on what comes in while that’s above 0 and nothing shuts it.</p>
+<div class="pickers" style="--columns:1"><label for="meaning">Meaning<span class="choose"><button type="button" id="before" aria-label="Previous meaning">‹</button><select id="meaning"></select><button type="button" id="after" aria-label="Next meaning">›</button></span></label></div>
+<div class="pair">
+<div class="pane"><div class="drawing" id="drawing"></div><ul class="legend"></ul></div>
+<div class="pane"><div id="formulas" aria-live="polite"></div><p class="note">A keeper is <i>z</i>/(1−<i>z</i>), which stands for <i>z</i> + <i>z</i>² + <i>z</i>³ + …: everything that came in so far. A turner is <i>z</i>/(1+<i>z</i>²).</p></div>
+</div>
+<p id="howmany"></p>
+<div class="cards" id="others"></div>
+</section>
+
+<section>
+<h2>The rules</h2>
+<p>Every polymer can be brought into its simplest picture by applying these again and again. If two of them end up at the same picture, they mean the same. {{REPEATS}} polymers only repeat what a simpler one already says. The first rule alone explains {{STRAIGHT}}% of these repeats, and it’s known to be all that’s needed as long as there’s no switch (<a href="https://doi.org/10.1145/2676726.2676993">Bonchi, Sobociński and Zanasi</a>, <a href="https://doi.org/10.70930/tac/d5nq5dv8">Baez and Erbele</a>). The others are about switches.</p>
+<div class="rules" id="rules"></div>
+<p>A twelfth rule, that a signal twice as large gives an answer twice as large, was needed in just two polymers. {{LEFT}} meanings still have more than one simplest picture, so at least one rule is missing. And no two polymers with different meanings ever ended up at the same picture.</p>
+<p>{{SILENT}} of the polymers never say anything at all.</p>
+</section>
+
+<section>
+<h2>Build something larger</h2>
+<p>Pick parts and join them. Which properties does the whole still have?</p>
+<fieldset class="segments"><legend>How they’re joined</legend><button type="button" data-way="0">One feeds the other</button><button type="button" data-way="1">Both are added</button><button type="button" data-way="2">One hears itself</button></fieldset>
+<div class="pickers"><label for="first">First part<select id="first"></select></label><label for="second" id="secondpicker">Second part<select id="second"></select></label></div>
+<div class="pair">
+<div class="pane"><div class="parts part"><div id="firstpart"></div><div id="secondpart"></div></div><p class="note" id="how"></p></div>
+<div class="pane"><table class="bits" id="bits"></table></div>
+</div>
+<p>That was one at a time. Here’s what came out of {{TRIED}} tries in which every part had the property. How often does the whole lose it?</p>
+<div class="scroll"><table class="survival"><thead><tr><th>Property</th><th>Fed or added</th><th>Hears itself</th></tr></thead><tbody>{{SURVIVAL}}</tbody></table></div>
+<p>There’s a simple reason. Unrolled in time, a loop is a chain without an end. The first five properties hold <b>at every step</b>, so they survive that chain, too. The last three are about what happens <b>in the end</b>, and an endless chain has none.</p>
+<p>So a chain or a sum never runs away, starts to swing or remembers for good, unless one of its parts already does. If a network does that and none of its parts do, look for the loop.</p>
+<p>What’s lost can come back, too. A keeper never forgets, but with a change detector behind it, the whole does.</p>
+</section>
+
+<section>
+<h2>Swap a part</h2>
+<p>Here are two ways to say “not A”. As long as A is on or off, nobody can tell them apart:</p>
+<div class="two" id="swapalone"></div>
+<p>Now put a keeper in front of each. It counts how often A was on, so it doesn’t only say 0 and 1:</p>
+<div class="two" id="swapbehind"></div>
+<p>So “the same for on and off” isn’t good enough for building. If only on and off counted, there would be {{ONOFF}} meanings instead of {{MEANINGS}}, and swapping parts wouldn’t be safe. With whole numbers it’s {{WHOLE}}. Only if two parts say the same for <b>any</b> numbers can one always stand in for the other.</p>
+</section>
+
+<section>
+<h2>In the words of category theory</h2>
+<p>This is what the theory calls things that are on this page. It was made for questions like these: when do pictures that are glued together mean the same?</p>
+<div class="scroll"><table><tbody>
+<tr><th>Arrow</th><td>A polymer: something goes in, something comes out</td></tr>
+<tr><th>Composition</th><td>One feeds the other</td></tr>
+<tr><th>Product and copy</th><td>Two side by side, and one signal that goes to both</td></tr>
+<tr><th>Trace</th><td>A loop: what comes out goes back in</td></tr>
+<tr><th>Functor</th><td>The step from pictures to meanings. It makes no difference whether you join the pictures or their meanings</td></tr>
+<tr><th>Subcategory</th><td>All polymers with a property that survives joining</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Should polymers with the same meaning count as one? Then there are {{MEANINGS}} of them, not {{ALL}}.</li>
+<li>Which rule is missing for the last {{LEFT}} meanings?</li>
+<li>Which loops keep what they have? If the loop only comes back as a control, bounds are nearly always kept.</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. All {{ALL}} have up to three monomers, weights of 1 and −1, and switches that are strictly on or off. “The same meaning” was tested with 600 runs of 44 steps with random numbers, and properties with up to 1,500 steps. That’s strong evidence, but no proof. Code and tables are in the repository, on the branch <code>categories</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>

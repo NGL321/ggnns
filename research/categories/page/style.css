@@ -1,0 +1,31 @@
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+p code,td code{font-size:.88em}
+.formula{margin:0 0 4px;padding:4px 0}
+.formula .katex-display{margin:.4em 0;text-align:left}
+.formula .katex-display>.katex{text-align:left}
+.gate{color:var(--switch)}
+.rules{display:grid;gap:12px;margin-bottom:14px}
+@media(min-width:760px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule{margin:0;display:flex;flex-direction:column}
+.rule h3{margin-top:0}
+.rule .note{margin-top:auto}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.sides>b{font-size:24px}
+.sides>div{text-align:center;line-height:1.3}
+.sides svg,.part svg{display:block;width:100%;height:auto}
+.sides text,.part text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.two .pane{margin:0}
+@media(max-width:560px){.two{gap:8px}.two .pane{padding:10px}}
+.bits td{text-align:center;width:22%}
+.bits th{font-weight:500}
+.bits .yes{color:var(--turner);font-style:normal;font-weight:700}
+.bits .no{color:var(--mute);font-style:normal}
+.bits .lost td:last-child{background:color-mix(in srgb,var(--pos) 30%,var(--bg))}
+.kept b{color:var(--turner)}
+.gone{background:color-mix(in srgb,var(--pos) 22%,var(--pane))}
+.survival th small{display:block;font-weight:400;color:var(--mute);font-size:14px;line-height:1.35}
+.survival td{width:24%}
+@media(max-width:560px){.survival th small{font-size:13px}.survival td{width:28%}}

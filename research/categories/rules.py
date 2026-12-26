@@ -5,6 +5,7 @@ signals and not proved, so whatever the rules lead to is compared with what the 
 """
 
 from fractions import Fraction
+from functools import partial
 from math import gcd
 
 import numpy as np
@@ -22,7 +23,7 @@ def slide_delays(sketch):
             (first_step(value) for row in (signal, *controls) for source, value in row if source != gate), default=0
         )
         if steps:
-            _speak(sketch, gate, lambda value: earlier(value, steps), lambda value: later(value, steps))
+            _speak(sketch, gate, partial(_later_by, -steps), partial(_later_by, steps))
             return True
     return False
 
@@ -36,12 +37,22 @@ def slide_factors(sketch):
             return True
         factor = _shared_factor([pair for pair in signal if pair[0] != gate])
         if factor > 1:
-            sketch.gates[gate] = _others(signal, gate, lambda value: _divided(value, factor)), controls
-            sketch.redraw(lambda row: {s: scale(v, factor) if s == gate else v for s, v in row.items()})
-            signal, controls = sketch.gates[gate]
-            sketch.gates[gate] = tuple((s, _divided(v, factor) if s == gate else v) for s, v in signal), controls
+            _speak_louder(sketch, gate, factor)
             return True
     return False
+
+
+def _speak_louder(sketch, gate, factor):
+    """The switch hears everything divided by a factor, and everyone else hears it that much louder."""
+    signal, controls = sketch.gates[gate]
+    sketch.gates[gate] = _others(signal, gate, partial(_divided, factor=factor)), controls
+    sketch.redraw(lambda row: {s: scale(v, factor) if s == gate else v for s, v in row.items()})
+    signal, controls = sketch.gates[gate]
+    sketch.gates[gate] = tuple((s, _divided(v, factor) if s == gate else v) for s, v in signal), controls
+
+
+def _later_by(steps, value):
+    return later(value, steps) if steps > 0 else earlier(value, -steps)
 
 
 def _speak(sketch, gate, inside, outside):
