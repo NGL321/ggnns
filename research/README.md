@@ -1,6 +1,6 @@
 # Polymers: what we know so far
 
-The current picture across all experiments, updated after each one. Last change: 24 December 2026, after experiment 2.
+The current picture across all experiments, updated after each one. Last change: 25 December 2026. All explorations, also those that aren't part of this summary yet, are listed in [Research on simple polymers](../docs/polymer-research.md).
 
 ## In short
 
@@ -21,6 +21,7 @@ A loop decides what a polymer can keep, repeat or choose, and the routes around 
 3. **The families as they stand.** 14 polymers of two monomers go back and forth only while a signal is held, and no family covers that. (2)
 4. **Weights of ±1 for everything.** Nothing can fade slowly with them, so all leaky memories are missing. (2)
 5. **Memories that need exact weights.** With weights up to 5% off, two switches that close each other always kept their memory. Most others drifted. (1)
+6. **A control with a weight of −20.** Below zero it pushes its switch further open, which a switch shouldn't do. With strict switches, 3,031 of 15,899 polymers with a switch change their family, and most of "Run away" is gone. (1, 2)
 
 ## Methods compared
 

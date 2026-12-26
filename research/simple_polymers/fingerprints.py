@@ -8,13 +8,13 @@ LATEST = 24  # a response may start this many steps late
 COMPARED = 60
 
 
-def fingerprints(polymers):
+def fingerprints(polymers, strict=False):
     """Equal for polymers that turn the same signals into the same output.
 
     It doesn't matter how late the output comes, whether it is upside down, or which signal is
-    called A. None for polymers that don't respond.
+    called A. None for polymers that don't respond. `strict`: see Bench.
     """
-    bench = Bench(polymers)
+    bench = Bench(polymers, strict)
     signals = np.concatenate([np.zeros((WARM_UP, 2)), _test_signals()])
     responses = [_response(bench, signals[:, 0], signals[:, 1]), _response(bench, signals[:, 1], signals[:, 0])]
     found = []
