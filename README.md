@@ -82,6 +82,7 @@ view(net, "residual.html")
 7. [Reference](docs/reference.md): every public name on one page
 8. [Extending](docs/extending.md): where things live, and how to add a rule, a response or a shape
 9. [Research on simple polymers](docs/polymer-research.md): every exploration in one place, with its write-up, page and state
+10. [A learning path](docs/learning.md): the book and the explorations in an order to learn them, with questions to answer first
 
 The [examples](examples) are short scripts, one per network: from a ring attractor, a Hopfield network, a two-way hierarchy, modules inside modules and a fractal network to residual networks and a hypernetwork.
 

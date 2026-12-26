@@ -2,7 +2,7 @@
 
 Everything that has been tried out with small polymers, in one place. A polymer is a network built from the five monomers: relay, mixer, switch, keeper and turner. Most of this is about all 23,809 of them that have up to three monomers.
 
-These are explorations, so some of it will turn out wrong. What's settled goes into [the book](../book/README.md).
+These are explorations, so some of it will turn out wrong. What's settled goes into [the book](../book/README.md). To learn all of this step by step, follow [the learning path](learning.md).
 
 ## The explorations
 
