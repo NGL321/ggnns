@@ -262,3 +262,16 @@ Take one when a question leads there, in any order.
 | Are large networks made of such patterns? | [Wavelets](https://claude.ai/artifact/RtCnugnmMj8qHKe2P1Mwhd) |
 
 After two of them, ask what both say in different words.
+
+## Where this leads
+
+The stops are in this order because you need them to take existing networks apart. There are at least four ways in which a large network can hide a small one, and each has a stop that shows how to look past it.
+
+| What hides a part | How to look past it | Where to learn it |
+|---|---|---|
+| Clutter: small weights that don't matter | Undo the units, then cut what isn't louder than chance | Stop 5 |
+| Copies: the same part again and again | Line them up, and take the average | Stops 1 and 3 |
+| Disguise: other coordinates | Look from bend to bend, or ask what the part does | Stops 4 and 6 |
+| Sharing: many parts on the same neurons | Group neurons that hear the same and are heard by the same | Stop 3 |
+
+[Hide and seek](https://claude.ai/artifact/QJoWJT7rmp72nq5vVzHVN8) lets you try all four. Guess first: what breaks first, the network or the search?
