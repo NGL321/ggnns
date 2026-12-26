@@ -15,7 +15,7 @@ These are explorations, so some of it will turn out wrong. What's settled goes i
 | 5 | What do eigenvalues say if a switch is a change of matrix? | Multiply the matrices of one round. What's hard is when a switch closes | [write-up](https://github.com/NGL321/ggnns/blob/switching/research/switching/README.md) | [film](https://claude.ai/artifact/BFYgDSKmK46Mugbc8zdrYa) | branch `switching` |
 | 6 | Does a switch become linear if time or another dimension is unfolded? | Yes for 84% of the polymers with a switch that ever say something: one fixed matrix for each setting of A and B. Never if a gate depends on a count | [write-up](https://github.com/NGL321/ggnns/blob/koopman/research/koopman/README.md) | [Koopman](https://claude.ai/artifact/CsAKonk6cw2wY9qQkZoN7q) | branch `koopman` |
 | 7 | Are large networks built from the eigenvectors of small ones, like a signal from wavelets? | As a way to design them, yes: boxes inside boxes. Trained weights hardly look like it. The spectrum says what a network can predict, once it listens to itself | [write-up](https://github.com/NGL321/ggnns/blob/wavelets/research/wavelets/README.md) | [wavelets](https://claude.ai/artifact/RtCnugnmMj8qHKe2P1Mwhd) | branch `wavelets` |
-| 8 | What kind of machine is each polymer, and what are its prime parts? | | [plan](https://github.com/NGL321/ggnns/blob/automata/research/automata/PLAN.md) | | running, branch `automata` |
+| 8 | What kind of machine is each polymer, and what are its prime parts? | 14,201 are finite, but only 2,728 differ. The monomers aren't the primes: flip-flops and circles only come from loops, and twelve small polymers have a part that can't be split into circles | [write-up](https://github.com/NGL321/ggnns/blob/automata/research/automata/README.md) | [machines](https://claude.ai/artifact/V4gKKhKjhXT7P7TrtaPBxL) | branch `automata` |
 | 9 | When do two polymers mean the same, and which rules redraw one into the other? | | [plan](https://github.com/NGL321/ggnns/blob/categories/research/categories/PLAN.md) | | running, branch `categories` |
 | 10 | What can be steered, seen and regulated? | | | | next |
 
@@ -37,7 +37,7 @@ The claude.ai links only open for their owner until they're shared. Every page i
 
 ## Corrections
 
-- **25 December 2026, explorations 1 and 2.** A control was a wire with a weight of −20. If the control goes below zero, that pushes its switch further open. But a switch is meant to be on or off. With strict switches, 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch are not affected. Explorations 4 to 7 use strict switches. The atlas hasn't been redone yet.
+- **25 December 2026, explorations 1 and 2.** A control was a wire with a weight of −20. If the control goes below zero, that pushes its switch further open. But a switch is meant to be on or off. With strict switches, 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch are not affected. Explorations 4 to 9 use strict switches. The atlas hasn't been redone yet.
 
 ## Adding one
 
