@@ -1,0 +1,39 @@
+# Research on simple polymers
+
+Everything that has been tried out with small polymers, in one place. A polymer is a network built from the five monomers: relay, mixer, switch, keeper and turner. Most of this is about all 23,809 of them that have up to three monomers.
+
+These are explorations, so some of it will turn out wrong. What's settled goes into [the book](../book/README.md).
+
+## The explorations
+
+| | Question | What came out | Read | Look | State |
+|---|---|---|---|---|---|
+| 1 | What does every simple polymer do? | Twelve families. Lines pass on, two routes compare, loops create | [write-up](../research/simple_polymers/README.md) | [atlas](https://claude.ai/artifact/VxEbzZca5QvoZyokTQ6EE7) | done |
+| 2 | Can that be read from the matrix? | Yes, from eigenvectors, if there's no switch | [write-up](../research/eigenvectors/README.md) | [eigenvectors](https://claude.ai/artifact/VEDhjVWRdcy5zo2NnbZMAt) | done |
+| 3 | What stays when a polymer is bent and shortened? | Its holes. Each has just a delay and a sign | [write-up](https://github.com/NGL321/ggnns/blob/topology/research/topology/README.md) | [holes](https://claude.ai/artifact/KS24cmGR76p2Ss6wJtyEzY) | branch `topology` |
+| 4 | What does a polymer know, and how much does it keep? | Five kinds of memory. Only a switch forgets bit by bit | [write-up](https://github.com/NGL321/ggnns/blob/information/research/information/README.md) | [knowing](https://claude.ai/artifact/U4SjvHyF6KANkcfytTi5CR) | branch `information` |
+| 5 | What do eigenvalues say if a switch is a change of matrix? | Multiply the matrices of one round. What's hard is when a switch closes | [write-up](https://github.com/NGL321/ggnns/blob/switching/research/switching/README.md) | [film](https://claude.ai/artifact/BFYgDSKmK46Mugbc8zdrYa) | branch `switching` |
+| 6 | Does a switch become linear if it's unfolded? | In about 84% of the polymers: if its gate has a limited memory | [plan](https://github.com/NGL321/ggnns/blob/koopman/research/koopman/PLAN.md) | | running, branch `koopman` |
+| 7 | Are large networks built from the eigenvectors of small ones, like a signal from wavelets? | As a way to design them, yes: boxes inside boxes. Trained weights hardly look like it. The spectrum says what a network can predict, once it listens to itself | [write-up](https://github.com/NGL321/ggnns/blob/wavelets/research/wavelets/README.md) | [wavelets](https://claude.ai/artifact/RtCnugnmMj8qHKe2P1Mwhd) | branch `wavelets` |
+| 8 | Polymers as automata | | | | next |
+| 9 | Polymers as arrows of a category | | | | next |
+| 10 | What can be steered, seen and regulated? | | | | next |
+
+Each exploration from 3 on has a branch of its own and doesn't use the others, so that no view colors the next one. They're merged after they've been looked through and discussed.
+
+The summary across all of them is [Polymers: what we know so far](../research/README.md), also as [a document](https://claude.ai/artifact/DvjvAxTiHvJF1vcFov6xVJ).
+
+## Opening the pages
+
+The claude.ai links only open for their owner until they're shared. Every page is also in the repository, in the folder `page` or `atlas` next to its write-up. GitHub shows such a file as code, so download the folder and open `index.html`.
+
+## Corrections
+
+- **25 December 2026, explorations 1 and 2.** A control was a wire with a weight of −20. If the control goes below zero, that pushes its switch further open. But a switch is meant to be on or off. With strict switches, 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch are not affected. Explorations 4 to 7 use strict switches. The atlas hasn't been redone yet.
+
+## Adding one
+
+1. Make a branch, and a folder in `research` with a `PLAN.md`: the question, what is measured, and what would prove the idea wrong. Commit it before computing anything.
+2. Start from [`research/given.py`](../research/given.py), which lists the polymers, and [`research/look`](../research/look/README.md), which has the look of the pages.
+3. Write a `README.md` with the settings, the results and what it can't do, and tests that compare the text with the results.
+4. Add a line to the table above.

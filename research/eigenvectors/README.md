@@ -8,6 +8,8 @@
 
 **What this experiment adds.** The eigenvectors of every polymer, for three ways to build a Laplacian. Without a switch, they are enough to tell the family. With a switch, they aren't yet.
 
+> **Correction, 25 December 2026.** A control has a weight of −20 here, so one below zero pushes its switch further open. A switch is meant to be on or off. The families that this experiment guesses come from the first one, which has that flaw, and so do the two worked examples of a chooser and a clock. The matrices count a control as −1. Nothing changes without a switch.
+
 ## Settings
 
 | Setting | Value | Why |

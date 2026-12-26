@@ -63,3 +63,10 @@ def test_what_came_first_wins():
 
 def test_the_atlas_is_up_to_date():
     assert (HERE / "atlas" / "index.html").read_text(encoding="utf-8") == build()
+
+
+def test_a_strict_switch_ignores_controls_below_zero():
+    """A relay that turns its own switch over: with -20, every pass makes the next one larger."""
+    polymer = Polymer(("relay", "switch"), (((1, 0),), ("A", (0, 0))), ((-1,), (1, 1)))
+    weighted, strict = find_behaviors([polymer]), find_behaviors([polymer], strict=True)
+    assert (family(weighted[0]), family(strict[0])) == ("Run away", "Combiners")
