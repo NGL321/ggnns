@@ -45,4 +45,4 @@ def test_reference_names_everything_public(name):
 def test_every_exploration_is_on_the_research_page():
     page = (ROOT / "docs" / "polymer-research.md").read_text()
     for write_up in (ROOT / "research").glob("*/README.md"):
-        assert f"../research/{write_up.parent.name}/README.md" in page, f"{write_up.parent.name} is missing"
+        assert f"/research/{write_up.parent.name}/README.md" in page, f"{write_up.parent.name} is missing"
