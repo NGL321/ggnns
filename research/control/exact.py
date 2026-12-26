@@ -7,17 +7,20 @@ is 0:
     |   c     0 |        b  where the push comes in, and c  where the world is read
 
 If it's 0 with random weights, it's 0 with all of them. So the wiring does it, and what's left is to find weights with which
-nothing runs away. A push that grows like t also needs the slope of the determinant to be 0.
+nothing runs away (see calm.py). A push that grows like t also needs the slope of the determinant to be 0.
+
+Without a world, the polymer is all by itself. Then A is the push, and its readout is what should stay at 0.
 """
 
 import numpy as np
 
-from research.control.worlds import BOTH, RAMP, STEADY, SWING_2, SWING_3, SWING_4, SWING_6
+from research.control.worlds import BOTH, NONE, RAMP, STEADY, SWING_2, SWING_3, SWING_4, SWING_6
 from research.weights.weighted import NEURONS
 
 A, ON = NEURONS, NEURONS + 2
-STATE = 2  # numbers in the world
+STATE = 2  # numbers in a world
 TURNS = {
+    NONE: [],
     STEADY: [1],
     RAMP: [1],
     SWING_2: [-1],
@@ -39,7 +42,7 @@ def cancels(bench, world, push, seed=0):
 
 
 def _cancels(matrix, size, world, push):
-    both, pushed, always, shown = _joined(matrix, size, world)
+    both, pushed, always, shown = joined(matrix, size, world)
     traces = [_determinant(both, pushed, shown, turn) for turn in TURNS[push]]
     if push == RAMP:  # the slope at 1, without any rounding: a tiny step in the direction of i
         traces.append(_determinant(both, pushed, shown, 1 + TINY * 1j).imag / TINY)
@@ -48,12 +51,15 @@ def _cancels(matrix, size, world, push):
     return all(abs(trace) < ZERO for trace in traces)
 
 
-def _joined(matrix, size, world):
+def joined(matrix, size, world):
     """One step of the world and the polymer as one matrix. Then where the push comes in, where the wires from "on" come in, and
-    where the world is read."""
+    what should stay at 0."""
+    readout = np.eye(size)[0]
+    if world is None:
+        return matrix[:size, :size], matrix[:size, A], matrix[:size, ON], readout
     both = np.zeros((STATE + size, STATE + size))
     both[:STATE, :STATE] = world.moves
-    both[:STATE, STATE] = world.pushed  # by the readout
+    both[:STATE, STATE:] = np.outer(world.pushed, readout)
     both[STATE:, STATE:] = matrix[:size, :size]
     both[STATE:, :STATE] = np.outer(matrix[:size, A], world.shown)
     nothing = np.zeros(size)

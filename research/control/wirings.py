@@ -33,3 +33,12 @@ def _written(polymer, order):
         ]
         lines.append((polymer.kinds[number], sorted(heard) if polymer.kinds[number] == "mixer" else heard))
     return str(lines)
+
+
+def has_copies(polymer):
+    """Whether two of its monomers are of the same kind and hear the same. Then they always say the same, too."""
+    seen = [
+        (kind, tuple(sorted(map(str, sources))) if kind == "mixer" else sources)
+        for kind, sources in zip(polymer.kinds, polymer.sources)
+    ]
+    return len(set(seen)) < len(seen)
