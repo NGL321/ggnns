@@ -10,10 +10,9 @@ from research.control.worlds import World
 from research.weights.weighted import weighted
 
 FAST = Path(__file__).parent / "fast"
-DRAWS, ROUNDS = 600, 500
-FIRST, STEPS, LONG = 500, 3000, 40000
-START = 60  # the first steps don't count
-TEST = 100000
+DRAWS, ROUNDS = 600, 25
+LENGTH, START = 1000, 60  # every run starts at 0 and has this many steps, and the first ones don't count
+FIRST, STEPS, LONG, TEST = 500, 2000, 40000, 100000
 
 
 @dataclass(frozen=True)
@@ -35,21 +34,21 @@ NOISY = (
 
 
 def learn(polymers, noisy, seed=0):
-    """The polymers with the best weights that were found, for signals of 3,000 steps."""
-    return _searched(weighted(polymers), noisy, DRAWS, FIRST, STEPS, seed)
+    """The polymers with the best weights that were found: the best of many random ones, fitted to 2,000 steps."""
+    return _fitted(weighted(polymers), noisy, DRAWS, STEPS, seed)
 
 
 def improve(bench, noisy, seed=1):
-    """Better weights, starting from those that they have. The signals are longer, so chance matters less."""
-    return _searched(bench, noisy, 0, FIRST, LONG, seed)
+    """Better weights, starting from those that they have. With 40,000 steps, chance matters less."""
+    return _fitted(bench, noisy, 0, LONG, seed)
 
 
-def _searched(bench, noisy, draws, first, steps, seed):
+def _fitted(bench, noisy, draws, steps, seed):
     inside, outside = _shakes(noisy, steps, seed)
-    best, error = np.zeros_like(bench.weights), np.zeros(len(bench))
+    best, error = bench.weights.copy(), np.zeros(len(bench))
     wires, numbers = np.ascontiguousarray(bench.wires, np.int32), noisy.world.packed()
     compiled(FAST / "noise.c").learn_all(
-        *bench.packed(), pointer(wires), pointer(numbers), draws, ROUNDS, first, steps, START,
+        *bench.packed(), pointer(wires), pointer(numbers), draws, ROUNDS, FIRST, steps, LENGTH, START,
         *map(pointer, (inside, outside, best, error)),
     )  # fmt: skip
     return bench.with_weights(best)
@@ -60,7 +59,7 @@ def test(bench, noisy, seed=2):
     inside, outside = _shakes(noisy, TEST, seed)
     error, numbers = np.zeros(len(bench)), noisy.world.packed()
     compiled(FAST / "noise.c").test_all(
-        *bench.packed(), pointer(numbers), TEST, START, *map(pointer, (inside, outside, error))
+        *bench.packed(), pointer(numbers), TEST, LENGTH, START, *map(pointer, (inside, outside, error))
     )
     return error
 
@@ -89,14 +88,16 @@ def best_guess(noisy):
 def best_guess_tested(noisy, seed=2):
     """The mean squared error of the Kalman filter for the same signals that the polymers are tested with."""
     moves, shows = _matrices(noisy)
-    gain = best_guess(noisy).gain
+    gain, runs = best_guess(noisy).gain, TEST // LENGTH
     inside, outside = _shakes(noisy, TEST, seed)
-    off, total = np.zeros((2, 1)), 0.0  # how far its guess about the state is off
-    for step in range(TEST):
-        off = moves @ off - gain * ((shows @ off)[0, 0] + outside[step]) + inside[step][:, None]
+    inside, outside = inside.reshape(runs, LENGTH, 2), outside.reshape(runs, LENGTH)
+    off, total = np.zeros((runs, 2)), 0.0  # how far its guess about the state is off, in every run
+    for step in range(LENGTH):
+        surprise = off @ shows[0] + outside[:, step]
+        off = off @ moves.T - surprise[:, None] * gain[:, 0] + inside[:, step]
         if step >= START:
-            total += (shows @ off)[0, 0] ** 2
-    return total / (TEST - START)
+            total += ((off @ shows[0]) ** 2).mean()
+    return total / (LENGTH - START)
 
 
 def _matrices(noisy):
