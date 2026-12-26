@@ -56,7 +56,11 @@ def rows(polymers, say=print):
         for place in np.flatnonzero((found.ends == RHYTHM).any(axis=1)):
             lengths[place] |= set(found.lengths[place][found.ends[place] == RHYTHM].tolist())
     for row, share, some in zip(result, seen / LONG_DRAWS, lengths):
-        row |= {"rhythm": f"{share[RHYTHM]:.3g}", "chaos": f"{share[CHAOS]:.3g}", "runs away": f"{share[RUNS_AWAY]:.3g}"}
+        row |= {
+            "rhythm": f"{share[RHYTHM]:.3g}",
+            "chaos": f"{share[CHAOS]:.3g}",
+            "runs away": f"{share[RUNS_AWAY]:.3g}",
+        }
         row["lengths of rhythms"] = " ".join(map(str, sorted(some)))
     say(f"the long run: {time.time() - start:.0f} s")
     return result

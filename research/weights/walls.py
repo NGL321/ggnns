@@ -49,7 +49,13 @@ def near_a_wall(bench, random, tries=8, reach=0.02):
         some = drawn(bench, reach, random)
         left = lasting(some)
         found = long_run(some)
-        now = np.column_stack([np.where(np.isin(left, (GONE, FADES)), GONE, left), found.ends, np.where(found.ends == RHYTHM, found.lengths, 0)])
+        now = np.column_stack(
+            [
+                np.where(np.isin(left, (GONE, FADES)), GONE, left),
+                found.ends,
+                np.where(found.ends == RHYTHM, found.lengths, 0),
+            ]
+        )
         if first is None:
             first = now
         differs |= (now != first).any(axis=1)

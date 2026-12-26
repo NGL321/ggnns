@@ -23,7 +23,12 @@ def rows(polymers):
     anywhere = np.mean([near_a_wall(drawn(exact, 3, random), random) for _ in range(DRAWS)], axis=0)
     groups = {str(count): dials == count for count in range(4)} | {"any": dials >= 0}
     return [
-        {"dials": name, "polymers": int(these.sum()), "at 1 and -1": f"{at_one[these].mean():.4f}", "anywhere from 1/3 to 3": f"{anywhere[these].mean():.4f}"}
+        {
+            "dials": name,
+            "polymers": int(these.sum()),
+            "at 1 and -1": f"{at_one[these].mean():.4f}",
+            "anywhere from 1/3 to 3": f"{anywhere[these].mean():.4f}",
+        }
         for name, these in groups.items()
     ]
 

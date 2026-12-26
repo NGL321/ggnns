@@ -49,7 +49,10 @@ class Weighted:
 
     def packed(self):
         """The first arguments of every C function that takes such polymers."""
-        kept = [np.ascontiguousarray(one) for one in (self.neurons, self.weights, self.switches.astype(np.int32), self.closes)]
+        kept = [
+            np.ascontiguousarray(one)
+            for one in (self.neurons, self.weights, self.switches.astype(np.int32), self.closes)
+        ]
         return len(self), *map(_kept_alive, kept)
 
     def run(self, a, b):

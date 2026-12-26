@@ -24,10 +24,15 @@ def rows(polymers):
     changes = walls(sweep(some, wires))
     between = np.sqrt(STRENGTHS[1:] * STRENGTHS[:-1])
     signals = words(np.random.default_rng(0))
-    learned = {name: losses(some, wires, signals, softness) for name, softness in (("strict", STRICT), ("graded", GRADED))}
+    learned = {
+        name: losses(some, wires, signals, softness) for name, softness in (("strict", STRICT), ("graded", GRADED))
+    }
     result = []
     for row, place in enumerate(places):
-        found = {"polymer": short_name(polymers[place]), "walls": " ".join(f"{one:.3g}" for one in between[changes[:, row]])}
+        found = {
+            "polymer": short_name(polymers[place]),
+            "walls": " ".join(f"{one:.3g}" for one in between[changes[:, row]]),
+        }
         for name, (loss, slope) in learned.items():
             back = finds_back(slope[row : row + 1])[0]
             found |= {

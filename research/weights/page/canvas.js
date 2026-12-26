@@ -20,6 +20,16 @@ function color(name) {
   return getComputedStyle(probe).color;
 }
 
+/* Neighbors for which something is true, as [from, to). Drawn as one area, they leave no seams. */
+function stretches(flags) {
+  const found = [];
+  flags.forEach((flag, place) => {
+    if (flag && flags[place - 1]) found.at(-1)[1] = place + 1;
+    else if (flag) found.push([place, place + 1]);
+  });
+  return found;
+}
+
 /* Remembers what a function gave for the same key, because sliders ask again and again. */
 function remembering(compute) {
   const known = new Map();

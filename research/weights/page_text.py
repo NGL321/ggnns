@@ -8,20 +8,26 @@ DIALS = [
     (
         "switch(mixer(on, ↩switch), A)",
         "nothing",
-        "Between −1 and 1 it comes to rest. Above 1 it runs away. From −1 down it’s a clock with a rhythm of 4 steps. "
-        "The three meet exactly at −1 and 1.",
+        (
+            "Between −1 and 1 it comes to rest. Above 1 it runs away. From −1 down it’s a clock with a rhythm of 4 steps. "
+            "The three meet exactly at −1 and 1."
+        ),
     ),
     (
         "relay(mixer(A, ↩relay))",
         "A",
-        "A loop without a switch. Only at exactly 1 does it count, and only at exactly −1 does it swing. Between them it comes "
-        "to rest, and outside it runs away.",
+        (
+            "A loop without a switch. Only at exactly 1 does it count, and only at exactly −1 does it swing. Between them it comes "
+            "to rest, and outside it runs away."
+        ),
     ),
     (
         "mixer(A, -relay(A))",
         "A",
-        "A change detector. While A stays on, it should say nothing, and it does so only at exactly −1. At −0.9, a tenth of A "
-        "is left.",
+        (
+            "A change detector. While A stays on, it should say nothing, and it does so only at exactly −1. At −0.9, a tenth of A "
+            "is left."
+        ),
     ),
     (
         "mixer(switch(A, ↩mixer), 1st of turner(↩mixer))",
@@ -36,8 +42,10 @@ DIALS = [
     (
         "turner(mixer(1st of ↩turner, switch(A, 2nd of ↩turner)))",
         "A",
-        "A rhythm of 8 steps around 1, and of 6 below one half. Just below 0 it never repeats, although it stays within bounds. "
-        "That’s chaos.",
+        (
+            "A rhythm of 8 steps around 1, and of 6 below one half. Just below 0 it never repeats, although it stays within bounds. "
+            "That’s chaos."
+        ),
     ),
     (
         "mixer(on, -switch(keeper(↩mixer), A))",
@@ -45,16 +53,12 @@ DIALS = [
         "At exactly −1, −2 and −3 it keeps a rhythm, of 11, 16 and 21 steps. In between, it’s mostly chaos.",
     ),
     (
-        "keeper(mixer(↩keeper, switch(A, ↩keeper)))",
-        "A",
-        "A keeper that is pulled back by its own value, two steps late. From −1 to 0 it swings, and the rhythm depends on how "
-        "hard it’s pulled.",
-    ),
-    (
         "switch(on, mixer(-A, on))",
         "A",
-        "It’s open while A is on, as long as A is heard with more than one half. So everything below −0.5 does the same, and "
-        "everything above it does too.",
+        (
+            "Open while A is on, and shut otherwise. That works for every strength from 0.5 to 1.5, and outside of that it fails at "
+            "once. The slope can’t warn anyone, because it’s exactly zero everywhere."
+        ),
     ),
 ]
 
@@ -63,22 +67,28 @@ MAPS = [
         "mixer(mixer(A, ↩1st mixer), switch(on, ↩mixer))",
         "nothing",
         (-1.6, -1.2),
-        "All four golden points sit on a border. On this side of it there’s rest, or a rhythm. A step across, it runs away or "
-        "never repeats.",
+        (
+            "All four golden points sit on a border. On this side of it there’s rest, or a rhythm. A step across, it runs away or "
+            "never repeats."
+        ),
     ),
     (
         "switch(mixer(↩switch, mixer(on, ↩switch)), A)",
         "nothing",
         (-1.8, 0.35),
-        "Between rest and running away, there’s a fan of rhythms. Each tongue has a length of its own, and longer ones sit "
-        "between shorter ones.",
+        (
+            "Between rest and running away, there’s a fan of rhythms. Each tongue has a length of its own, and longer ones sit "
+            "between shorter ones."
+        ),
     ),
     (
         "switch(A, mixer(↩switch, mixer(↩switch, ↩1st mixer)))",
         "A",
         (0.7, 0.9),
-        "The two mixers feed each other. On the outer border, their strengths multiply to 1 or −1. All four golden points are "
-        "on it.",
+        (
+            "The two mixers feed each other. On the outer border, their strengths multiply to 1 or −1. All four golden points are "
+            "on it."
+        ),
     ),
     (
         "mixer(A, switch(↩mixer, mixer(B, ↩1st mixer)))",

@@ -10,7 +10,16 @@ import numpy as np
 
 from research.given import all_polymers, named
 from research.weights.dials import count_dials
-from research.weights.earlier import agree, holes, is_a_latch, leftover, pump, remembers, still_rounds_to_the_same, told_by_eigenvalues
+from research.weights.earlier import (
+    agree,
+    holes,
+    is_a_latch,
+    leftover,
+    pump,
+    remembers,
+    still_rounds_to_the_same,
+    told_by_eigenvalues,
+)
 from research.weights.kept import families_of
 from research.weights.lasting import lasting
 from research.weights.weighted import drawn, weighted
@@ -48,15 +57,27 @@ def measures(polymers):
     return {
         "eigenvalues tell what a tap leaves": eigenvalues,
         "calm frames in some order grow": pumps,
-        "remembers for good, without a switch": lambda spread, random: remembers(with_weights(straight, spread, random), random).mean(),
-        "remembers for good, with a switch": lambda spread, random: remembers(with_weights(gated, spread, random), random).mean(),
-        "still a latch, loops alone": lambda spread, random: is_a_latch(with_weights(latch & ~switch, spread, random)).mean(),
-        "still a latch, loops with switches": lambda spread, random: is_a_latch(with_weights(latch & switch, spread, random)).mean(),
-        "small readouts round to the same": lambda spread, random: _share(*still_rounds_to_the_same(exact, spread or 1e-12, random)),
+        "remembers for good, without a switch": lambda spread, random: remembers(
+            with_weights(straight, spread, random), random
+        ).mean(),
+        "remembers for good, with a switch": lambda spread, random: remembers(
+            with_weights(gated, spread, random), random
+        ).mean(),
+        "still a latch, loops alone": lambda spread, random: is_a_latch(
+            with_weights(latch & ~switch, spread, random)
+        ).mean(),
+        "still a latch, loops with switches": lambda spread, random: is_a_latch(
+            with_weights(latch & switch, spread, random)
+        ).mean(),
+        "small readouts round to the same": lambda spread, random: _share(
+            *still_rounds_to_the_same(exact, spread or 1e-12, random)
+        ),
         "the shuffle of five rounds to the same": lambda spread, random: still_rounds_to_the_same(
             shuffles, spread or 1e-12, random, most=np.inf
         )[1].mean(),
-        "change detectors leave more than 1%": lambda spread, random: (leftover(exact, detectors, spread or 1e-12, random) > 0.01).mean(),
+        "change detectors leave more than 1%": lambda spread, random: (
+            leftover(exact, detectors, spread or 1e-12, random) > 0.01
+        ).mean(),
     }
 
 
@@ -67,10 +88,16 @@ def _share(of, true):
 def rows(polymers, draws=DRAWS):
     bench = weighted(polymers)
     pairs = [(one, other) for one, other in zip(holes(bench), count_dials(bench)) if one is not None]
-    result = [{"statement": "holes = dials, where signals reach every part"} | dict.fromkeys(SPREADS, f"{np.mean([one == other for one, other in pairs]):.4f}")]
+    result = [
+        {"statement": "holes = dials, where signals reach every part"}
+        | dict.fromkeys(SPREADS, f"{np.mean([one == other for one, other in pairs]):.4f}")
+    ]
     for name, share in measures(polymers).items():
         random = np.random.default_rng(0)
-        found = {spread: np.mean([share(value, random) for _ in range(draws if value else 1)]) for spread, value in SPREADS.items()}
+        found = {
+            spread: np.mean([share(value, random) for _ in range(draws if value else 1)])
+            for spread, value in SPREADS.items()
+        }
         result.append({"statement": name} | {spread: f"{value:.4f}" for spread, value in found.items()})
     return result
 

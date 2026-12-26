@@ -1,7 +1,7 @@
 /* Two dials at once. Every square is a pair of strengths, colored by what the polymer ends up doing. */
 const shown = { map: MAPS[0], first: 1, second: 1 };
 
-/* 0 never repeats, -1 runs away, -2 unclear, 1 rests, and 2 or more is the length of a rhythm. */
+/* Each row holds [what it ends up doing, how many squares], in the numbers of `endsUp`. */
 const readMap = remembering((map) => map.rows.map((row) => {
   const cells = [];
   for (const [end, count] of row) for (let i = 0; i < count; i++) cells.push(end);
@@ -9,21 +9,30 @@ const readMap = remembering((map) => map.rows.map((row) => {
 }));
 
 const RAMP = [[2, "--r2"], [3, "--r3"], [4, "--r4"], [5, "--r5"], [6, "--r6"], [8, "--r8"], [12, "--r12"], [Infinity, "--r99"]];
-const toneOf = (end) => (end === 1 ? "--rest" : end === 0 ? "--pos" : end < 0 ? "--away" : RAMP.find(([most]) => end <= most)[1]);
+const TONES = { 1: "--rest", 0: "--pos", "-1": "--away", "-2": "--r99", "-3": "--away" };
+const toneOf = (end) => TONES[end] ?? RAMP.find(([most]) => end <= most)[1];
 
-function drawMap() {
-  const { map, first, second } = shown;
-  const cells = readMap(map.name, map);
-  const canvas = byId("map");
-  const [pen, wide] = prepareCanvas(canvas, canvas.clientWidth || 400);
-  const size = wide / cells.length;
+/* The map with one pixel for each square. Enlarged afterwards, it has no seams. */
+function smallMap(cells) {
+  const small = document.createElement("canvas");
+  small.width = small.height = cells.length;
+  const pen = small.getContext("2d");
   const colors = {};
   cells.forEach((row, j) =>
     row.forEach((end, i) => {
       const name = toneOf(end);
       pen.fillStyle = colors[name] ??= color(name);
-      pen.fillRect(i * size, wide - (j + 1) * size, size + 0.6, size + 0.6);
+      pen.fillRect(i, cells.length - 1 - j, 1, 1);
     }));
+  return small;
+}
+
+function drawMap() {
+  const { map, first, second } = shown;
+  const canvas = byId("map");
+  const [pen, wide] = prepareCanvas(canvas, canvas.clientWidth || 400);
+  pen.imageSmoothingEnabled = false;
+  pen.drawImage(smallMap(readMap(map.name, map)), 0, 0, wide, wide);
   const spot = (value) => ((value + map.reach) / (2 * map.reach)) * wide;
   pen.lineWidth = 3;
   for (const one of [-1, 1])
@@ -48,7 +57,7 @@ function describeMap() {
   [strengths[map.dials[0]], strengths[map.dials[1]]] = [first, second];
   const end = endsUp(map, strengths, map.setting);
   byId("mapsays").innerHTML = `Across <strong>${minus(first.toFixed(2))}</strong>, up <strong>${minus(second.toFixed(2))}</strong>: it <strong>${inWords(end)}</strong>.`;
-  byId("maptrace").innerHTML = drawTrace(saysWhile(map, strengths, map.setting), { name: "Readout over 64 steps" });
+  byId("maptrace").innerHTML = drawTrace(saysWhile(map, strengths, map.setting), { name: "Readout over 64 steps", dot: 2.2 });
 }
 
 function showMap(changed) {

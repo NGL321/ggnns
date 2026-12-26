@@ -47,7 +47,6 @@ def finds_back(slope, strengths=STRENGTHS):
     return arrives
 
 
-
 def sees_nothing(loss, slope):
     """[polymer, strength]: the polymer says something wrong, but the slope is exactly 0, so there's no way to tell where to go."""
     return (loss > 1e-12) & (slope == 0)

@@ -70,7 +70,22 @@ class Run {
 /* The strengths that a polymer has by its name: 1 or -1. */
 const signs = (polymer) => polymer.wires.map(([, , does]) => (does === "control" ? 0 : does));
 
-/* What it ends up doing while a setting is held: 1 rests, 2 or more is the length of a rhythm, 0 never repeats, -1 runs away. */
+/* By how much a tiny difference grows per step, as a logarithm. The slopes follow it, if no dial adds anything to them. */
+function growthOfDifferences(run, setting, steps = 4000) {
+  let total = 0;
+  for (let i = 0; i < run.count; i++) run.slopes[i] = 1 / (i + 2);
+  for (let step = 0; step < steps; step++) {
+    run.step(HELD[setting]);
+    const size = Math.hypot(...run.slopes.subarray(0, run.count));
+    if (size < 1e-200) return -Infinity;
+    total += Math.log(size);
+    for (let i = 0; i < run.count; i++) run.slopes[i] /= size;
+  }
+  return total / steps;
+}
+
+/* What it ends up doing while a setting is held: 1 rests, and 2 or more is the length of a rhythm. 0 is chaos, -1 runs away,
+   -2 swings on without an exact rhythm, and -3 grows slowly, like a count. */
 function endsUp(polymer, strengths, setting, { settle = 4000, watched = 1200, longest = 400 } = {}) {
   const run = new Run(polymer, strengths);
   const seen = [];
@@ -83,7 +98,7 @@ function endsUp(polymer, strengths, setting, { settle = 4000, watched = 1200, lo
     seen.push(run.now.slice(0, run.count));
     most = Math.max(most, run.largest());
   }
-  if (most > 4 && most > 1.5 * Math.max(1, before) && most > 1.2 * Math.max(...seen.slice(0, 300).flatMap((values) => [...values].map(Math.abs)))) return -1;
+  if (most > 4 && most > 1.5 * Math.max(1, before) && most > 1.2 * Math.max(...seen.slice(0, 300).flatMap((values) => [...values].map(Math.abs)))) return -3;
   const start = watched - 2 * longest;
   const repeats = (length) => {
     for (let step = start; step + length < watched; step++)
@@ -91,10 +106,11 @@ function endsUp(polymer, strengths, setting, { settle = 4000, watched = 1200, lo
     return true;
   };
   for (let length = 1; length <= longest; length++) if (repeats(length)) return length;
-  return 0;
+  return growthOfDifferences(run, setting) > 0.002 ? 0 : -2;
 }
 
-const inWords = (end) => (end === 1 ? "comes to rest" : end > 1 ? `keeps a rhythm of ${end} steps` : end === 0 ? "never repeats, but stays within bounds" : "runs away");
+const ENDINGS = { 1: "comes to rest", 0: "never repeats, but stays within bounds", "-1": "runs away", "-2": "swings on without an exact rhythm", "-3": "counts on without end" };
+const inWords = (end) => ENDINGS[end] ?? `keeps a rhythm of ${end} steps`;
 
 /* What the readout says over some steps while a setting is held. It ends where the numbers get out of hand. */
 function saysWhile(polymer, strengths, setting, steps = 64) {

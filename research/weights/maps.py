@@ -31,7 +31,13 @@ def maps(bench, places, size, reach=REACH):
             changed[rows, listener, source] = value.ravel()
     found = long_run(some.with_weights(changed))
     names = np.select(
-        [found.ends == REST, found.ends == RHYTHM, found.ends == CHAOS, np.isin(found.ends, (GROWS, RUNS_AWAY)), found.ends == UNCLEAR],
+        [
+            found.ends == REST,
+            found.ends == RHYTHM,
+            found.ends == CHAOS,
+            np.isin(found.ends, (GROWS, RUNS_AWAY)),
+            found.ends == UNCLEAR,
+        ],
         [RESTS, found.lengths, WANDERS, ESCAPES, UNKNOWN],
     )
     return names.reshape(len(places), size, size, len(SETTINGS)).transpose(0, 3, 1, 2)

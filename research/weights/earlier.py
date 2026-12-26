@@ -4,7 +4,6 @@ import numpy as np
 
 from research.compiled import compiled, pointer
 from research.weights.dials import dial_wires
-from research.weights.lasting import lasting
 from research.weights.weighted import FAST, NEURONS, drawn
 
 SMALL = 1e-9
@@ -47,7 +46,9 @@ def told_by_eigenvalues(bench):
     names = []
     for place in range(len(bench)):
         size = bench.neurons[place]
-        largest = np.abs(_visible(bench.weights[place, :size, :size], bench.weights[place, :size, NEURONS : NEURONS + 2])).max(initial=0)
+        largest = np.abs(
+            _visible(bench.weights[place, :size, :size], bench.weights[place, :size, NEURONS : NEURONS + 2])
+        ).max(initial=0)
         name = "keeps or grows" if abs(largest - 1) < 1e-6 else "fades" if largest < 1 else "explodes"
         names.append("gone" if largest < 1e-3 else name)
     return np.array(names)
@@ -132,6 +133,9 @@ def _word(random, steps):
 
 def agree(told, found):
     """How often the eigenvalues tell the same as the test with a tap."""
-    same = (told == found) | ((told == "keeps or grows") & np.isin(found, ("keeps", "grows"))) | ((told == "fades") & (found == "gone"))
+    same = (
+        (told == found)
+        | ((told == "keeps or grows") & np.isin(found, ("keeps", "grows")))
+        | ((told == "fades") & (found == "gone"))
+    )
     return same.mean()
-

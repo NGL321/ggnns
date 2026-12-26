@@ -56,7 +56,7 @@ function drawLoss() {
   const height = (loss) => Math.log10(Math.max(TINY, Math.min(1e4, loss)) / 1e-5) / 9;
   const y = (loss) => floor - 6 - Math.max(0, height(loss)) * (floor - 16);
   pen.fillStyle = color("--back");
-  back.forEach((leads, column) => leads && pen.fillRect((column / COLUMNS) * wide, 0, wide / COLUMNS + 0.6, floor));
+  for (const [from, to] of stretches(back)) pen.fillRect((from / COLUMNS) * wide, 0, ((to - from) / COLUMNS) * wide, floor);
   pen.fillStyle = color("--pick");
   pen.fillRect(x(polymer.start) - 1.5, 0, 3, floor);
   losses.forEach(([loss, slope], column) => {

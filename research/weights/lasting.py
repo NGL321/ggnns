@@ -25,7 +25,9 @@ def lasting(bench):
     for other in (off, steady):
         for tapped, plain in (((tap, other), (off, other)), ((other, tap), (other, off))):
             with_tap, without = bench.run(*tapped), bench.run(*plain)
-            found = np.maximum(found, _name(np.abs(with_tap - without), np.maximum(np.abs(with_tap), np.abs(without)).max(axis=1)))
+            found = np.maximum(
+                found, _name(np.abs(with_tap - without), np.maximum(np.abs(with_tap), np.abs(without)).max(axis=1))
+            )
     return np.array(LASTING)[found]
 
 

@@ -21,15 +21,13 @@ const visited = remembering((polymer, setting, settle = 700, shown = 110) =>
 function drawVisited() {
   const { polymer, setting, strength } = chosen;
   const columns = visited(`${polymer.name} ${setting}`, polymer, setting);
-  const sorted = columns.flat().sort((one, other) => one - other);
-  const at = (share) => sorted[Math.floor(share * (sorted.length - 1))] ?? 0;
-  const [low, high] = [Math.min(-0.2, at(0.03) * 1.15), Math.max(0.5, at(0.97) * 1.15)];
+  const [low, high] = heights(columns);
   const [pen, wide, tall] = prepareCanvas(byId("visited"), 260);
   const floor = tall - 22;
   const x = (value) => ((value + FAR) / (2 * FAR)) * wide;
   const y = (value) => 8 + ((high - value) / (high - low)) * (floor - 14);
   pen.fillStyle = color("--soft");
-  columns.forEach((said, column) => said.length || pen.fillRect((column / COLUMNS) * wide, 0, wide / COLUMNS + 0.6, floor));
+  for (const [from, to] of stretches(columns.map((said) => !said.length))) pen.fillRect((from / COLUMNS) * wide, 0, ((to - from) / COLUMNS) * wide, floor);
   pen.fillRect(0, y(0) - 0.75, wide, 1.5);
   markOnes(pen, x, floor);
   pen.fillStyle = color("--ink");
@@ -39,6 +37,13 @@ function drawVisited() {
   });
   markChosen(pen, x(strength), floor);
   writeScale(pen, x, tall);
+}
+
+/* What the chart has room for. A few strengths lead to huge values, and those are cut off. */
+function heights(columns) {
+  const kept = columns.filter((said) => said.length);
+  const at = (values, share) => values.sort((one, other) => one - other)[Math.round(share * (values.length - 1))] ?? 0;
+  return [Math.min(-0.2, at(kept.map((said) => Math.min(...said)), 0.08) * 1.2), Math.max(0.5, at(kept.map((said) => Math.max(...said)), 0.92) * 1.2)];
 }
 
 function markOnes(pen, x, floor) {
@@ -61,7 +66,7 @@ function describeDial() {
   const { polymer, strength, setting } = chosen;
   const strengths = turnedTo(polymer, strength);
   byId("dialsays").innerHTML = `At <strong>${minus(strength.toFixed(2))}</strong> it <strong>${inWords(endsUp(polymer, strengths, setting))}</strong> while ${setting === "nothing" ? "nothing is on" : `${setting} ${setting === "A and B" ? "are" : "is"} on`}.`;
-  byId("dialtrace").innerHTML = drawTrace(saysWhile(polymer, strengths, setting), { name: "Readout over 64 steps" });
+  byId("dialtrace").innerHTML = drawTrace(saysWhile(polymer, strengths, setting), { name: "Readout over 64 steps", dot: 2.2 });
 }
 
 function showDial(changed = {}) {
@@ -71,6 +76,7 @@ function showDial(changed = {}) {
     byId("strength").value = chosen.strength;
     byId("dialdrawing").innerHTML = drawPolymer(changed.polymer, { labels: true, dials: [changed.polymer.dial] });
     byId("dialnote").textContent = changed.polymer.note;
+    for (const list of document.querySelectorAll(".dialpolymer")) list.value = DIALS.indexOf(changed.polymer);
   }
   pressOne(document.querySelectorAll("[data-held]"), (button) => button.dataset.held === chosen.setting);
   pressOne(document.querySelectorAll("[data-soft]"), (button) => Number(button.dataset.soft) === chosen.softness);
@@ -80,14 +86,12 @@ function showDial(changed = {}) {
 }
 
 function startDial() {
-  const list = byId("dialpolymer");
-  list.innerHTML = DIALS.map((one, place) => `<option value="${place}">${one.name}</option>`).join("");
-  list.addEventListener("change", () => showDial({ polymer: DIALS[list.value] }));
-  for (const [id, step] of [["dialbefore", -1], ["dialafter", 1]])
-    byId(id).addEventListener("click", () => {
-      list.value = (Number(list.value) + step + DIALS.length) % DIALS.length;
-      showDial({ polymer: DIALS[list.value] });
-    });
+  for (const list of document.querySelectorAll(".dialpolymer")) {
+    list.innerHTML = DIALS.map((one, place) => `<option value="${place}">${one.name}</option>`).join("");
+    list.addEventListener("change", () => showDial({ polymer: DIALS[list.value] }));
+  }
+  for (const button of document.querySelectorAll("[data-dialstep]"))
+    button.addEventListener("click", () => showDial({ polymer: DIALS[(DIALS.indexOf(chosen.polymer) + Number(button.dataset.dialstep) + DIALS.length) % DIALS.length] }));
   byId("strength").addEventListener("input", (event) => showDial({ strength: Number(event.target.value) }));
   for (const button of document.querySelectorAll("[data-held]")) button.addEventListener("click", () => showDial({ setting: button.dataset.held }));
   for (const button of document.querySelectorAll("[data-soft]")) button.addEventListener("click", () => showDial({ softness: Number(button.dataset.soft) }));

@@ -6,8 +6,7 @@
 <meta name="claude:search" content="Interactive page on small neural-network graphs (polymers of up to three monomers) with real-valued weights: bifurcation diagrams for one weight, maps for two, which combinations of weights matter, which families survive weights that are off, line attractors against flip-flops, chaos, and a first look at the loss landscape for learning.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /*STYLE*/
 </style>
@@ -21,7 +20,7 @@
 <section>
 <h2>In short</h2>
 <ul class="short">
-<li><b>Most weights don’t matter.</b> However many wires there are, each mixer brings one number that counts. The rest is a choice of units.</li>
+<li><b>Most weights don’t matter.</b> Each monomer brings at most one number that counts: a mixer its dial, and a switch the level at which it closes. The rest is a choice of units.</li>
 <li><b>Most of what we found is about the graph.</b> With every weight off by up to 5%, polymers stay in their family in {{STAY5}} of cases.</li>
 <li><b>An amount needs exact weights, a choice doesn’t.</b> A loop that holds an amount fails at an error of 1%. Two switches that hold each other shut don’t mind 20%.</li>
 <li><b>±1 is the most special choice there is.</b> It sits on the borders between behaviors, {{SPECIAL}} times as often as other weights do.</li>
@@ -31,8 +30,8 @@
 
 <section id="onedial">
 <h2>Turn a dial</h2>
-<p>These polymers have one weight that matters, on the wire with the golden knob. For every strength, the chart shows all values that the readout keeps visiting.</p>
-<div class="pickers" style="--columns:1"><label for="dialpolymer">Polymer<span class="choose"><button type="button" id="dialbefore" aria-label="Previous polymer">‹</button><select id="dialpolymer"></select><button type="button" id="dialafter" aria-label="Next polymer">›</button></span></label></div>
+<p>These polymers have one weight that matters, on the wire with the golden knob. Turn it, and see what the polymer ends up doing. For every strength, the chart shows all values that the readout keeps visiting.</p>
+<div class="pickers" style="--columns:1"><label for="dialpolymer">Polymer<span class="choose"><button type="button" data-dialstep="-1" aria-label="Previous polymer">‹</button><select id="dialpolymer" class="dialpolymer"></select><button type="button" data-dialstep="1" aria-label="Next polymer">›</button></span></label></div>
 <div class="pair wide-left">
 <div class="pane">
 <canvas id="visited" role="img" aria-label="All values that the readout keeps visiting, for every strength of the dial"></canvas>
@@ -72,17 +71,17 @@
 <div id="maptrace" class="chart"></div>
 </div>
 </div>
-<p>The four golden points are the only ones we had looked at so far. In all three groups, they sit next to a border far more often than chance:</p>
-<div class="scroll"><table class="narrow"><thead><tr><th>Within 2% of a border</th><th>±1</th><th>Any other weights</th></tr></thead><tbody>{{BORDERS}}</tbody></table></div>
+<p>The four golden points are the only ones we had looked at so far, and they’re anything but typical. How often is a border close by?</p>
+<div class="scroll"><table class="narrow"><thead><tr><th>A border within 2%</th><th>±1</th><th>Any other weights</th></tr></thead><tbody>{{BORDERS}}</tbody></table></div>
 </section>
 
 <section id="which">
 <h2>Which weights matter?</h2>
 <p>Take a mixer that hears B, and also A through a relay. It has three wires, with the strengths <i>p</i> (A to relay), <i>q</i> (relay to mixer) and <i>r</i> (B to mixer).</p>
 <div class="scroll" data-tex="\text{mixer}(t+2)\;=\;\underbrace{q}_{\text{relay to mixer}}\;\underbrace{p\,A(t)}_{\text{relay at }t+1}\;+\;\underbrace{r}_{B\text{ to mixer}}B(t+1)\;=\;\overbrace{\;r\;}^{\text{units}}\Big(\;\overbrace{\frac{p\,q}{r}}^{\text{the dial}}A(t)\;+\;B(t+1)\Big)"></div>
-<p>Double what a neuron hears, and let everyone who listens to it listen half as hard. Nobody else notices. So each neuron comes with a free choice of units, and what’s left are the dials: one for each mixer, whatever else is around it. This is a known symmetry of such networks (<a href="https://arxiv.org/abs/1506.02617">Neyshabur and others</a>).</p>
-<div class="scroll"><table class="narrow"><thead><tr><th>Dials</th><th>Polymers</th></tr></thead><tbody>{{DIALCOUNTS}}</tbody></table></div>
-<p>A control has no strength of its own, because a switch is on or off. It has a level instead, and here it’s one half.</p>
+<p>Double what a neuron hears, and let everyone who listens to it listen half as hard. Nobody else notices. So each neuron comes with a free choice of units, which is a known symmetry of such networks (<a href="https://arxiv.org/abs/1506.02617">Neyshabur and others</a>). What’s left are the dials, one for each mixer. A switch that another monomer controls brings one more number, the level at which it closes. On this page, that’s one half. Relays, keepers and turners bring nothing.</p>
+<p>So <b>each monomer brings one number at most</b>. On average, a polymer has {{WIRES}} wires with a strength, but only {{NUMBERS}} numbers that count.</p>
+<div class="scroll"><table class="narrow"><thead><tr><th>Numbers that count</th><th>Polymers</th></tr></thead><tbody>{{NUMBERCOUNTS}}</tbody></table></div>
 </section>
 
 <section>
@@ -126,7 +125,7 @@
 <tr><td>Eigenvalues tell what a tap leaves, if there’s no switch.</td><td>Still true, in {{EIGENLOW}} to {{EIGENHIGH}} of cases.</td></tr>
 <tr><td>Every hole in the graph has a delay and a sign.</td><td>And a strength. There’s exactly one dial for every hole, if A, B and the push count as one place.</td></tr>
 <tr><td>A switch makes a polymer forget.</td><td>With a switch, only {{REMEMBERS}} remember something for good, and with weights from ⅓ to 3, {{REMEMBERSWIDE}}. That’s about the graph.</td></tr>
-<tr><td>Changing between calm networks never makes them grow. That takes four monomers.</td><td>Almost. In fewer than 1 in 2,000 draws, the matrices would allow it with three, by a few percent per step at most.</td></tr>
+<tr><td>Changing between calm networks never makes them grow. That takes four monomers.</td><td>Almost. In fewer than 1 in 2,000 draws, the matrices would allow it with three.</td></tr>
 <tr><td>Small readouts are whole numbers, so many polymers are finite machines.</td><td>With 5% off, {{ROUNDS5}} still round to the same numbers after 2,000 steps.</td></tr>
 <tr><td>One polymer can shuffle five states into any order.</td><td>It’s one of the sturdiest. With 20% off it still does the same in {{SHUFFLE20}} of draws, because its switches keep wiping out errors. With ⅓ to 3 times, in {{SHUFFLEWIDE}}.</td></tr>
 </tbody></table></div>
@@ -135,10 +134,10 @@
 <section>
 <h2>What this means for learning</h2>
 <p>Suppose everything about a polymer is right except for its one dial. The chart shows how far its answers are from the right ones, for every strength. Learning goes downhill. In the green part, small steps downhill lead home.</p>
+<div class="pickers" style="--columns:1"><label for="losspolymer">Polymer<span class="choose"><button type="button" data-dialstep="-1" aria-label="Previous polymer">‹</button><select id="losspolymer" class="dialpolymer"></select><button type="button" data-dialstep="1" aria-label="Next polymer">›</button></span></label></div>
 <div class="pane">
-<h3 id="lossname"></h3>
 <canvas id="loss" role="img" aria-label="How wrong the polymer is, for every strength of the dial"></canvas>
-<p class="note">Height: mean squared error on random signals, on a logarithmic scale. The polymer is the one chosen under “Turn a dial”.</p>
+<p class="note">Height: mean squared error on random signals, on a logarithmic scale.</p>
 <fieldset class="segments"><legend>Its switches</legend><button type="button" data-soft="0">On or off</button><button type="button" data-soft="0.1">Closing smoothly</button></fieldset>
 <p id="losssays" aria-live="polite"></p>
 </div>
@@ -151,7 +150,7 @@
 <li><b>A switch that’s on or off can’t be learned by its slope.</b> In {{BLIND}} of these polymers there are strengths at which the answers are wrong and the slope is exactly zero. With a smooth switch it’s {{BLINDGRADED}}.</li>
 <li><b>Borders are cliffs.</b> Where the behavior changes, the error can jump. For recurrent networks of ReLU neurons, <a href="https://arxiv.org/abs/2310.17561">Eisenmann and others</a> proved that some borders make gradients vanish or explode.</li>
 <li><b>Hold amounts in keepers.</b> A loop that has to learn to be exactly 1 has a valley about 1/<i>T</i> wide for a memory of <i>T</i> steps, with a cliff on one side.</li>
-<li><b>Learn the dials, not the weights.</b> There’s one per mixer. Everything else only changes units.</li>
+<li><b>Learn the dials, not the weights.</b> There’s one per mixer, and one level for each switch. Everything else only changes units.</li>
 </ul>
 </section>
 
@@ -159,14 +158,15 @@
 <h2>Open questions</h2>
 <ol>
 <li>Which switch should learn: one that closes smoothly, or one that’s strict when it runs and only pretends to be smooth while it learns?</li>
-<li>Is a polymer the graph alone, or the graph with its place on the map? One wiring can hold up to six behaviors in one picture.</li>
+<li>Is a polymer the graph alone, or the graph with its place on the map? The same wiring can rest, swing, run away or go chaotic.</li>
 <li>Would brains and trained networks sit near these borders, or keep away from them?</li>
 </ol>
 </section>
 </main>
-<footer><p>All {{ALL}} wirings of up to three monomers. Each share in the first three tables comes from 16 draws of all weights. A and B are 0 or 1. Chaos means that small differences grow while everything stays within bounds. It turned up in {{CHAOS}} polymers in 100 draws from ⅓ to 3, all of them with three monomers. Code and tables are in the repository, on the branch <code>weights</code>.</p>
+<footer><p>All {{ALL}} wirings of up to three monomers. The shares for families and memories come from 16 draws of all weights. A and B are 0 or 1. Chaos means that small differences grow while everything stays within bounds. It turned up in {{CHAOS}} polymers in 100 draws from ⅓ to 3, all of them with three monomers. Code and tables are in the repository, on the branch <code>weights</code>.</p>
 <p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
 <span id="probe"></span>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="data.js"></script>
 <script>
 {

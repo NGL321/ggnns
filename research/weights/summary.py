@@ -116,11 +116,21 @@ def one_dial():
 
 def where_walls_are(found):
     """How many polymers with one dial have no wall at all, one at 1, one at 1/2, and only others."""
-    at = lambda place: np.array([any(abs(wall - place) < 0.02 * place for wall in walls) for walls in found.walls])  # noqa: E731
+    at = lambda place: np.array([any(abs(wall - place) < 0.02 * place for wall in walls) for walls in found.walls])
     any_wall = np.array([bool(walls) for walls in found.walls])
-    return {"none": int((~any_wall).sum()), "at 1": int(at(1).sum()), "at 1/2": int(at(0.5).sum()), "only elsewhere": int((any_wall & ~at(1) & ~at(0.5)).sum())}
+    return {
+        "none": int((~any_wall).sum()),
+        "at 1": int(at(1).sum()),
+        "at 1/2": int(at(0.5).sum()),
+        "only elsewhere": int((any_wall & ~at(1) & ~at(0.5)).sum()),
+    }
 
 
 def earlier():
     """statement: {spread: share}"""
     return {row.pop("statement"): {spread: float(share) for spread, share in row.items()} for row in read("earlier")}
+
+
+def borders():
+    """number of dials: (share of polymers within 2% of a border with weights of 1 and -1, and with any others)"""
+    return {row["dials"]: (float(row["at 1 and -1"]), float(row["anywhere from 1/3 to 3"])) for row in read("borders")}
