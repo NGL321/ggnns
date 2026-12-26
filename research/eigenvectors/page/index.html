@@ -227,7 +227,7 @@ footer li{margin-bottom:6px}
 <p>Two switches that close each other, with both signals on. A control really has a weight of −20. So if both are open, each rests at 1/21, and around that point one step does this:</p>
 <div class="scroll" data-tex="\begin{aligned}\underbrace{\begin{bmatrix}0&-20\\-20&0\end{bmatrix}}_{\text{both open}}\begin{bmatrix}1\\-1\end{bmatrix}&=\underbrace{20}_{\lambda}\begin{bmatrix}1\\-1\end{bmatrix}\\[4pt]\begin{bmatrix}0&-20\\-20&0\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}&=\underbrace{-20}_{\lambda}\begin{bmatrix}1\\1\end{bmatrix}\end{aligned}">(1, −1) is multiplied by 20, and (1, 1) by −20</div>
 <p>The first pattern is the decision: the smallest lead grows until one switch closes the other. The second is a tie: if both signals arrive in the same step, the switches open and close together forever.</p>
-<button type="button" class="link" data-show="switch(A, switch(B, ↩switch))">See it above</button></div>
+<button type="button" class="link" data-show="switch(A, switch(B, ↩1st switch))">See it above</button></div>
 <div class="pane"><h3>The clock</h3>
 <p>A switch that closes itself through a relay, while A is held. It rests at 1/21 as well, and there one step does this:</p>
 <div class="scroll" data-tex="\underbrace{\begin{bmatrix}0&1\\-20&0\end{bmatrix}}_{\text{open}}\begin{bmatrix}1\\4.47i\end{bmatrix}=\underbrace{4.47i}_{\lambda}\begin{bmatrix}1\\4.47i\end{bmatrix}">(1, 4.47i) is multiplied by 4.47i</div>
@@ -782,7 +782,7 @@ element("play").addEventListener("click", play);
 for (const button of document.querySelectorAll("[data-show]")) button.addEventListener("click", () => showByName(button.dataset.show));
 
 fillMenu();
-startWith(POLYMERS.findIndex((one) => one.name === "mixer(A, mixer(B, −↩mixer))"));
+startWith(POLYMERS.findIndex((one) => one.name === "mixer(A, mixer(B, −↩1st mixer))"));
 
 const LOOPS = {
   keeper: { neurons: 1, sign: 1, balanced: "a holder" },
