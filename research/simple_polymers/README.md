@@ -2,6 +2,8 @@
 
 What can you build from two or three monomers, and do the results fall into families? This experiment builds every polymer of that size, runs each one, and sorts them by what they do.
 
+> **Correction, 25 December 2026.** A control has a weight of −20 here, so one below zero pushes its switch further open. A switch is meant to be on or off. With strict switches (`strict=True` in `behaviors.py`), 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch aren't affected. The numbers and the atlas below still use −20.
+
 - `python census.py` builds and tests them, and prints the counts below.
 - `python wobble.py` checks which memories survive weights that are a little off.
 - `python build_atlas.py` writes `atlas/index.html`, a page where you can compare all polymers of two monomers.
