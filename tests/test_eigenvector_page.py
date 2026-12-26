@@ -1,6 +1,7 @@
 """The page that draws every eigenvector: it is up to date, and its numbers and its own code are right."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,13 @@ def test_numbers_on_the_page_for_two_monomers():
 def test_the_page_is_up_to_date():
     for name, text in build().items():
         assert (PAGE / name).read_text(encoding="utf-8") == text, "run build_page.py"
+
+
+def test_every_polymer_that_the_page_asks_for_is_there():
+    asked = re.findall(r'data-show="([^"]+)"', (PAGE / "template.html").read_text(encoding="utf-8"))
+    asked += re.findall(r'one\.name === "([^"]+)"', (PAGE / "explorer.js").read_text(encoding="utf-8"))
+    data = (PAGE / "data.js").read_text(encoding="utf-8")
+    assert len(asked) == 6 and all(json.dumps(name, ensure_ascii=False) in data for name in asked)
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js to run the page's code")
