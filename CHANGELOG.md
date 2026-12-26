@@ -23,6 +23,7 @@ What a user would notice, newest first. The reasons are in the commit messages.
 ### Fixed
 
 - `parse` went on forever if a block was called, for example, `inner.inner` next to another block called `inner`.
+- In the research on polymers, 1,558 short names stood for two polymers each. Every polymer has a name of its own now.
 
 ## 0.1.0
 

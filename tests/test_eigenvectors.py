@@ -19,7 +19,9 @@ from find_eigenvectors import find_eigenvectors
 from graph import graph
 from guess import share_guessed
 from laplacian import laplacian
+from list_polymers import list_polymers
 from loops import dials, loop_groups, loop_signs
+from names import short_name
 from polymers import Bench, Polymer, census, family
 from read_family import read_family, read_from_eigenvalues
 from roots import roots
@@ -174,3 +176,10 @@ def test_loops():
 def test_the_table_is_up_to_date():
     with open(TABLES / "eigenvectors.csv", newline="", encoding="utf-8") as file:
         assert list(csv.reader(file)) == [list(map(str, row)) for row in eigenvector_rows(2)], "run write_tables.py"
+
+
+def test_every_polymer_has_a_name_of_its_own():
+    polymers = [polymer for size in (1, 2, 3) for polymer in list_polymers(size)]
+    names = list(map(short_name, polymers))
+    assert len(set(names)) == len(names)
+    assert "relay(relay(switch(A, ↩1st relay)))" in names and "relay(relay(switch(A, ↩2nd relay)))" in names
