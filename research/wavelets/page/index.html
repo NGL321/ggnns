@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eigenvectors as wavelets</title>
+<meta name="claude:search" content="Interactive page that tests an idea: use the eigenvectors of small neural-network graphs as wavelets and compose large networks from them like an inverse wavelet transform. Haar wavelets from relays and mixers, networks built from a chosen spectrum, how few pieces signals need, wavelet trees for trained weights, and eigenvalues that follow the rhythms of a predicted signal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+.heat{display:block;width:100%;height:auto}
+.heat text{font:600 8.5px Inter,system-ui,sans-serif;fill:var(--ink)}
+.dials{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 6px}
+.dials label{font-weight:600;font-size:14px;display:block}
+.dials output{float:right;font-variant-numeric:tabular-nums}
+.verdicts td:last-child{width:9em;font-weight:600}
+.verdicts td:first-child{font-weight:500}
+.lines svg{display:block;width:100%}
+.gains div{grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em}
+@media(max-width:560px){.gains div{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3em;font-size:14px}}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gains .both{position:relative;height:20px;background:none}
+.gains .both i{position:absolute;inset:0 auto 0 0;height:20px}
+.gains .both i:first-child{background:var(--pos)}
+.gains .both i:last-child{background:var(--neg)}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Eigenvectors as wavelets</h1>
+<p>The idea: take the eigenvectors of simple polymers as wavelets, and build large networks the way an inverse wavelet transform builds a signal. Maybe the spectrum even explains what a network can predict. This page puts pressure on that.</p>
+</header>
+<main>
+<section>
+<h2>What holds and what breaks</h2>
+<table class="verdicts">
+<thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td>There’s a wavelet among the simple polymers</td><td>Yes</td></tr>
+<tr><td>Choose a spectrum, and you get a network</td><td>Yes</td></tr>
+<tr><td>Every network without switches is made of small loops</td><td>Yes, exactly</td></tr>
+<tr><td>Eigenvectors are wavelets</td><td>Only in nested networks</td></tr>
+<tr><td>Trained weights are made that way</td><td>Hardly</td></tr>
+<tr><td>The spectrum says what a network can predict</td><td>Yes, once it listens to itself</td></tr>
+<tr><td>It explains all that a network does</td><td>No, switches do the rest</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>Build a network from its spectrum</h2>
+<p>Take eight neurons and Haar’s wavelets: all together, one half against the other, quarters, neighbors. Say how much of each pattern should be left after one step. That fixes every weight.</p>
+<div class="pane">
+<div class="dials">
+<label for="last0">All together<output id="lastsays0"></output><input type="range" id="last0" min="-1" max="1" step="0.1"></label>
+<label for="last1">Halves<output id="lastsays1"></output><input type="range" id="last1" min="-1" max="1" step="0.1"></label>
+<label for="last2">Quarters<output id="lastsays2"></output><input type="range" id="last2" min="-1" max="1" step="0.1"></label>
+<label for="last3">Neighbors<output id="lastsays3"></output><input type="range" id="last3" min="-1" max="1" step="0.1"></label>
+</div>
+<div class="segments"><button type="button" data-preset="nested">Large scales last</button><button type="button" data-preset="together">Only the sum lasts</button><button type="button" data-preset="apart">All alike</button><button type="button" data-preset="flips">Neighbors trade places</button></div>
+</div>
+<div class="pair">
+<div class="pane"><h3>The network</h3><div id="boxes"></div><p class="note">Rows hear, columns send.</p></div>
+<div class="pane"><h3>Its eigenvectors</h3><div id="eigenrows"></div><p class="note">One per row. They’re always the same. Only how long they last changes.</p></div>
+</div>
+<div class="pane"><h3>Tap a neuron, and watch the scales go</h3>
+<div class="segments" role="group" aria-label="Neuron to tap"><button type="button" data-tap="0">1</button><button type="button" data-tap="1">2</button><button type="button" data-tap="2">3</button><button type="button" data-tap="3">4</button><button type="button" data-tap="4">5</button><button type="button" data-tap="5">6</button><button type="button" data-tap="6">7</button><button type="button" data-tap="7">8</button></div>
+<div id="response"></div><p class="note">Neurons from top to bottom, steps from left to right. The pattern gets coarser as small scales die out.</p></div>
+<div class="scroll" data-tex="\underbrace{W}_{\text{weights}}=\sum_k\;\underbrace{\lambda_k}_{\substack{\text{what is left of}\\\text{pattern }k\text{ after a step}}}\;\underbrace{h_k h_k^{\top}}_{\substack{\text{wavelet }k\text{: hears it}\\\text{and says it again}}}">W = sum over k of λ(k) h(k) h(k)ᵀ</div>
+<p>This is an inverse wavelet transform, with eigenvalues where a signal has its coefficients. What it makes are boxes inside boxes: modules of modules. So the idea works as a way to <i>design</i> networks with a memory for every scale.</p>
+</section>
+
+<section>
+<h2>The wavelet among the polymers</h2>
+<div class="pair">
+<div class="pane"><div class="drawing" data-polymer='{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1]]}'></div><p>Adds a signal to its own past.</p></div>
+<div class="pane"><div class="drawing" data-polymer='{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1]]}'></div><p>Subtracts the two.</p></div>
+</div>
+<p>Sum and difference: that’s Haar’s wavelet, the first there was. Do the same with the sums again, with twice as many relays each time, and you get the whole transform. A mixer that halves what it hears puts both back together. Built from relays and mixers and run step by step, it rebuilds a random signal exactly, two steps later per level.</p>
+<p>Sum and difference are also the eigenvectors of two neurons that push each other equally. So a wavelet transform really is made of the smallest eigenvectors there are.</p>
+</section>
+
+<section>
+<h2>Every network without switches is a row of small loops</h2>
+<p>Turn the idea around: take a network apart into its eigenvectors. Each one becomes a small polymer, and mixers join them on both sides.</p>
+<div class="scroll" data-tex="\underbrace{y_t}_{\substack{\text{what it says }t\text{ steps}\\\text{after a tap}}}=\sum_k\;\underbrace{m_k}_{\text{mixer out}}\;\underbrace{\lambda_k^{\,t}}_{\substack{\text{one small loop}\\\text{for each eigenvalue}}}\;\underbrace{e_k}_{\text{mixer in}}">y(t) = sum over k of m(k) λ(k)^t e(k)</div>
+<ul>
+<li><b>A real eigenvalue</b> is a leaky keeper.</li>
+<li><b>Two complex ones</b> are a damped turner.</li>
+<li><b>A zero</b> is a relay. Repeated ones make a chain.</li>
+</ul>
+<p>I took apart all 7,910 polymers without a switch and put them together again. Every one says the same as before after every tap, to eleven digits, and none needs more than six loops. It’s also how the <a href="https://arxiv.org/abs/2303.06349">Linear Recurrent Unit</a> is built: a row of damped turners between mixers.</p>
+</section>
+
+<section>
+<h2>Rebuilding proves nothing. Few pieces do.</h2>
+<p>Any full set of patterns can rebuild any signal, even random ones. So the question is how many it takes.</p>
+<div class="pane">
+<div class="segments" role="group" aria-label="Signal"><button type="button" data-signal="photo line">Line of a photo</button><button type="button" data-signal="jumps">Jumps</button><button type="button" data-signal="swings">Swings</button><button type="button" data-signal="noise">Noise</button></div>
+<div class="segments" role="group" aria-label="Pieces"><button type="button" data-pieces="wavelets">Wavelets</button><button type="button" data-pieces="waves">Waves</button><button type="button" data-pieces="random">Random pieces</button></div>
+<label for="howmany" class="note">Number of pieces</label><input type="range" id="howmany" min="1" max="256">
+<div class="lines" id="rebuilt"></div>
+<p id="piecessays" aria-live="polite"></p>
+</div>
+<table>
+<thead><tr><th scope="col">Pieces for 95% of a signal</th><th scope="col">Wavelets</th><th scope="col">Waves</th><th scope="col">Random</th></tr></thead>
+<tbody>
+<tr><td>Jumps</td><td>8</td><td>16</td><td>142</td></tr>
+<tr><td>Lines of photos</td><td>12</td><td>26</td><td>143</td></tr>
+<tr><td>Three swings</td><td>137</td><td>14</td><td>142</td></tr>
+<tr><td>Noise</td><td>141</td><td>142</td><td>141</td></tr>
+</tbody></table>
+<p>Medians for 200 signals of 256 steps. Waves are the eigenvectors of a ring: they spread evenly over all its neurons. So polymers bring both dictionaries. Which one is good depends on the signals, not on the network.</p>
+</section>
+
+<section>
+<h2>Are trained weights made that way?</h2>
+<p>If large networks were composed like this, their weights should come apart like this. So I took 14 weight matrices from trained networks: one that detects speech, one that tells file types, and a small one for digits. In each, the two most similar neurons become their sum and their difference, then the next two, and so on, as long as it helps. Then I kept a tenth of the numbers. How much of the weights do they hold?</p>
+<div class="bars gains"><div><span>Digits, from the picture</span><span class="both"><i style="width:53.0%"></i><i style="width:43.0%"></i></span><b>+10.0</b></div>
+<div><span>Digits, second layer</span><span class="both"><i style="width:55.3%"></i><i style="width:44.8%"></i></span><b>+10.5</b></div>
+<div><span>Speech, convolution 1</span><span class="both"><i style="width:95.5%"></i><i style="width:92.8%"></i></span><b>+2.7</b></div>
+<div><span>Speech, convolution 2</span><span class="both"><i style="width:73.6%"></i><i style="width:71.7%"></i></span><b>+1.9</b></div>
+<div><span>Speech, convolution 3</span><span class="both"><i style="width:93.3%"></i><i style="width:93.2%"></i></span><b>+0.1</b></div>
+<div><span>Speech, convolution 4</span><span class="both"><i style="width:97.8%"></i><i style="width:97.8%"></i></span><b>+0.0</b></div>
+<div><span>Speech, LSTM to itself, input gate</span><span class="both"><i style="width:55.4%"></i><i style="width:54.3%"></i></span><b>+1.0</b></div>
+<div><span>Speech, LSTM to itself, forget gate</span><span class="both"><i style="width:52.8%"></i><i style="width:51.5%"></i></span><b>+1.3</b></div>
+<div><span>Speech, LSTM to itself, content</span><span class="both"><i style="width:60.0%"></i><i style="width:58.6%"></i></span><b>+1.4</b></div>
+<div><span>Speech, LSTM to itself, output gate</span><span class="both"><i style="width:55.5%"></i><i style="width:54.4%"></i></span><b>+1.1</b></div>
+<div><span>Speech, LSTM from below, content</span><span class="both"><i style="width:63.6%"></i><i style="width:60.4%"></i></span><b>+3.2</b></div>
+<div><span>File types, convolution</span><span class="both"><i style="width:48.3%"></i><i style="width:47.4%"></i></span><b>+0.9</b></div>
+<div><span>File types, answer</span><span class="both"><i style="width:53.1%"></i><i style="width:49.8%"></i></span><b>+3.3</b></div>
+<div><span>File types, bytes</span><span class="both"><i style="width:57.6%"></i><i style="width:48.9%"></i></span><b>+8.6</b></div></div>
+<p class="note"><i class="key" style="background:var(--neg)"></i>the weights as they are &nbsp; <i class="key" style="background:var(--pos)"></i>added by wavelet trees, in points</p>
+<p>The trees help in all 14, by up to 10 points. With the same weights in random order, they never help by even one. So neurons in trained networks do come in similar groups. But the networks that are really in use gain just 0 to 9 points, 1.4 in the middle case, and three quarters of all gains come from single pairs. There’s little sign of scales on top of scales.</p>
+<p>The eigenvectors of the speech network’s recurrent weights aren’t local either. They spread over 55 to 60 of its 128 neurons, almost like those of random weights.</p>
+</section>
+
+<section>
+<h2>Does the spectrum say what a network can predict?</h2>
+<p>A network of 16 neurons without switches learns to predict the next value of a signal made of three swings. The gold rings are the rhythms of the signal. After 6,000 rounds the signal changes to three others.</p>
+<div class="pair">
+<div class="pane"><div class="segments" role="group" aria-label="Which eigenvalues"><button type="button" data-view="loop">It hears itself</button><button type="button" data-view="alone">Its wires alone</button></div><div class="chart" id="plane" style="max-width:300px;margin:auto"></div></div>
+<div class="pane"><p id="lessonsays" aria-live="polite"></p><input type="range" id="lesson" min="0" aria-label="Training round"><p><button type="button" class="button" id="playlesson">Train it</button></p>
+<p>Look at its wires alone, and the rhythms are nowhere. Feed its own prediction back in place of the signal, and they’re all there, to three digits. When the signal changes, they move along.</p></div>
+</div>
+<div class="scroll" data-tex="x_{t+1}=\big(\underbrace{W}_{\text{wires}}+\underbrace{e\,m^{\top}}_{\substack{\text{its own prediction}\\\text{comes back in}}}\big)\,x_t">x(t + 1) = (W + e mᵀ) x(t), with what it hears through e and what it says through m</div>
+<p>It has to be so: to carry on a signal by itself, a linear network must contain the signal’s rhythms. In control theory this is the <a href="https://doi.org/10.1016/0005-1098%2876%2990006-6">internal model principle</a>. And it does carry on. Here it hears 40 steps, and then only itself:</p>
+<div class="pane"><div class="lines" id="free"></div><p class="note">Gray: the signal. Pink: what the network says. The shaded part is what it heard.</p></div>
+<p><b>But the spectrum isn’t enough.</b> Swap the wires for others with exactly the same eigenvalues, and the error goes from 0.4% to 93%. Which pattern is fed and which is read matters just as much.</p>
+</section>
+
+<section>
+<h2>What’s left for the switches</h2>
+<p>Now the rhythm depends on a cue: slow while it’s off, fast while it’s on. A network without switches hears the cue, too, but misses 12.7% of what can vary. Shut one half of its neurons while the cue is off, and the other half while it’s on, and only 0.6% is missed. 0.5% of that is noise that nobody can predict.</p>
+<div class="pair">
+<div class="pane"><h3>Cue off</h3><div class="chart" id="cueoff" style="max-width:240px;margin:auto"></div></div>
+<div class="pane"><h3>Cue on</h3><div class="chart" id="cueon" style="max-width:240px;margin:auto"></div></div>
+</div>
+<p>Each setting of the switches has a spectrum of its own, and each has the right rhythm. The switches don’t add to the spectrum. They choose one.</p>
+<p>Some things have no spectrum at all. Toss two coins and ask for “one or the other, but not both”. The best that a linear network can say is ½, always. Two switches and a mixer get it right every time.</p>
+<p>So the idea survives in this form: <b>the spectrum says what a network can keep and carry on, and the switches say which spectrum is in charge.</b> <a href="https://doi.org/10.1109/tcs.1985.1085649">Boyd and Chua</a> proved in 1985 that a linear memory with a nonlinear readout is enough for everything that slowly forgets.</p>
+</section>
+
+<section>
+<h2>Who had it before</h2>
+<ul>
+<li><a href="https://proceedings.mlr.press/v32/kondor14.pdf">Kondor and colleagues 2014</a> take large symmetric matrices apart into small rotations, and call the result wavelets.</li>
+<li><a href="https://doi.org/10.1016/j.acha.2010.04.005">Hammond and colleagues 2011</a> make wavelets for any graph from its Laplacian.</li>
+<li><a href="https://arxiv.org/abs/2505.12161">WaLRUS</a> (2025) is a recurrent network whose state holds the wavelet coefficients of its past. According to its authors, it rebuilds signals with spikes better than networks made of waves or polynomials.</li>
+</ul>
+<p>As far as I know, nobody has composed networks <i>with switches</i> this way.</p>
+</section>
+
+<section>
+<h2>Questions</h2>
+<ol>
+<li>As a way to design networks, this works. Should the first superstructures be boxes inside boxes, with a chosen memory for each scale?</li>
+<li>Should each setting of the switches get a spectrum of its own, one per task?</li>
+<li>Trained weights gain so little from scales. Is that the networks, or the way they are trained?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at simple polymers. All code and tables are in the repository, on the branch <code>wavelets</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Heat maps, lines and planes. Pink is positive, blue is negative. */
+const tint = (value, top) => (Math.abs(value) < 1e-3 ? "none" : `color-mix(in srgb, var(--${value > 0 ? "pos" : "neg"}) ${Math.round(12 + 88 * Math.min(1, Math.abs(value) / top))}%, var(--pane))`);
+
+function drawHeat(rows, { cell = 24, top = 1, numbers = false, name = "" } = {}) {
+  const [tall, wide] = [rows.length, rows[0].length];
+  const cells = rows.flatMap((row, i) => row.map((value, j) => `<rect x="${j * cell + 0.7}" y="${i * cell + 0.7}" width="${cell - 1.4}" height="${cell - 1.4}" rx="${cell / 8}" fill="${tint(value, top)}" stroke="var(--soft)"/>`
+    + (numbers && Math.abs(value) >= 0.005 ? `<text x="${(j + 0.5) * cell}" y="${(i + 0.5) * cell + 3}" text-anchor="middle">${minus(value.toFixed(2)).replace("0.", ".")}</text>` : "")));
+  return `<svg class="heat" viewBox="0 0 ${wide * cell} ${tall * cell}" role="img" aria-label="${name}">${cells.join("")}</svg>`;
+}
+
+/* `lines` is [[values, color, width], ...]. `shade` marks the first steps. */
+function drawLines(lines, { name, tall = 150, shade = 0 } = {}) {
+  const wide = 640;
+  const all = lines.flatMap(([values]) => values);
+  const [low, high] = [Math.min(...all), Math.max(...all)];
+  const steps = Math.max(...lines.map(([values]) => values.length)) - 1;
+  const x = (step) => 6 + (step / steps) * (wide - 12);
+  const y = (value) => 8 + ((high - value) / (high - low || 1)) * (tall - 16);
+  const drawn = lines.map(([values, color, width]) => `<path d="M${values.map((value, step) => `${x(step).toFixed(1)} ${y(value).toFixed(1)}`).join("L")}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round"/>`);
+  return `<svg viewBox="0 0 ${wide} ${tall}" preserveAspectRatio="none" style="height:${tall}px" role="img" aria-label="${name}">${shade ? `<rect x="6" y="2" width="${x(shade) - 6}" height="${tall - 4}" rx="6" fill="var(--soft)" opacity=".6"/>` : ""}${drawn.join("")}</svg>`;
+}
+
+/* Eigenvalues around the circle of size 1. Rings are where the rhythms of the signal are. */
+function drawPlane(values, rhythms, name) {
+  const reach = 1.25;
+  const at = (value) => 100 + (value / reach) * 94;
+  const rings = rhythms.flatMap((rhythm) => [1, -1].map((side) => [Math.cos(2 * Math.PI * rhythm), side * Math.sin(2 * Math.PI * rhythm)])).map(([re, im]) => `<circle cx="${at(re)}" cy="${at(im)}" r="8" fill="none" stroke="var(--pick)" stroke-width="3"/>`);
+  const dots = values.map(([re, im]) => `<circle cx="${at(re)}" cy="${at(-im)}" r="4" fill="var(--pos)"/>`);
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${name}"><path d="M6 100H194M100 6V194" stroke="var(--soft)" stroke-width="2"/><circle cx="100" cy="100" r="${94 / reach}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/>${rings.join("")}${dots.join("")}</svg>`;
+}
+
+/* Haar's wavelets: sums and differences of two, then again of the sums. */
+function haarBasis(size) {
+  if (size === 1) return [[1]];
+  const half = haarBasis(size / 2);
+  const root = Math.SQRT1_2;
+  const sums = half.map((row) => row.flatMap((value) => [value * root, value * root]));
+  const differences = half.map((_, i) => [...Array(size)].map((__, j) => (j === 2 * i ? root : j === 2 * i + 1 ? -root : 0)));
+  return [...sums, ...differences];
+}
+
+/* 0 for the sum of all, 1 for halves, 2 for quarters, ... */
+const levelOf = (row) => (row ? Math.floor(Math.log2(row)) + 1 : 0);
+
+const weigh = (basis, amounts) => basis[0].map((_, i) => basis[0].map((__, j) => basis.reduce((sum, row, k) => sum + amounts[k] * row[i] * row[j], 0)));
+const through = (matrix, values) => matrix.map((row) => row.reduce((sum, weight, j) => sum + weight * values[j], 0));
+
+/* Choose how long each scale lasts, and get the network. */
+const EIGHT = haarBasis(8);
+const LASTS = [1, 0.8, 0.5, 0];
+const PRESETS = { nested: [1, 0.8, 0.5, 0], together: [1, 0, 0, 0], apart: [0.9, 0.9, 0.9, 0.9], flips: [0, 0, 0, -1] };
+let tapped = 0;
+
+function showNested() {
+  const amounts = EIGHT.map((_, row) => LASTS[levelOf(row)]);
+  const matrix = weigh(EIGHT, amounts);
+  byId("boxes").innerHTML = drawHeat(matrix, { top: 0.6, numbers: true, name: `Weights: ${matrix.map((row) => row.map((value) => value.toFixed(2)).join(" ")).join("; ")}` });
+  let values = matrix.map((_, i) => (i === tapped ? 1 : 0));
+  const film = [values];
+  for (let step = 0; step < 15; step++) film.push((values = through(matrix, values)));
+  byId("response").innerHTML = drawHeat(matrix.map((_, neuron) => film.map((now) => now[neuron])), { cell: 16, top: 0.5, name: "What each neuron says after the tap, step by step" });
+  byId("eigenrows").innerHTML = drawHeat(EIGHT, { top: 0.75, name: "Its eigenvectors, one per row" });
+  LASTS.forEach((value, level) => {
+    byId(`last${level}`).value = value;
+    byId(`lastsays${level}`).textContent = minus(value.toFixed(1));
+  });
+  pressOne(document.querySelectorAll("[data-tap]"), (button) => Number(button.dataset.tap) === tapped);
+}
+
+function startNested() {
+  LASTS.forEach((_, level) => byId(`last${level}`).addEventListener("input", ({ target }) => ((LASTS[level] = Number(target.value)), showNested())));
+  for (const button of document.querySelectorAll("[data-preset]")) button.addEventListener("click", () => (PRESETS[button.dataset.preset].forEach((value, level) => (LASTS[level] = value)), showNested()));
+  for (const button of document.querySelectorAll("[data-tap]")) button.addEventListener("click", () => ((tapped = Number(button.dataset.tap)), showNested()));
+  showNested();
+}
+
+/* Rebuild a signal from its largest pieces, with three dictionaries. */
+const LONG = 256;
+const rebuild = { signal: "photo line", dictionary: "wavelets", pieces: 12 };
+
+function waves() {
+  const rows = [[...Array(LONG)].map(() => 1)];
+  for (let rhythm = 1; rhythm <= LONG / 2; rhythm++) {
+    rows.push([...Array(LONG)].map((_, t) => Math.cos((2 * Math.PI * rhythm * t) / LONG)));
+    if (rhythm < LONG / 2) rows.push([...Array(LONG)].map((_, t) => Math.sin((2 * Math.PI * rhythm * t) / LONG)));
+  }
+  return rows.map(unit);
+}
+
+const unit = (row) => {
+  const size = Math.hypot(...row);
+  return row.map((value) => value / size);
+};
+
+/* Random directions, each made square to all earlier ones. */
+function randomPieces() {
+  let seed = 7;
+  const toss = () => ((seed = (seed * 48271) % 2147483647) / 2147483647) * 2 - 1;
+  const rows = [];
+  for (let i = 0; i < LONG; i++) {
+    let row = [...Array(LONG)].map(() => toss() + toss() + toss());
+    for (const other of rows) {
+      const shared = row.reduce((sum, value, t) => sum + value * other[t], 0);
+      row = row.map((value, t) => value - shared * other[t]);
+    }
+    rows.push(unit(row));
+  }
+  return rows;
+}
+
+const makers = { wavelets: () => haarBasis(LONG), waves, random: randomPieces };
+const known = {};
+const dictionary = (name) => (known[name] ??= makers[name]());
+
+function showPieces() {
+  const signal = SIGNALS[rebuild.signal];
+  const average = signal.reduce((sum, value) => sum + value, 0) / LONG;
+  const centered = signal.map((value) => value - average);
+  const rows = dictionary(rebuild.dictionary);
+  const amounts = rows.map((row, i) => [row.reduce((sum, value, t) => sum + value * centered[t], 0), i]).sort((one, other) => Math.abs(other[0]) - Math.abs(one[0]));
+  const result = Array(LONG).fill(average);
+  let kept = 0;
+  const all = centered.reduce((sum, value) => sum + value * value, 0);
+  for (const [amount, i] of amounts.slice(0, rebuild.pieces)) {
+    kept += amount * amount;
+    rows[i].forEach((value, t) => (result[t] += amount * value));
+  }
+  let enough = 0;
+  for (let sum = 0; sum < 0.95 * all; enough++) sum += amounts[enough][0] ** 2;
+  byId("rebuilt").innerHTML = drawLines([[signal, "var(--mute)", 1.5], [result, "var(--pos)", 2.4]], { name: `${rebuild.signal}, rebuilt from ${rebuild.pieces} pieces` });
+  byId("piecessays").textContent = `${plural(rebuild.pieces, "piece")} of 256 ${rebuild.pieces === 1 ? "carries" : "carry"} ${Math.round((100 * kept) / all)}% of this signal. 95% ${enough === 1 ? "takes" : "take"} ${enough}.`;
+  byId("howmany").value = rebuild.pieces;
+  pressOne(document.querySelectorAll("[data-signal]"), (button) => button.dataset.signal === rebuild.signal);
+  pressOne(document.querySelectorAll("[data-pieces]"), (button) => button.dataset.pieces === rebuild.dictionary);
+}
+
+function startPieces() {
+  for (const button of document.querySelectorAll("[data-signal]")) button.addEventListener("click", () => ((rebuild.signal = button.dataset.signal), showPieces()));
+  for (const button of document.querySelectorAll("[data-pieces]")) button.addEventListener("click", () => ((rebuild.dictionary = button.dataset.pieces), showPieces()));
+  byId("howmany").addEventListener("input", ({ target }) => ((rebuild.pieces = Number(target.value)), showPieces()));
+  showPieces();
+}
+
+/* A small network learns to predict one signal, and then another. */
+const lesson = { at: 0, view: "loop", playing: null };
+const snapshots = [...PREDICTION.first.map((one) => ({ ...one, signal: 0 })), ...PREDICTION.second.map((one) => ({ ...one, signal: 1 }))];
+
+function showLesson() {
+  const now = snapshots[lesson.at];
+  byId("plane").innerHTML = drawPlane(now[lesson.view], PREDICTION.rhythms[now.signal], "Eigenvalues of the network, and rings where the signal has its own");
+  byId("lesson").value = lesson.at;
+  byId("lessonsays").textContent = `${now.signal ? "Second" : "First"} signal, after ${plural((lesson.at - now.signal * PREDICTION.first.length) * PREDICTION.every, "round")}: it misses ${now.error >= 1 ? "more than all" : `${(100 * now.error).toFixed(1)}%`} of what can vary.`;
+  pressOne(document.querySelectorAll("[data-view]"), (button) => button.dataset.view === lesson.view);
+}
+
+function playLesson() {
+  clearInterval(lesson.playing);
+  if (lesson.playing) {
+    lesson.playing = null;
+  } else {
+    if (lesson.at === snapshots.length - 1) lesson.at = 0;
+    lesson.playing = setInterval(() => {
+      lesson.at++;
+      if (lesson.at >= snapshots.length - 1) playLesson();
+      showLesson();
+    }, 180);
+  }
+  byId("playlesson").textContent = lesson.playing ? "Stop" : "Train it";
+}
+
+function startTraining() {
+  byId("lesson").max = snapshots.length - 1;
+  byId("lesson").addEventListener("input", ({ target }) => ((lesson.at = Number(target.value)), showLesson()));
+  byId("playlesson").addEventListener("click", playLesson);
+  for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click", () => ((lesson.view = button.dataset.view), showLesson()));
+  const [truth, said] = PREDICTION.free;
+  byId("free").innerHTML = drawLines([[truth, "var(--mute)", 4], [said, "var(--pos)", 1.8]], { name: "The signal, and what the network says when it only hears itself", shade: PREDICTION.heard });
+  byId("cueoff").innerHTML = drawPlane(PREDICTION.cueoff, [PREDICTION.cued[0]], "Eigenvalues while the cue is off");
+  byId("cueon").innerHTML = drawPlane(PREDICTION.cueon, [PREDICTION.cued[1]], "Eigenvalues while the cue is on");
+  lesson.at = PREDICTION.first.length - 1;
+  showLesson();
+}
+
+preparePage();
+startNested();
+startPieces();
+startTraining();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+preparePage();
+startNested();
+startPieces();
+startTraining();

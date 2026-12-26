@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eigenvectors as wavelets</title>
+<meta name="claude:search" content="Interactive page that tests an idea: use the eigenvectors of small neural-network graphs as wavelets and compose large networks from them like an inverse wavelet transform. Haar wavelets from relays and mixers, networks built from a chosen spectrum, how few pieces signals need, wavelet trees for trained weights, and eigenvalues that follow the rhythms of a predicted signal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Eigenvectors as wavelets</h1>
+<p>The idea: take the eigenvectors of simple polymers as wavelets, and build large networks the way an inverse wavelet transform builds a signal. Maybe the spectrum even explains what a network can predict. This page puts pressure on that.</p>
+</header>
+<main>
+<section>
+<h2>What holds and what breaks</h2>
+<table class="verdicts">
+<thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td>There’s a wavelet among the simple polymers</td><td>Yes</td></tr>
+<tr><td>Choose a spectrum, and you get a network</td><td>Yes</td></tr>
+<tr><td>Every network without switches is made of small loops</td><td>Yes, exactly</td></tr>
+<tr><td>Eigenvectors are wavelets</td><td>Only in nested networks</td></tr>
+<tr><td>Trained weights are made that way</td><td>Hardly</td></tr>
+<tr><td>The spectrum says what a network can predict</td><td>Yes, once it listens to itself</td></tr>
+<tr><td>It explains all that a network does</td><td>No, switches do the rest</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>Build a network from its spectrum</h2>
+<p>Take eight neurons and Haar’s wavelets: all together, one half against the other, quarters, neighbors. Say how much of each pattern should be left after one step. That fixes every weight.</p>
+<div class="pane">
+<div class="dials">
+<label for="last0">All together<output id="lastsays0"></output><input type="range" id="last0" min="-1" max="1" step="0.1"></label>
+<label for="last1">Halves<output id="lastsays1"></output><input type="range" id="last1" min="-1" max="1" step="0.1"></label>
+<label for="last2">Quarters<output id="lastsays2"></output><input type="range" id="last2" min="-1" max="1" step="0.1"></label>
+<label for="last3">Neighbors<output id="lastsays3"></output><input type="range" id="last3" min="-1" max="1" step="0.1"></label>
+</div>
+<div class="segments"><button type="button" data-preset="nested">Large scales last</button><button type="button" data-preset="together">Only the sum lasts</button><button type="button" data-preset="apart">All alike</button><button type="button" data-preset="flips">Neighbors trade places</button></div>
+</div>
+<div class="pair">
+<div class="pane"><h3>The network</h3><div id="boxes"></div><p class="note">Rows hear, columns send.</p></div>
+<div class="pane"><h3>Its eigenvectors</h3><div id="eigenrows"></div><p class="note">One per row. They’re always the same. Only how long they last changes.</p></div>
+</div>
+<div class="pane"><h3>Tap a neuron, and watch the scales go</h3>
+<div class="segments" role="group" aria-label="Neuron to tap"><button type="button" data-tap="0">1</button><button type="button" data-tap="1">2</button><button type="button" data-tap="2">3</button><button type="button" data-tap="3">4</button><button type="button" data-tap="4">5</button><button type="button" data-tap="5">6</button><button type="button" data-tap="6">7</button><button type="button" data-tap="7">8</button></div>
+<div id="response"></div><p class="note">Neurons from top to bottom, steps from left to right. The pattern gets coarser as small scales die out.</p></div>
+<div class="scroll" data-tex="\underbrace{W}_{\text{weights}}=\sum_k\;\underbrace{\lambda_k}_{\substack{\text{what is left of}\\\text{pattern }k\text{ after a step}}}\;\underbrace{h_k h_k^{\top}}_{\substack{\text{wavelet }k\text{: hears it}\\\text{and says it again}}}">W = sum over k of λ(k) h(k) h(k)ᵀ</div>
+<p>This is an inverse wavelet transform, with eigenvalues where a signal has its coefficients. What it makes are boxes inside boxes: modules of modules. So the idea works as a way to <i>design</i> networks with a memory for every scale.</p>
+</section>
+
+<section>
+<h2>The wavelet among the polymers</h2>
+<div class="pair">
+<div class="pane"><div class="drawing" data-polymer='{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,1],["A",1,1]]}'></div><p>Adds a signal to its own past.</p></div>
+<div class="pane"><div class="drawing" data-polymer='{"kinds":["mixer","relay"],"wires":[["A",0,1],[[1,0],0,-1],["A",1,1]]}'></div><p>Subtracts the two.</p></div>
+</div>
+<p>Sum and difference: that’s Haar’s wavelet, the first there was. Do the same with the sums again, with twice as many relays each time, and you get the whole transform. A mixer that halves what it hears puts both back together. Built from relays and mixers and run step by step, it rebuilds a random signal exactly, two steps later per level.</p>
+<p>Sum and difference are also the eigenvectors of two neurons that push each other equally. So a wavelet transform really is made of the smallest eigenvectors there are.</p>
+</section>
+
+<section>
+<h2>Every network without switches is a row of small loops</h2>
+<p>Turn the idea around: take a network apart into its eigenvectors. Each one becomes a small polymer, and mixers join them on both sides.</p>
+<div class="scroll" data-tex="\underbrace{y_t}_{\substack{\text{what it says }t\text{ steps}\\\text{after a tap}}}=\sum_k\;\underbrace{m_k}_{\text{mixer out}}\;\underbrace{\lambda_k^{\,t}}_{\substack{\text{one small loop}\\\text{for each eigenvalue}}}\;\underbrace{e_k}_{\text{mixer in}}">y(t) = sum over k of m(k) λ(k)^t e(k)</div>
+<ul>
+<li><b>A real eigenvalue</b> is a leaky keeper.</li>
+<li><b>Two complex ones</b> are a damped turner.</li>
+<li><b>A zero</b> is a relay. Repeated ones make a chain.</li>
+</ul>
+<p>I took apart all 7,910 polymers without a switch and put them together again. Every one says the same as before after every tap, to eleven digits, and none needs more than six loops. It’s also how the <a href="https://arxiv.org/abs/2303.06349">Linear Recurrent Unit</a> is built: a row of damped turners between mixers.</p>
+</section>
+
+<section>
+<h2>Rebuilding proves nothing. Few pieces do.</h2>
+<p>Any full set of patterns can rebuild any signal, even random ones. So the question is how many it takes.</p>
+<div class="pane">
+<div class="segments" role="group" aria-label="Signal"><button type="button" data-signal="photo line">Line of a photo</button><button type="button" data-signal="jumps">Jumps</button><button type="button" data-signal="swings">Swings</button><button type="button" data-signal="noise">Noise</button></div>
+<div class="segments" role="group" aria-label="Pieces"><button type="button" data-pieces="wavelets">Wavelets</button><button type="button" data-pieces="waves">Waves</button><button type="button" data-pieces="random">Random pieces</button></div>
+<label for="howmany" class="note">Number of pieces</label><input type="range" id="howmany" min="1" max="256">
+<div class="lines" id="rebuilt"></div>
+<p id="piecessays" aria-live="polite"></p>
+</div>
+<table>
+<thead><tr><th scope="col">Pieces for 95% of a signal</th><th scope="col">Wavelets</th><th scope="col">Waves</th><th scope="col">Random</th></tr></thead>
+<tbody>
+<tr><td>Jumps</td><td>8</td><td>16</td><td>142</td></tr>
+<tr><td>Lines of photos</td><td>12</td><td>26</td><td>143</td></tr>
+<tr><td>Three swings</td><td>137</td><td>14</td><td>142</td></tr>
+<tr><td>Noise</td><td>141</td><td>142</td><td>141</td></tr>
+</tbody></table>
+<p>Medians for 200 signals of 256 steps. Waves are the eigenvectors of a ring: they spread evenly over all its neurons. So polymers bring both dictionaries. Which one is good depends on the signals, not on the network.</p>
+</section>
+
+<section>
+<h2>Are trained weights made that way?</h2>
+<p>If large networks were composed like this, their weights should come apart like this. So I took 14 weight matrices from trained networks: one that detects speech, one that tells file types, and a small one for digits. In each, the two most similar neurons become their sum and their difference, then the next two, and so on, as long as it helps. Then I kept a tenth of the numbers. How much of the weights do they hold?</p>
+<div class="bars gains">{{GAINS}}</div>
+<p class="note"><i class="key" style="background:var(--neg)"></i>the weights as they are &nbsp; <i class="key" style="background:var(--pos)"></i>added by wavelet trees, in points</p>
+<p>The trees help in all 14, by up to 10 points. With the same weights in random order, they never help by even one. So neurons in trained networks do come in similar groups. But the networks that are really in use gain just 0 to 9 points, 1.4 in the middle case, and three quarters of all gains come from single pairs. There’s little sign of scales on top of scales.</p>
+<p>The eigenvectors of the speech network’s recurrent weights aren’t local either. They spread over 55 to 60 of its 128 neurons, almost like those of random weights.</p>
+</section>
+
+<section>
+<h2>Does the spectrum say what a network can predict?</h2>
+<p>A network of 16 neurons without switches learns to predict the next value of a signal made of three swings. The gold rings are the rhythms of the signal. After 6,000 rounds the signal changes to three others.</p>
+<div class="pair">
+<div class="pane"><div class="segments" role="group" aria-label="Which eigenvalues"><button type="button" data-view="loop">It hears itself</button><button type="button" data-view="alone">Its wires alone</button></div><div class="chart" id="plane" style="max-width:300px;margin:auto"></div></div>
+<div class="pane"><p id="lessonsays" aria-live="polite"></p><input type="range" id="lesson" min="0" aria-label="Training round"><p><button type="button" class="button" id="playlesson">Train it</button></p>
+<p>Look at its wires alone, and the rhythms are nowhere. Feed its own prediction back in place of the signal, and they’re all there, to three digits. When the signal changes, they move along.</p></div>
+</div>
+<div class="scroll" data-tex="x_{t+1}=\big(\underbrace{W}_{\text{wires}}+\underbrace{e\,m^{\top}}_{\substack{\text{its own prediction}\\\text{comes back in}}}\big)\,x_t">x(t + 1) = (W + e mᵀ) x(t), with what it hears through e and what it says through m</div>
+<p>It has to be so: to carry on a signal by itself, a linear network must contain the signal’s rhythms. In control theory this is the <a href="https://doi.org/10.1016/0005-1098%2876%2990006-6">internal model principle</a>. And it does carry on. Here it hears 40 steps, and then only itself:</p>
+<div class="pane"><div class="lines" id="free"></div><p class="note">Gray: the signal. Pink: what the network says. The shaded part is what it heard.</p></div>
+<p><b>But the spectrum isn’t enough.</b> Swap the wires for others with exactly the same eigenvalues, and the error goes from 0.4% to 93%. Which pattern is fed and which is read matters just as much.</p>
+</section>
+
+<section>
+<h2>What’s left for the switches</h2>
+<p>Now the rhythm depends on a cue: slow while it’s off, fast while it’s on. A network without switches hears the cue, too, but misses 12.7% of what can vary. Shut one half of its neurons while the cue is off, and the other half while it’s on, and only 0.6% is missed. 0.5% of that is noise that nobody can predict.</p>
+<div class="pair">
+<div class="pane"><h3>Cue off</h3><div class="chart" id="cueoff" style="max-width:240px;margin:auto"></div></div>
+<div class="pane"><h3>Cue on</h3><div class="chart" id="cueon" style="max-width:240px;margin:auto"></div></div>
+</div>
+<p>Each setting of the switches has a spectrum of its own, and each has the right rhythm. The switches don’t add to the spectrum. They choose one.</p>
+<p>Some things have no spectrum at all. Toss two coins and ask for “one or the other, but not both”. The best that a linear network can say is ½, always. Two switches and a mixer get it right every time.</p>
+<p>So the idea survives in this form: <b>the spectrum says what a network can keep and carry on, and the switches say which spectrum is in charge.</b> <a href="https://doi.org/10.1109/tcs.1985.1085649">Boyd and Chua</a> proved in 1985 that a linear memory with a nonlinear readout is enough for everything that slowly forgets.</p>
+</section>
+
+<section>
+<h2>Who had it before</h2>
+<ul>
+<li><a href="https://proceedings.mlr.press/v32/kondor14.pdf">Kondor and colleagues 2014</a> take large symmetric matrices apart into small rotations, and call the result wavelets.</li>
+<li><a href="https://doi.org/10.1016/j.acha.2010.04.005">Hammond and colleagues 2011</a> make wavelets for any graph from its Laplacian.</li>
+<li><a href="https://arxiv.org/abs/2505.12161">WaLRUS</a> (2025) is a recurrent network whose state holds the wavelet coefficients of its past. According to its authors, it rebuilds signals with spikes better than networks made of waves or polynomials.</li>
+</ul>
+<p>As far as I know, nobody has composed networks <i>with switches</i> this way.</p>
+</section>
+
+<section>
+<h2>Questions</h2>
+<ol>
+<li>As a way to design networks, this works. Should the first superstructures be boxes inside boxes, with a chosen memory for each scale?</li>
+<li>Should each setting of the switches get a spectrum of its own, one per task?</li>
+<li>Trained weights gain so little from scales. Is that the networks, or the way they are trained?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at simple polymers. All code and tables are in the repository, on the branch <code>wavelets</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
