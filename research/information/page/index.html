@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What simple polymers know</title>
+<meta name="claude:search" content="Interactive page on information and causality in small neural-network graphs built from relays, mixers, switches, keepers and turners: how many bits each one has to keep, which past signals change what it says, which can be read off, and what it knows from A and B alone or only together.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+.shares{display:flex;gap:3px;height:26px;margin:6px 0 10px}
+.shares i{display:block;border-radius:4px;min-width:3px}
+.shares+.legend i{border-radius:3px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 16px}
+.kinds button{background:var(--pane);border:0;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font-size:15px;line-height:1.4}
+.kinds b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
+.kinds svg{display:block;width:100%;height:auto;max-height:110px;margin:4px 0}
+.kinds small{color:var(--mute);font-size:14px}
+
+</style>
+</head>
+<body>
+<header>
+<h1>What simple polymers know</h1>
+<p>Toss two coins at every step, and let them be A and B. What does a polymer still know about the tosses later on, how much does it have to keep for that, and which of them make a difference?</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Look at one</h2>
+<div class="segments" role="group" aria-label="Kind of memory"><button type="button" data-kind="">All</button><button type="button" data-kind="window">Window</button><button type="button" data-kind="modes">Modes</button><button type="button" data-kind="since a reset">Since a reset</button><button type="button" data-kind="tally">Tally</button><button type="button" data-kind="recording">Recording</button></div>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<p id="memorysays" aria-live="polite"></p>
+</div>
+<div class="pane">
+<h3>Bits it has to keep, step by step</h3>
+<div id="bits" class="chart"></div>
+</div>
+<div class="pane">
+<h3>If one signal had been different</h3>
+<p class="note">How often what it says now would change. Pink is A, blue is B, and the latest step is on the right.</p>
+<div id="flips" class="chart"></div>
+<p id="flipsays"></p>
+</div>
+<div class="pane">
+<h3>What it tells about one signal</h3>
+<p class="note">Bits that you learn about what it says from a single signal.</p>
+<div id="read" class="chart"></div>
+<h3>What it knows from whom</h3>
+<div id="shares"></div>
+</div>
+</div>
+<ul class="legend"></ul>
+<p class="note">The ringed monomer is the readout. A switch is exactly on or off here: a control above zero closes it, and any other does nothing.</p>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>There are five ways to remember.</b> They differ in how fast the bits to keep grow with time.</li>
+<li><b>Without a switch, it’s all or nothing.</b> A signal is gone after at most four steps, or it counts forever. Only a switch lets a polymer forget bit by bit.</li>
+<li><b>What came first can matter most.</b> That takes a switch, too.</li>
+<li><b>Making a difference isn’t the same as being readable.</b> In a keeper every signal counts, and none can be made out.</li>
+<li><b>Exactly one polymer says “one or the other, but not both”.</b> Neither signal alone tells anything about it.</li>
+</ul>
+</section>
+
+<section>
+<h2>Five ways to remember</h2>
+<p>Take two histories of tosses. If nothing that can still happen would ever make the polymer say something different, they’re the same <i>situation</i> to it. It never has to keep more than which situation it’s in.</p>
+<div class="scroll" data-tex="\underbrace{C_t}_{\text{bits to keep after }t\text{ steps}}=-\sum_{s}\;\underbrace{p_t(s)}_{\substack{\text{share of histories}\\\text{that end in situation }s}}\;\log_2 p_t(s)">C(t) = −Σ p log₂ p, where p is the share of histories that end in each situation</div>
+<p>For a keeper that hears A, the situation is the number of taps so far. For a relay, it’s just the last signal. All 23,809 polymers together say 9,073 different things, and those fall into five kinds. In 30 of them, no signal ever matters.</p>
+<div class="kinds">
+<button type="button" data-card="relay(relay(A))" data-show="relay(relay(A))"><b>Window</b><span class="draw"></span>A signal matters for a fixed number of steps. <small>No more than 4 here.</small></button>
+<button type="button" data-card="relay(switch(A, ↩relay))" data-show="relay(switch(A, ↩relay))"><b>Modes</b><span class="draw"></span>A fixed number of situations, but no limit on how long a signal can matter. <small>From 2 to 126 situations.</small></button>
+<button type="button" data-card="mixer(A, switch(↩mixer, B))" data-show="mixer(A, switch(↩mixer, B))"><b>Since a reset</b><span class="draw"></span>Ever more situations, but the memory gets wiped again and again. <small>The bits level off.</small></button>
+<button type="button" data-card="keeper(A)" data-show="keeper(A)"><b>Tally</b><span class="draw"></span>Something is counted. <small>Half a bit more each time the history doubles, for every count.</small></button>
+<button type="button" data-card="mixer(A, keeper(↩mixer))" data-show="mixer(A, keeper(↩mixer))"><b>Recording</b><span class="draw"></span>The order of the signals is kept. <small>Every step adds bits.</small></button>
+</div>
+<table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Without a switch</th><th scope="col">With a switch</th></tr></thead>
+<tbody>
+<tr><td>Window</td><td>883</td><td>1,110</td></tr>
+<tr><td>Modes</td><td>0</td><td>1,746</td></tr>
+<tr><td>Since a reset</td><td>0</td><td>488</td></tr>
+<tr><td>Tally</td><td>1,871</td><td>1,756</td></tr>
+<tr><td>Recording</td><td>925</td><td>264</td></tr>
+</tbody></table>
+<p>Situations are what <a href="https://doi.org/10.1103/physrevlett.63.105">Crutchfield and Young</a> call causal states, here for a machine <a href="https://arxiv.org/abs/1412.2690">with an input</a>.</p>
+</section>
+
+<section>
+<h2>The latest, all alike, or the first</h2>
+<p>Change a single toss in the past, leave all others as they were, and see if the polymer says something else now. This is an experiment on causes, not a correlation. How often it happens is that toss’s <a href="https://doi.org/10.1109/sfcs.1988.21923">influence</a>:</p>
+<div class="scroll" data-tex="\underbrace{I_k}_{\substack{\text{influence of the}\\\text{signal }k\text{ steps ago}}}=\Pr\big[\,\underbrace{y(h)}_{\substack{\text{what it says}\\\text{after history }h}}\neq\underbrace{y(h^{(k)})}_{\substack{\text{the same with that}\\\text{one signal flipped}}}\big]">I(k) = the share of histories h for which flipping the signal k steps ago changes what is said</div>
+<div class="pair three">
+<div class="pane"><h3>The latest</h3><div class="chart" data-flips="mixer(A, switch(↩mixer, B))"></div><p>4,202 polymers. This one adds up A until B wipes it.</p></div>
+<div class="pane"><h3>All alike</h3><div class="chart" data-flips="keeper(A)"></div><p>4,439 polymers. A keeper has one place for everything.</p></div>
+<div class="pane"><h3>The first</h3><div class="chart" data-flips="keeper(switch(A, ↩keeper))"></div><p>136 polymers. This keeper shuts its own door: what comes first gets in, and nothing after it.</p></div>
+</div>
+<p>In the remaining 296, nothing makes a difference any more after 20 steps. Without a switch, I<sub>k</sub> is always 0 or 1, never in between. So a polymer without a switch can’t half forget anything, as long as its weights are whole numbers.</p>
+</section>
+
+<section>
+<h2>Counting isn’t reading</h2>
+<p>In a keeper, flipping any past signal always changes the count. But look at the count alone, and one signal of the last eight tells you just 0.1 bits about it. The signal is in there, hidden by all the others.</p>
+<table>
+<thead><tr><th scope="col">Eight steps, one of the signals</th><th scope="col">Changes it</th><th scope="col">Can be read</th></tr></thead>
+<tbody>
+<tr><td>relay, the last signal</td><td>100%</td><td>1 bit</td></tr>
+<tr><td>keeper, any of them</td><td>100%</td><td>0.1 bits</td></tr>
+<tr><td>one or the other, not both</td><td>100%</td><td>0 bits</td></tr>
+</tbody></table>
+<p>So a correlation can miss a cause completely. Here that’s rare: it happens in 25 polymers, and all of them have a switch.</p>
+</section>
+
+<section>
+<h2>Alone or together</h2>
+<p>What a polymer says can depend on A’s history, on B’s, or on how the two fit together:</p>
+<div class="scroll" data-tex="\underbrace{H(y)}_{\substack{\text{bits of what}\\\text{is said now}}}=\underbrace{I(y;A)}_{\substack{\text{explained by}\\A\text{'s history}}}+\underbrace{I(y;B)}_{\substack{\text{explained by}\\B\text{'s history}}}+\underbrace{R}_{\substack{\text{only if you}\\\text{know both}}}">H(y) = I(y; A) + I(y; B) + R, where R needs both histories</div>
+<div class="pair">
+<div class="pane"><div data-card="mixer(switch(A, B), switch(B, A))"><span class="draw drawing"></span></div></div>
+<div class="pane"><h3>The one that needs both</h3><p>Two switches, each held shut by the other’s signal, and a mixer. It says 1 if A or B came, but not both.</p><p>Of the 3,771 polymers that hear both signals, it’s the only one where each signal alone explains nothing at all.</p><p><button type="button" class="button" data-show="mixer(switch(A, B), switch(B, A))">Look at it</button></p></div>
+</div>
+<p>With a switch, the two signals separately explain a median of 73% of what is said. Without one it’s only 62%. That sounds the wrong way round, but a sum hides its parts: 1 + 0 and 0 + 1 look the same.</p>
+</section>
+
+<section>
+<h2>What a wire carries</h2>
+<p>Swap what runs along one wire for an independent copy, and count the bits that are lost. That’s the <a href="https://doi.org/10.1214/13-aos1145">strength of a wire</a> as Janzing and colleagues define it.</p>
+<p>Into every monomer but the switch, all bits get through. A switch passes on a median of half of what its signal carries, and a third of what its control carries. I didn’t find a pattern beyond that.</p>
+</section>
+
+<section>
+<h2>What this view can’t see</h2>
+<ul>
+<li><b>Anything that needs no signal.</b> A clock that ticks by itself has nothing to know.</li>
+<li><b>Real noise.</b> The numbers are exact, so a polymer can keep tiny differences that a noisy one would lose. Recordings would suffer most.</li>
+<li><b>Other tosses.</b> With a rare B, a reset would come later, and the bits would be different ones.</li>
+</ul>
+</section>
+
+<section>
+<h2>Questions for you</h2>
+<ol>
+<li>Only switches let go bit by bit. Is that what they’re for?</li>
+<li>Is “what came first decides” something we want as a building block? It’s how a decision would look.</li>
+<li>Polymers keep about twice as many bits as they say. Is the rest waste, or what makes the next answer possible?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same 23,809 polymers. This one started from the raw list and knows nothing of the others. All code and tables are in the repository, on the branch <code>information</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Small charts for one polymer. */
+const signalColor = { A: "var(--pos)", B: "var(--neg)" };
+
+/* Bits to keep after each step. `values` stops where there were too many situations to go on. */
+function drawBits(values) {
+  const [wide, tall, left, bottom] = [340, 170, 30, 26];
+  const most = Math.max(2, Math.ceil(Math.max(...values)));
+  const x = (step) => left + (step / 20) * (wide - left - 10);
+  const y = (bits) => tall - bottom - (bits / most) * (tall - bottom - 12);
+  const lines = [...Array(5)].map((_, i) => Math.round((most * i) / 4 * 10) / 10).filter((bits, i, all) => all.indexOf(bits) === i);
+  const grid = lines.map((bits) => `<path d="M${left} ${y(bits)}H${wide - 10}" stroke="var(--soft)"/><text x="${left - 5}" y="${y(bits) + 4}" text-anchor="end">${bits}</text>`);
+  const marks = [0, 5, 10, 15, 20].map((step) => `<text x="${x(step)}" y="${tall - 8}" text-anchor="middle">${step}</text>`);
+  const dots = values.map((bits, step) => `<circle cx="${x(step)}" cy="${y(bits)}" r="3.5" fill="var(--pick)"/>`);
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="Bits to keep after 0 to ${values.length - 1} steps: ${values.join(", ")}">${grid.join("")}${marks.join("")}<path d="M${values.map((bits, step) => `${x(step)} ${y(bits)}`).join("L")}" fill="none" stroke="var(--pick)" stroke-width="2.5"/>${dots.join("")}</svg>`;
+}
+
+/* One pair of bars for each step back, the newest on the right. `most` is the height of a full bar. */
+function drawPast({ A, B }, { most = 1, name, unit = "" }) {
+  const [wide, tall, bottom] = [340, 130, 26];
+  const steps = A.length;
+  const slot = (wide - 12) / steps;
+  const height = (value) => (value / most) * (tall - bottom - 18);
+  const bar = (value, back, place, letter) => {
+    const width = Math.max(3, slot * 0.36);
+    const left = 6 + (steps - 1 - back) * slot + slot / 2 + (place ? 1 : -1 - width);
+    const tallness = value > 0 ? Math.max(1.5, height(value)) : 0;
+    return `<rect x="${left}" y="${tall - bottom - tallness}" width="${width}" height="${tallness}" rx="1.5" fill="${signalColor[letter]}"/>`;
+  };
+  const bars = A.map((_, back) => bar(A[back], back, 0, "A") + bar(B[back], back, 1, "B"));
+  const marks = [0, Math.floor(steps / 2) - 1, steps - 1].map((back) => `<text x="${6 + (steps - 1 - back) * slot + slot / 2}" y="${tall - 8}" text-anchor="${back ? (back === steps - 1 ? "start" : "middle") : "end"}">${back ? `${back + 1} steps ago` : "last step"}</text>`);
+  const top = Math.max(...A, ...B);
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}. A, newest first: ${A.join(", ")}. B: ${B.join(", ")}"><path d="M6 ${tall - bottom}H${wide - 6}" stroke="var(--soft)" stroke-width="2"/>${bars.join("")}${marks.join("")}<text x="${wide - 6}" y="12" text-anchor="end">${top > 0 ? `at most ${unit === "%" ? `${Math.round(top * 100)}%` : `${top} ${unit}`}` : "never"}</text></svg>`;
+}
+
+/* What the readout's bits come from. */
+function drawShares({ A, B, both }) {
+  const all = A + B + both;
+  if (all < 1e-6) return `<p class="note">After 8 steps it always says the same.</p>`;
+  const parts = [[A, "var(--pos)", "A alone"], [B, "var(--neg)", "B alone"], [both, "var(--mute)", "only both together"]].filter(([bits]) => bits > 0.0005);
+  return `<div class="shares">${parts.map(([bits, color]) => `<i style="flex:${bits / all};background:${color}"></i>`).join("")}</div>`
+    + `<ul class="legend">${parts.map(([bits, color, name]) => `<li><i style="background:${color}"></i>${name}: ${bits.toFixed(2)} bits</li>`).join("")}</ul>`;
+}
+
+/* One polymer and all that was measured about it. */
+const TALLY_OF = {
+  none: "No signal ever makes a difference.",
+  window: ({ limit }) => `A window: a signal matters for ${limit === 1 ? "one step" : `at most ${limit} steps`}, and never after that.`,
+  modes: ({ situations }) => `Modes: it’s always in one of ${situations} situations, but there’s no limit on how long a signal can matter.`,
+  "since a reset": "Since a reset: there are ever more situations, but something keeps wiping the memory, so the bits level off.",
+  tally: "A tally: something is counted, so the bits grow like the logarithm of time.",
+  recording: "A recording: the order of the signals is kept, so every step adds bits.",
+};
+const MATTERS = {
+  "the latest": "The latest signals matter most.",
+  "all alike": "All signals matter about alike, however old they are.",
+  "the first": "The first signals matter most.",
+  "": "After 20 steps, no signal makes a difference any more.",
+};
+let shownPolymers = POLYMERS;
+
+function showPolymer(number) {
+  const one = shownPolymers[(number + shownPolymers.length) % shownPolymers.length];
+  byId("polymer").value = String(shownPolymers.indexOf(one));
+  byId("drawing").innerHTML = drawPolymer(one, { labels: true });
+  const text = TALLY_OF[one.memory];
+  byId("memorysays").textContent = typeof text === "string" ? text : text(one);
+  byId("bits").innerHTML = drawBits(one.bits);
+  byId("flips").innerHTML = drawPast(one.flips, { name: "How often a flip changes the readout", unit: "%" });
+  byId("flipsays").textContent = MATTERS[one.matters];
+  const most = Math.max(0.05, ...one.read.A, ...one.read.B);
+  byId("read").innerHTML = drawPast(one.read, { most, name: "Bits that one signal tells about the readout", unit: "bits" });
+  byId("shares").innerHTML = drawShares(one);
+}
+
+function chooseKind(kind) {
+  shownPolymers = kind ? POLYMERS.filter(({ memory }) => memory === kind) : POLYMERS;
+  pressOne(document.querySelectorAll("[data-kind]"), (button) => button.dataset.kind === kind);
+  byId("polymer").replaceChildren(...shownPolymers.map(({ name }, place) => new Option(name, place)));
+  showPolymer(0);
+}
+
+function goTo(name) {
+  chooseKind("");
+  showPolymer(POLYMERS.findIndex((one) => one.name === name));
+  byId("explorer").scrollIntoView({ behavior: "smooth" });
+}
+
+function startExplorer() {
+  byId("polymer").addEventListener("change", ({ target }) => showPolymer(Number(target.value)));
+  byId("before").addEventListener("click", () => showPolymer(Number(byId("polymer").value) - 1));
+  byId("after").addEventListener("click", () => showPolymer(Number(byId("polymer").value) + 1));
+  for (const button of document.querySelectorAll("[data-kind]")) button.addEventListener("click", () => chooseKind(button.dataset.kind));
+  for (const button of document.querySelectorAll("[data-show]")) button.addEventListener("click", () => goTo(button.dataset.show));
+  chooseKind("");
+  showPolymer(POLYMERS.findIndex(({ name }) => name === "mixer(A, switch(↩mixer, B))"));
+}
+
+/* The cards and small charts in the text are drawn from the same data as the explorer. */
+function startExamples() {
+  for (const box of document.querySelectorAll("[data-card]")) {
+    const one = POLYMERS.find(({ name }) => name === box.dataset.card);
+    box.querySelector(".draw").innerHTML = drawPolymer(one);
+  }
+  for (const box of document.querySelectorAll("[data-flips]")) {
+    const one = POLYMERS.find(({ name }) => name === box.dataset.flips);
+    box.innerHTML = drawPast(one.flips, { name: `Flips for ${one.name}`, unit: "%" });
+  }
+}
+
+preparePage();
+startExplorer();
+startExamples();
+
+}
+</script>
+</body>
+</html>

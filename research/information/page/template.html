@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What simple polymers know</title>
+<meta name="claude:search" content="Interactive page on information and causality in small neural-network graphs built from relays, mixers, switches, keepers and turners: how many bits each one has to keep, which past signals change what it says, which can be read off, and what it knows from A and B alone or only together.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>What simple polymers know</h1>
+<p>Toss two coins at every step, and let them be A and B. What does a polymer still know about the tosses later on, how much does it have to keep for that, and which of them make a difference?</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Look at one</h2>
+<div class="segments" role="group" aria-label="Kind of memory"><button type="button" data-kind="">All</button><button type="button" data-kind="window">Window</button><button type="button" data-kind="modes">Modes</button><button type="button" data-kind="since a reset">Since a reset</button><button type="button" data-kind="tally">Tally</button><button type="button" data-kind="recording">Recording</button></div>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<p id="memorysays" aria-live="polite"></p>
+</div>
+<div class="pane">
+<h3>Bits it has to keep, step by step</h3>
+<div id="bits" class="chart"></div>
+</div>
+<div class="pane">
+<h3>If one signal had been different</h3>
+<p class="note">How often what it says now would change. Pink is A, blue is B, and the latest step is on the right.</p>
+<div id="flips" class="chart"></div>
+<p id="flipsays"></p>
+</div>
+<div class="pane">
+<h3>What it tells about one signal</h3>
+<p class="note">Bits that you learn about what it says from a single signal.</p>
+<div id="read" class="chart"></div>
+<h3>What it knows from whom</h3>
+<div id="shares"></div>
+</div>
+</div>
+<ul class="legend"></ul>
+<p class="note">The ringed monomer is the readout. A switch is exactly on or off here: a control above zero closes it, and any other does nothing.</p>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>There are five ways to remember.</b> They differ in how fast the bits to keep grow with time.</li>
+<li><b>Without a switch, it’s all or nothing.</b> A signal is gone after at most four steps, or it counts forever. Only a switch lets a polymer forget bit by bit.</li>
+<li><b>What came first can matter most.</b> That takes a switch, too.</li>
+<li><b>Making a difference isn’t the same as being readable.</b> In a keeper every signal counts, and none can be made out.</li>
+<li><b>Exactly one polymer says “one or the other, but not both”.</b> Neither signal alone tells anything about it.</li>
+</ul>
+</section>
+
+<section>
+<h2>Five ways to remember</h2>
+<p>Take two histories of tosses. If nothing that can still happen would ever make the polymer say something different, they’re the same <i>situation</i> to it. It never has to keep more than which situation it’s in.</p>
+<div class="scroll" data-tex="\underbrace{C_t}_{\text{bits to keep after }t\text{ steps}}=-\sum_{s}\;\underbrace{p_t(s)}_{\substack{\text{share of histories}\\\text{that end in situation }s}}\;\log_2 p_t(s)">C(t) = −Σ p log₂ p, where p is the share of histories that end in each situation</div>
+<p>For a keeper that hears A, the situation is the number of taps so far. For a relay, it’s just the last signal. All 23,809 polymers together say 9,073 different things, and those fall into five kinds. In 30 of them, no signal ever matters.</p>
+<div class="kinds">
+<button type="button" data-card="relay(relay(A))" data-show="relay(relay(A))"><b>Window</b><span class="draw"></span>A signal matters for a fixed number of steps. <small>No more than 4 here.</small></button>
+<button type="button" data-card="relay(switch(A, ↩relay))" data-show="relay(switch(A, ↩relay))"><b>Modes</b><span class="draw"></span>A fixed number of situations, but no limit on how long a signal can matter. <small>From 2 to 126 situations.</small></button>
+<button type="button" data-card="mixer(A, switch(↩mixer, B))" data-show="mixer(A, switch(↩mixer, B))"><b>Since a reset</b><span class="draw"></span>Ever more situations, but the memory gets wiped again and again. <small>The bits level off.</small></button>
+<button type="button" data-card="keeper(A)" data-show="keeper(A)"><b>Tally</b><span class="draw"></span>Something is counted. <small>Half a bit more each time the history doubles, for every count.</small></button>
+<button type="button" data-card="mixer(A, keeper(↩mixer))" data-show="mixer(A, keeper(↩mixer))"><b>Recording</b><span class="draw"></span>The order of the signals is kept. <small>Every step adds bits.</small></button>
+</div>
+<table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Without a switch</th><th scope="col">With a switch</th></tr></thead>
+<tbody>
+<tr><td>Window</td><td>883</td><td>1,110</td></tr>
+<tr><td>Modes</td><td>0</td><td>1,746</td></tr>
+<tr><td>Since a reset</td><td>0</td><td>488</td></tr>
+<tr><td>Tally</td><td>1,871</td><td>1,756</td></tr>
+<tr><td>Recording</td><td>925</td><td>264</td></tr>
+</tbody></table>
+<p>Situations are what <a href="https://doi.org/10.1103/physrevlett.63.105">Crutchfield and Young</a> call causal states, here for a machine <a href="https://arxiv.org/abs/1412.2690">with an input</a>.</p>
+</section>
+
+<section>
+<h2>The latest, all alike, or the first</h2>
+<p>Change a single toss in the past, leave all others as they were, and see if the polymer says something else now. This is an experiment on causes, not a correlation. How often it happens is that toss’s <a href="https://doi.org/10.1109/sfcs.1988.21923">influence</a>:</p>
+<div class="scroll" data-tex="\underbrace{I_k}_{\substack{\text{influence of the}\\\text{signal }k\text{ steps ago}}}=\Pr\big[\,\underbrace{y(h)}_{\substack{\text{what it says}\\\text{after history }h}}\neq\underbrace{y(h^{(k)})}_{\substack{\text{the same with that}\\\text{one signal flipped}}}\big]">I(k) = the share of histories h for which flipping the signal k steps ago changes what is said</div>
+<div class="pair three">
+<div class="pane"><h3>The latest</h3><div class="chart" data-flips="mixer(A, switch(↩mixer, B))"></div><p>4,202 polymers. This one adds up A until B wipes it.</p></div>
+<div class="pane"><h3>All alike</h3><div class="chart" data-flips="keeper(A)"></div><p>4,439 polymers. A keeper has one place for everything.</p></div>
+<div class="pane"><h3>The first</h3><div class="chart" data-flips="keeper(switch(A, ↩keeper))"></div><p>136 polymers. This keeper shuts its own door: what comes first gets in, and nothing after it.</p></div>
+</div>
+<p>In the remaining 296, nothing makes a difference any more after 20 steps. Without a switch, I<sub>k</sub> is always 0 or 1, never in between. So a polymer without a switch can’t half forget anything, as long as its weights are whole numbers.</p>
+</section>
+
+<section>
+<h2>Counting isn’t reading</h2>
+<p>In a keeper, flipping any past signal always changes the count. But look at the count alone, and one signal of the last eight tells you just 0.1 bits about it. The signal is in there, hidden by all the others.</p>
+<table>
+<thead><tr><th scope="col">Eight steps, one of the signals</th><th scope="col">Changes it</th><th scope="col">Can be read</th></tr></thead>
+<tbody>
+<tr><td>relay, the last signal</td><td>100%</td><td>1 bit</td></tr>
+<tr><td>keeper, any of them</td><td>100%</td><td>0.1 bits</td></tr>
+<tr><td>one or the other, not both</td><td>100%</td><td>0 bits</td></tr>
+</tbody></table>
+<p>So a correlation can miss a cause completely. Here that’s rare: it happens in 25 polymers, and all of them have a switch.</p>
+</section>
+
+<section>
+<h2>Alone or together</h2>
+<p>What a polymer says can depend on A’s history, on B’s, or on how the two fit together:</p>
+<div class="scroll" data-tex="\underbrace{H(y)}_{\substack{\text{bits of what}\\\text{is said now}}}=\underbrace{I(y;A)}_{\substack{\text{explained by}\\A\text{'s history}}}+\underbrace{I(y;B)}_{\substack{\text{explained by}\\B\text{'s history}}}+\underbrace{R}_{\substack{\text{only if you}\\\text{know both}}}">H(y) = I(y; A) + I(y; B) + R, where R needs both histories</div>
+<div class="pair">
+<div class="pane"><div data-card="mixer(switch(A, B), switch(B, A))"><span class="draw drawing"></span></div></div>
+<div class="pane"><h3>The one that needs both</h3><p>Two switches, each held shut by the other’s signal, and a mixer. It says 1 if A or B came, but not both.</p><p>Of the 3,771 polymers that hear both signals, it’s the only one where each signal alone explains nothing at all.</p><p><button type="button" class="button" data-show="mixer(switch(A, B), switch(B, A))">Look at it</button></p></div>
+</div>
+<p>With a switch, the two signals separately explain a median of 73% of what is said. Without one it’s only 62%. That sounds the wrong way round, but a sum hides its parts: 1 + 0 and 0 + 1 look the same.</p>
+</section>
+
+<section>
+<h2>What a wire carries</h2>
+<p>Swap what runs along one wire for an independent copy, and count the bits that are lost. That’s the <a href="https://doi.org/10.1214/13-aos1145">strength of a wire</a> as Janzing and colleagues define it.</p>
+<p>Into every monomer but the switch, all bits get through. A switch passes on a median of half of what its signal carries, and a third of what its control carries. I didn’t find a pattern beyond that.</p>
+</section>
+
+<section>
+<h2>What this view can’t see</h2>
+<ul>
+<li><b>Anything that needs no signal.</b> A clock that ticks by itself has nothing to know.</li>
+<li><b>Real noise.</b> The numbers are exact, so a polymer can keep tiny differences that a noisy one would lose. Recordings would suffer most.</li>
+<li><b>Other tosses.</b> With a rare B, a reset would come later, and the bits would be different ones.</li>
+</ul>
+</section>
+
+<section>
+<h2>Questions for you</h2>
+<ol>
+<li>Only switches let go bit by bit. Is that what they’re for?</li>
+<li>Is “what came first decides” something we want as a building block? It’s how a decision would look.</li>
+<li>Polymers keep about twice as many bits as they say. Is the rest waste, or what makes the next answer possible?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same 23,809 polymers. This one started from the raw list and knows nothing of the others. All code and tables are in the repository, on the branch <code>information</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>

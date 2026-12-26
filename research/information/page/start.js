@@ -1,0 +1,3 @@
+preparePage();
+startExplorer();
+startExamples();
