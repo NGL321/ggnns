@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hide and seek</title>
+<meta name="claude:search" content="Interactive page on finding small known neural networks hidden inside large dense ones: random clutter and why it can't hide a part, repeated layers folded into a loop, rotated coordinates of linear parts, superposition as teams of shared neurons, and the smaller network as proof.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+canvas{display:block;width:100%}
+#probe{display:none}
+.bright button{background:var(--pane)}
+.pane .next{margin-top:18px}
+label output{font-weight:400}
+.pane>h3:first-child{margin-top:0}
+.verdicts{list-style:none;padding:0;margin:0 0 12px;max-width:none;display:grid;gap:6px}
+.verdicts li{background:var(--pane);border-radius:10px;padding:8px 14px;margin:0;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;align-items:baseline;line-height:1.35}
+.verdicts b{font:600 20px/1.2 "Space Grotesk",system-ui,sans-serif;color:var(--pos)}
+.verdicts .yes b{color:var(--turner)}
+#clutterchart,#copieschart,#sharingchart{max-width:520px}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Hide and seek</h1>
+<p>Take a small network whose job you know, and hide it in a large one. When can you still find it? And does the large one still do that job by then?</p>
+</header>
+<main>
+<section>
+<h2>Hide one yourself</h2>
+<p>Guess before you move the slider: what breaks first, the network or the search?</p>
+<fieldset class="segments bright"><legend>Where to hide it</legend><button type="button" data-way="clutter">In clutter</button><button type="button" data-way="repetition">In copies</button><button type="button" data-way="disguise">In disguise</button><button type="button" data-way="sharing">Among others</button></fieldset>
+<p id="about"></p>
+<div class="pickers"><label for="polymer">What to hide<select id="polymer"></select></label><label for="amount"><span id="ask"></span>: <output id="howmuch" for="amount"></output><input type="range" id="amount"></label></div>
+<ul class="verdicts" aria-live="polite"><li id="works"></li><li id="found"></li><li id="proven"></li></ul>
+<div class="pair">
+<div class="pane">
+<h3>What you see</h3>
+<p class="note" id="largesize"></p>
+<canvas id="large" role="img" aria-label="The matrix of the large network"></canvas>
+<h3 class="next">What it says</h3>
+<div id="says" class="chart"></div>
+<p class="note">Rings: what the part alone would say.</p>
+</div>
+<div class="pane">
+<h3>What the search brings back</h3>
+<p class="note" id="smallsize"></p>
+<canvas id="small" role="img" aria-label="The matrix of the small network that was found"></canvas>
+<div class="drawing" id="drawing"></div>
+<p id="back"></p>
+<button type="button" class="button" id="again">Hide it again</button>
+</div>
+</div>
+<p class="note">Rows hear and columns send. Pink excites, blue inhibits, and stronger wires have stronger colors. The columns set apart on the right are the signals: A, B, and the steady push. The search never gets to see what was hidden.</p>
+</section>
+
+<section>
+<h2>Clutter breaks a network before it hides anything</h2>
+<p>Many small weights are loud together, but none of them is loud by itself. In N neurons there are N² of them, and the loudest is only about 2√(ln N) times as strong as usual: 5 times for 1,000 neurons, and 7 for 100,000. But every neuron hears N of them at once, and together they grow like √N: 32 times for 1,000 neurons.</p>
+<div class="pane"><h3>Up to how much clutter?</h3><p class="note">Where half of all parts are still found, and where half of them still work. 100% would be as strong as a wire of the part.</p><div class="chart" id="clutterchart"></div></div>
+<p>So the search wins. In 14,762 cluttered networks of 100 neurons or more that still worked, it never missed the part. Parts that hold an amount need it quietest, because their loop repeats every error at each step. A choice takes about 11 to 20 times as much clutter as an amount that has to be held.</p>
+<p>One thing has to come first. Every neuron hears and speaks in units of its own, and that can make a strong wire look weak. A search that ignores this never finds the part in more than 18% of the networks, however little clutter there is. Luckily, the clutter gives the units away: what’s usual in a row tells how loudly its neuron hears.</p>
+</section>
+
+<section>
+<h2>Copies help, if there are enough of them</h2>
+<p>Roll out a loop, and you get a deep network in which every layer is the same. To find the loop again, line up the layers and take their average. The errors cancel, and the loop stays. Sharp pictures of proteins are made <a href="https://doi.org/10.1006/jsbi.1998.4014">like this</a>, from many blurry ones in which each protein lies another way. And <a href="https://arxiv.org/abs/2209.04836">Ainsworth and others</a> line up whole trained networks to merge them.</p>
+<div class="pane"><h3>Up to how much clutter, if there are copies?</h3><p class="note">The same as above. Every copy has random errors of its own.</p><div class="chart" id="copieschart"></div></div>
+<p>Two layers aren’t enough: in 49% of the networks that worked, the search came back with another loop, or none. From 8 layers on, that’s 1%.</p>
+<p>It also tells when there is no loop. If all layers are nearly the same, a single one explains 99% of their weights. If each has a part of its own, it’s 39% at most.</p>
+</section>
+
+<section>
+<h2>A disguise hides the wires, but not what they do</h2>
+<p>Turn the coordinates, and every neuron says a mix of what the old ones said. All weights are different then, and the part still does exactly the same. How often does it come back?</p>
+<div class="bars">
+<div class="plain" style="--w:5%"><span>Round all weights</span><i></i><b>5%</b></div>
+<div style="--w:84%"><span>Turn it until the wires are as simple as possible</span><i></i><b>84%</b></div>
+<div class="best" style="--w:100%"><span>Look up what it does</span><i></i><b>100%</b></div>
+</div>
+<p>In another 15% of all cases, the simplest view had even simpler wires than the part that we had hidden. So which ones does it really have? For a straight part, that question has no answer. What it does is all there is, and there are many ways to draw it: these 6,003 parts only do 2,859 different things.</p>
+<p>A neuron with a bend can’t be turned, because the bend only works along its own axis. That makes bends the fixed points in a network. Between the layers of a transformer, signals travel through a stream that has no coordinates of its own. Follow the wires <a href="https://transformer-circuits.pub/2021/framework/index.html">from one bend to the next</a>, and every turn of the stream cancels out.</p>
+</section>
+
+<section>
+<h2>Sharing can hide a part, if there are few neurons</h2>
+<p>Sharing a cable is harmless. Let 1,000 neurons talk through a cable with fewer wires, each in a direction of its own. The directions overlap a little, but from neuron to neuron that’s only clutter again. A cable of 100 wires is enough to find every part. The network itself needs more than 600, or most of its parts don’t work.</p>
+<p>Sharing neurons is different. A team of 10 plays each neuron of a part, and every neuron is in several teams. Neuroscience knows such teams as cell assemblies. Neurons of one team hear the same neurons and are heard by the same ones, so the weights give them away. But the more teams meet in one neuron, the more often some of them look alike by accident.</p>
+<div class="pane"><h3>How many of the parts that still work are found</h3><div class="chart" id="sharingchart"></div></div>
+<p>So a small network can work while the search no longer finds all its parts. That’s what would prove us wrong, and it happened: with 300 neurons in 4 teams each, the search misses 44% of the parts that still work. In larger networks, two teams hardly ever meet twice. With 3,000 neurons, even 8 teams in each only hide 6%.</p>
+<p>We had expected that it takes a look at the neurons at work to tell crowded teams apart. It was the other way around: the weights alone brought back more parts than watching did, in all but the most crowded networks.</p>
+</section>
+
+<section>
+<h2>What this suggests for trained networks</h2>
+<ul>
+<li><b>Don’t blame the noise.</b> If the small weights of a network were only clutter, a cut in the right units would show its parts. If it doesn’t, something else hides them.</li>
+<li><b>Look from bend to bend,</b> never at the stream in between.</li>
+<li><b>Line up the layers,</b> and see how much of them a single one explains. That’s a test for loops that were rolled out.</li>
+<li><b>Group neurons by who they hear and who hears them, and let the groups overlap.</b> Our parser does the first half of that.</li>
+<li><b>Then prove it.</b> The small network has to say what the large one says. In a lot of clutter, the part can still be found although it’s no longer what the network does.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>How does training hide a part? Everything here was hidden by hand. The next step could be to let a network learn the job of a part that we know, and then look for it.</li>
+<li>Do these searches still work if all four are at play at once?</li>
+<li>What about neurons that bend and still carry amounts, as in language models?</li>
+</ol>
+</section>
+</main>
+<footer><p>Hidden were 6,003 straight parts, whose neurons carry amounts, and 879 on/off parts, whose neurons only ever say 0 or 1. All are polymers of up to three monomers. “Works” means within 10% of what the part alone would say, and “found” means with all its wires and signs, and no others. Code and tables are in the repository, on the branch hiding.</p>
+<p>The papers linked on this page were read as summaries or abstracts, not in full.</p></footer>
+<span id="probe"></span>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Random numbers that come out the same every time. */
+function randomFrom(seed) {
+  let state = seed * 2654435761 + 1;
+  const chance = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+  const bell = () => Math.sqrt(-2 * Math.log(1 - chance())) * Math.cos(2 * Math.PI * chance());
+  const below = (count) => Math.floor(chance() * count);
+  const shuffled = (count) => {
+    const order = [...Array(count).keys()];
+    for (let last = count - 1; last > 0; last--) {
+      const other = below(last + 1);
+      [order[last], order[other]] = [order[other], order[last]];
+    }
+    return order;
+  };
+  /* On or off, for 2 steps or more at a time. */
+  const onAndOff = (steps) => {
+    const signal = [];
+    for (let on = below(2); signal.length < steps; on = 1 - on) for (let left = 2 + below(4); left > 0; left--) signal.push(on);
+    return signal.slice(0, steps);
+  };
+  return { chance, bell, below, shuffled, onAndOff };
+}
+
+/* Networks as matrices: rows hear and columns send. The last columns are A, B and the steady push. */
+const SOURCES = 3;
+const count = (size) => [...Array(size).keys()];
+const matrix = (rows, columns, entry) => count(rows).map((row) => count(columns).map((column) => entry(row, column)));
+const sum = (numbers) => numbers.reduce((total, one) => total + one, 0);
+const middle = (numbers) => [...numbers].sort((one, other) => one - other)[Math.floor(numbers.length / 2)];
+const dot = (one, other) => one.reduce((total, value, place) => total + value * other[place], 0);
+const product = (one, other) => {
+  const columns = other[0].map((_, column) => other.map((row) => row[column]));
+  return one.map((row) => columns.map((column) => dot(row, column)));
+};
+
+/* What every neuron says at every step. `signals` has one [A, B, ...] per step, and the push comes last. */
+function runNetwork(wires, onOff, signals) {
+  let now = wires.map(() => 0);
+  return signals.map((outside) => {
+    const heard = [...now, ...outside];
+    now = wires.map((row) => (onOff ? Number(dot(row, heard) > 0.5) : dot(row, heard)));
+    return now;
+  });
+}
+
+/* Within 10%? */
+function same(one, other) {
+  const size = Math.sqrt(sum(one.map((value) => value ** 2)));
+  return Math.sqrt(sum(one.map((value, step) => (value - other[step]) ** 2))) <= 0.1 * size + 1e-9;
+}
+
+/* Only the wires on a route from a signal to the readout. */
+function onARoute(wires, readout) {
+  const neurons = wires.length;
+  const reached = new Set(count(neurons).filter((row) => wires[row].slice(neurons).some(Boolean)));
+  const heard = new Set([readout]);
+  for (let round = 0; round < neurons; round++)
+    for (const row of count(neurons))
+      for (const column of count(neurons)) {
+        if (!wires[row][column]) continue;
+        if (reached.has(column)) reached.add(row);
+        if (heard.has(row)) heard.add(column);
+      }
+  const useful = (place) => place >= neurons || (reached.has(place) && heard.has(place));
+  return wires.map((row, place) => row.map((value, column) => (useful(place) && useful(column) ? value : 0)));
+}
+
+/* The neurons that are left, with the readout first. */
+function smaller(wires, readout) {
+  const neurons = wires.length;
+  const used = [readout, ...count(neurons).filter((place) => place !== readout && wires[place].some(Boolean))];
+  return used.map((row) => [...used.map((column) => wires[row][column]), ...wires[row].slice(neurons)]);
+}
+
+/* All orders of these places. */
+const orders = (places) => (places.length < 2 ? [places] : places.flatMap((first) => orders(places.filter((one) => one !== first)).map((rest) => [first, ...rest])));
+
+/* The same wires and signs, in any order? A straight neuron may also say the opposite, if all who listen know. */
+function sameWiring(part, found, mayFlip) {
+  if (part.length !== found.length) return false;
+  const neurons = part.length;
+  const flips = mayFlip ? count(2 ** (neurons - 1)).map((code) => [1, ...count(neurons - 1).map((bit) => ((code >> bit) & 1 ? -1 : 1))]) : [Array(neurons).fill(1)];
+  return orders(count(neurons).slice(1)).some((rest) => {
+    const order = [0, ...rest];
+    return flips.some((flip) => part.every((row, place) => row.every((value, column) => {
+      const from = column < neurons ? order[column] : column;
+      return value === Math.sign(found[order[place]][from]) * flip[place] * (column < neurons ? flip[column] : 1);
+    })));
+  });
+}
+
+/* Hide a part among other neurons, with small random weights between all of them. */
+const NEURONS = 20;
+
+function hideInClutter(part, amount, random) {
+  const inside = part.wires.length;
+  const seats = random.shuffled(NEURONS);
+  const wires = matrix(NEURONS, NEURONS + SOURCES, () => amount * random.bell());
+  part.wires.forEach((row, place) => row.forEach((value, column) => {
+    wires[seats[place]][column < inside ? seats[column] : NEURONS + column - inside] += value;
+  }));
+  return { wires, readout: seats[0] };
+}
+
+/* Cut everything that could be clutter: the loudest of so many random weights is about this many times the usual one. */
+function standsOut(wires, readout) {
+  const usual = middle(wires.flat().map(Math.abs)) / 0.6745;
+  const loudest = usual * Math.sqrt(2 * Math.log(wires.length * wires[0].length));
+  return smaller(onARoute(wires.map((row) => row.map((value) => (Math.abs(value) > loudest ? value : 0))), readout), readout);
+}
+
+/* Which neuron fits which place, so that all fits together are as good as possible? `fit` has a row for each neuron.
+   This is the Hungarian method. Gives the neuron for each place. */
+function bestMatch(fit) {
+  const size = fit.length;
+  const [ofNeuron, ofPlace, taken, before] = [...Array(4)].map(() => Array(size + 1).fill(0));
+  for (let neuron = 1; neuron <= size; neuron++) {
+    const [least, done] = [Array(size + 1).fill(Infinity), Array(size + 1).fill(false)];
+    let place = 0;
+    taken[0] = neuron;
+    do {
+      done[place] = true;
+      let [step, next] = [Infinity, 0];
+      for (let other = 1; other <= size; other++) {
+        if (done[other]) continue;
+        const extra = -fit[taken[place] - 1][other - 1] - ofNeuron[taken[place]] - ofPlace[other];
+        if (extra < least[other]) [least[other], before[other]] = [extra, place];
+        if (least[other] < step) [step, next] = [least[other], other];
+      }
+      for (let other = 0; other <= size; other++) {
+        if (done[other]) {
+          ofNeuron[taken[other]] += step;
+          ofPlace[other] -= step;
+        } else least[other] -= step;
+      }
+      place = next;
+    } while (taken[place]);
+    while (place) {
+      taken[place] = taken[before[place]];
+      place = before[place];
+    }
+  }
+  return taken.slice(1).map((neuron) => neuron - 1);
+}
+
+/* Hide a part by rolling it out: one layer for each step, each with its neurons in another order and errors of its own. */
+const LAYER = 8;
+const ERRORS = 0.12;
+
+function rollOut(part, copies, random) {
+  const inside = part.wires.length;
+  const orders = count(copies + 1).map(() => random.shuffled(LAYER));
+  const layers = count(copies).map((layer) => {
+    const wires = matrix(LAYER, LAYER + SOURCES, () => ERRORS * random.bell());
+    part.wires.forEach((row, place) => row.forEach((value, column) => {
+      wires[orders[layer + 1][place]][column < inside ? orders[layer][column] : LAYER + column - inside] += value;
+    }));
+    return wires;
+  });
+  return { layers, readout: orders[copies][0] };
+}
+
+/* What it says at the end, for each run. A run has one signal for each layer. */
+const deepSays = ({ layers, readout }, onOff, runs) => runs.map((signals) => {
+  const last = layers.reduce((now, wires, layer) => wires.map((row) => {
+    const heard = dot(row, [...now, ...signals[layer]]);
+    return onOff ? Number(heard > 0.5) : heard;
+  }), Array(LAYER).fill(0));
+  return last[readout];
+});
+
+/* All layers as one matrix. */
+function asOneMatrix(layers) {
+  const wide = layers.length * LAYER;
+  const all = matrix(wide, wide + SOURCES, () => 0);
+  layers.forEach((wires, layer) => wires.forEach((row, neuron) => row.forEach((value, column) => {
+    if (column >= LAYER) all[layer * LAYER + neuron][wide + column - LAYER] = value;
+    else if (layer) all[layer * LAYER + neuron][(layer - 1) * LAYER + column] = value;
+  })));
+  return all;
+}
+
+/* Fold the layers into one: match each with the average, take the average again, and so on. The best of several tries. */
+function lineUp({ layers, readout }) {
+  const tries = layers.slice(0, 12).map((_, start) => foldFrom(layers, start));
+  const best = tries.reduce((one, other) => (other.explains > one.explains ? other : one));
+  return { average: best.average, readout: best.places.at(-1).indexOf(readout) };
+}
+
+function foldFrom(layers, start) {
+  let average = layers[start].map((row) => row.map((value, column) => (column < LAYER ? 0 : value)));
+  let places = layers.map(() => count(LAYER));
+  for (let round = 0; round < 30; round++) {
+    const before = places.join();
+    layers.forEach((_, layer) => (places[layer] = matchLayer(layers, places, average, layer, round > 0)));
+    average = averageLayer(layers, places);
+    if (round && places.join() === before) break;
+  }
+  return { average, places, explains: sum(average.flat().map((value) => value ** 2)) };
+}
+
+/* How well each neuron of a layer fits each place: by what it hears, and by who listens to it. */
+function matchLayer(layers, places, average, layer, all) {
+  const outside = count(SOURCES).map((source) => LAYER + source);
+  return bestMatch(matrix(LAYER, LAYER, (neuron, place) => {
+    let fit = sum(outside.map((column) => layers[layer][neuron][column] * average[place][column]));
+    if (all && layer) fit += sum(places[layer - 1].map((from, column) => layers[layer][neuron][from] * average[place][column]));
+    if (all && layer + 1 < layers.length) fit += sum(places[layer + 1].map((to, row) => layers[layer + 1][to][neuron] * average[row][place]));
+    return fit;
+  }));
+}
+
+function averageLayer(layers, places) {
+  const later = count(layers.length).slice(1);
+  return matrix(LAYER, LAYER + SOURCES, (row, column) => (column < LAYER
+    ? sum(later.map((layer) => layers[layer][places[layer][row]][places[layer - 1][column]])) / later.length
+    : sum(layers.map((wires, layer) => wires[places[layer][row]][column])) / layers.length));
+}
+
+/* Hide a straight part by turning its coordinates, two axes at a time. */
+function rotate(axes, one, other, angle) {
+  const [cosine, sine] = [Math.cos(angle), Math.sin(angle)];
+  return axes.map((row) => row.map((value, column) => {
+    if (column === one) return cosine * value + sine * row[other];
+    return column === other ? cosine * value - sine * row[one] : value;
+  }));
+}
+
+const pairsOf = (size, first = 0) => count(size).slice(first).flatMap((one) => count(size).slice(one + 1).map((other) => [one, other]));
+const withOutside = (axes) => matrix(axes.length + SOURCES, axes.length + SOURCES, (row, column) => axes[row]?.[column] ?? Number(row === column));
+const flipped = (axes) => axes[0].map((_, column) => axes.map((row) => row[column]));
+const seenFrom = (axes, wires) => product(product(flipped(axes), wires), withOutside(axes));
+
+function turnPart(part, amount, random) {
+  const size = part.wires.length;
+  const start = matrix(size, size, (row, column) => Number(row === column));
+  const axes = pairsOf(size).reduce((now, [one, other]) => rotate(now, one, other, amount * (0.5 + random.chance()) * 0.8), start);
+  return { wires: seenFrom(axes, part.wires), readout: axes[0] };
+}
+
+/* Turn it until the sizes of all weights add up to as little as possible. The readout is known, so that axis stays. */
+function sparsest({ wires, readout }, random) {
+  const size = wires.length;
+  const total = (axes) => sum(seenFrom(axes, wires).flat().map(Math.abs));
+  const tries = count(8).map(() => {
+    let axes = beginWith(readout, random);
+    for (let round = 0; round < 12; round++) {
+      const before = total(axes);
+      for (const [one, other] of pairsOf(size, 1)) axes = bestAngle(axes, one, other, total);
+      if (total(axes) > before - 1e-9) break;
+    }
+    return axes;
+  });
+  return seenFrom(tries.reduce((best, axes) => (total(axes) < total(best) ? axes : best)), wires);
+}
+
+function bestAngle(axes, one, other, total) {
+  let [best, width] = [0, Math.PI / 4];
+  for (let zoom = 0; zoom < 5; zoom++) {
+    const tries = count(25).map((place) => best + width * (place / 12 - 1));
+    best = tries.reduce((least, angle) => (total(rotate(axes, one, other, angle)) < total(rotate(axes, one, other, least)) ? angle : least), best);
+    width /= 6;
+  }
+  return rotate(axes, one, other, best);
+}
+
+/* Axes at right angles. The first one is given, and the others are random. */
+function beginWith(first, random) {
+  const axes = [first];
+  while (axes.length < first.length) {
+    const free = axes.reduce((now, axis) => now.map((value, place) => value - dot(now, axis) * axis[place]), first.map(() => random.bell()));
+    const size = Math.sqrt(dot(free, free));
+    axes.push(free.map((value) => value / size));
+  }
+  return flipped(axes);
+}
+
+/* Hide several on/off parts by letting them share neurons: a team plays each neuron of a part. */
+const SHARED = 70;
+const TEAM = 7;
+
+/* The parts side by side, each with an A and a B of its own. `first` has the place of each readout. */
+function sideBySide(parts) {
+  const first = parts.map((_, number) => sum(parts.slice(0, number).map((part) => part.wires.length)));
+  const neurons = sum(parts.map((part) => part.wires.length));
+  const wires = matrix(neurons, neurons + 2 * parts.length + 1, () => 0);
+  parts.forEach((part, number) => part.wires.forEach((row, place) => row.slice(0, -1).forEach((value, column) => {
+    const inside = part.wires.length;
+    wires[first[number] + place][column < inside ? first[number] + column : neurons + 2 * number + column - inside] = value;
+  })));
+  return { wires, first };
+}
+
+function shareNeurons(parts, random) {
+  const { wires, first } = sideBySide(parts);
+  const teams = wires.map(() => random.shuffled(SHARED).slice(0, TEAM));
+  const member = matrix(SHARED, teams.length, (neuron, team) => Number(teams[team].includes(neuron)));
+  const hears = member.map((row) => row.map((value) => value * 0.8 ** (2 * random.chance() - 1)));
+  const loud = member.map((row) => row.map((value) => value * 0.5 ** (2 * random.chance() - 1)));
+  const together = teams.map((_, team) => sum(loud.map((row) => row[team])));
+  const speaks = loud.map((row) => row.map((value, team) => value / together[team] - 1 / SHARED));
+  const inner = product(product(hears, wires.map((row) => row.slice(0, teams.length))), flipped(speaks));
+  const outer = product(hears, wires.map((row) => row.slice(teams.length)));
+  return { wires: inner.map((row, neuron) => [...row.map((value) => value + 0.01 * random.bell()), ...outer[neuron]]), teams, first, parts };
+}
+
+/* What the team of a readout says: 1 if more than half of it is on. */
+const teamSays = (team, said) => said.map((now) => Number(sum(team.map((neuron) => now[neuron])) > team.length / 2));
+
+/* Members of a team hear the same neurons, and are heard by the same ones. */
+function findTeams(wires) {
+  const inner = wires.map((row) => row.slice(0, wires.length));
+  const strong = (Math.sqrt(2 * Math.log(inner.length ** 2)) * middle(inner.flat().map(Math.abs))) / 0.6745;
+  const there = inner.map((row, neuron) => {
+    const column = inner.map((other) => other[neuron]);
+    return [row, column].flatMap((values) => [...values.map((value) => value > strong), ...values.map((value) => value < -strong)]);
+  });
+  return groupsIn(there);
+}
+
+function groupsIn(there) {
+  const occasions = there[0].length;
+  const often = there.map((row) => sum(row.map(Number)));
+  const pairs = pairsOf(there.length).map(([one, other]) => {
+    const together = there[one].filter((on, place) => on && there[other][place]).length;
+    const chance = (often[one] * often[other]) / occasions;
+    return { one, other, together, clear: (together - chance) / Math.sqrt(chance + 1) };
+  });
+  const found = pairs.filter((pair) => pair.clear > 3 && pair.together > 3).sort((one, other) => other.clear - one.clear)
+    .map((pair) => around(there, pair)).filter(Boolean).sort((one, other) => other.times * other.group.length - one.times * one.group.length);
+  const kept = [];
+  for (const { group } of found) {
+    const alike = kept.some((other) => group.filter((neuron) => other.includes(neuron)).length > Math.min(group.length, other.length) / 2);
+    if (!alike) kept.push(group);
+  }
+  return kept;
+}
+
+/* Who else is there whenever these two are? A third one makes sure that it's no coincidence. */
+function around(there, { one, other }) {
+  const both = count(there[0].length).filter((place) => there[one][place] && there[other][place]);
+  const others = there.map((row, neuron) => (neuron === one || neuron === other ? 0 : both.filter((place) => row[place]).length));
+  const third = others.indexOf(Math.max(...others));
+  let [places, group] = [both.filter((place) => there[third][place]), []];
+  for (let round = 0; round < 2; round++) {
+    if (places.length < 3) return null;
+    group = count(there.length).filter((neuron) => places.filter((place) => there[neuron][place]).length >= 0.9 * places.length);
+    if (group.length < 3) return null;
+    places = count(there[0].length).filter((place) => group.filter((neuron) => there[neuron][place]).length >= group.length - 1);
+  }
+  return { group, times: places.length };
+}
+
+/* One neuron for each team that was found. */
+function oneForEach(found, wires) {
+  const neurons = wires.length;
+  const mean = (group, column) => sum(group.map((neuron) => wires[neuron][column])) / group.length;
+  const round = (value) => (Math.abs(value) > 0.5 ? Math.sign(value) : 0);
+  return found.map((group) => [
+    ...found.map((other) => round(sum(other.map((column) => mean(group, column))))),
+    ...wires[0].slice(neurons).map((_, column) => round(mean(group, neurons + column))),
+  ]);
+}
+
+/* Which parts came back? Gives the small network of each one that did. */
+function partsAgain({ teams, first, parts }, found, small) {
+  return parts.map((part, number) => {
+    const read = teams[first[number]];
+    const fits = found.map((group) => group.filter((neuron) => read.includes(neuron)).length / Math.max(group.length, read.length));
+    if (!(Math.max(...fits) >= 0.5)) return null;
+    const used = [fits.indexOf(Math.max(...fits))];
+    for (const team of used) for (const other of count(found.length)) if (small[team][other] && !used.includes(other)) used.push(other);
+    const outside = found.length + 2 * number;
+    const wires = used.map((team) => [...used.map((other) => small[team][other]), small[team][outside], small[team][outside + 1], 0]);
+    const others = used.some((team) => small[team].slice(found.length).some((value, column) => value && Math.floor(column / 2) !== number));
+    return !others && used.length === part.wires.length && sameWiring(part.wires, wires, false) ? wires : null;
+  });
+}
+
+/* The four ways to hide a part. Each one hides it, looks for it again, and runs all three networks.
+   Gives picture: the matrix as anyone would see it, found: the small network, or null,
+   and what they say: large, alone (the part by itself), and small (the one that was found). */
+const STEPS = 28;
+const RUNS = 28;
+
+function randomSignals(random, steps) {
+  const [a, b] = [random.onAndOff(steps), random.onAndOff(steps)];
+  return a.map((on, step) => [on, b[step], 1]);
+}
+
+const readout = (wires, onOff, signals, place) => runNetwork(wires, onOff, signals).map((now) => now[place]);
+
+function withClutter(part, percent, random) {
+  const hidden = hideInClutter(part, percent / 100, random);
+  const signals = randomSignals(random, STEPS);
+  const found = standsOut(hidden.wires, hidden.readout);
+  return {
+    picture: hidden.wires,
+    found,
+    large: readout(hidden.wires, part.onOff, signals, hidden.readout),
+    alone: readout(part.wires, part.onOff, signals, 0),
+    small: readout(found, part.onOff, signals, 0),
+  };
+}
+
+function withRepetition(part, copies, random) {
+  const deep = rollOut(part, copies, random);
+  const runs = count(RUNS).map(() => randomSignals(random, copies));
+  const folded = lineUp(deep);
+  const found = standsOut(folded.average, folded.readout);
+  const atTheEnd = (wires) => runs.map((signals) => readout(wires, part.onOff, signals, 0).at(-1));
+  return {
+    picture: asOneMatrix(deep.layers),
+    found,
+    large: deepSays(deep, part.onOff, runs),
+    alone: atTheEnd(part.wires),
+    small: atTheEnd(found),
+  };
+}
+
+function withDisguise(part, percent, random) {
+  const turned = turnPart(part, percent / 100, random);
+  const signals = randomSignals(random, STEPS);
+  const tidy = sparsest(turned, random).map((row) => row.map((value) => (Math.abs(value) > 0.05 ? value : 0)));
+  const found = smaller(onARoute(tidy, 0), 0);
+  return {
+    picture: turned.wires,
+    found,
+    large: runNetwork(turned.wires, false, signals).map((now) => dot(now, turned.readout)),
+    alone: readout(part.wires, false, signals, 0),
+    small: readout(found, false, signals, 0),
+  };
+}
+
+/* The part shares its neurons with others. Only one of them is busy at a time. */
+function withSharing(part, many, random, others) {
+  const parts = [part, ...others.filter((other) => other !== part)].slice(0, many);
+  const shared = shareNeurons(parts, random);
+  const signals = oneAfterTheOther(parts.length, random);
+  const found = findTeams(shared.wires);
+  const again = partsAgain(shared, found, oneForEach(found, shared.wires));
+  const everybody = sideBySide(parts);
+  const own = signals.slice(0, STEPS).map((now) => [now[0], now[1], 1]);
+  return {
+    picture: shared.wires,
+    found: again[0],
+    large: teamSays(shared.teams[0], runNetwork(shared.wires, true, signals)).slice(0, STEPS),
+    alone: readout(everybody.wires, true, signals, 0).slice(0, STEPS),
+    small: again[0] && readout(again[0], true, own, 0),
+    back: again.filter(Boolean).length,
+    wires: sum(again.map((one) => (one ? one.flat().filter(Boolean).length : 0))),
+  };
+}
+
+/* First the first part for a while, then the next one, and so on. */
+function oneAfterTheOther(parts, random) {
+  const steps = STEPS * parts;
+  const signals = matrix(steps, 2 * parts + 1, (_, column) => Number(column === 2 * parts));
+  for (const part of count(parts))
+    randomSignals(random, STEPS - 4).forEach(([a, b], step) => {
+      signals[part * STEPS + step][2 * part] = a;
+      signals[part * STEPS + step][2 * part + 1] = b;
+    });
+  return signals;
+}
+
+const WAYS = {
+  clutter: { hide: withClutter, kinds: ["straight", "on/off"], from: 0, to: 40, start: 2, each: 1, ask: "How strong the clutter is", unit: (value) => `${value}% of a wire`, size: 1 },
+  repetition: { hide: withRepetition, kinds: ["straight", "on/off"], first: 6, from: 2, to: 16, start: 6, each: 1, ask: "How many layers it’s rolled out over", unit: (value) => `${value} layers`, size: 1 },
+  disguise: { hide: withDisguise, kinds: ["straight"], first: 3, from: 0, to: 100, start: 60, each: 5, ask: "How far it’s turned", unit: (value) => `${value}%`, size: 1 },
+  sharing: { hide: withSharing, kinds: ["on/off"], from: 1, to: 10, start: 4, each: 1, ask: "How many parts share the neurons", unit: (value) => plural(value, "part"), size: 0.3 },
+};
+
+/* What each way of hiding is, in a sentence or two. */
+const ABOUT = {
+  clutter: "The part sits among 20 neurons, with small random weights between all of them.",
+  repetition: "The part is a loop, rolled out into layers. Each layer has its neurons in another order, and random errors on every weight, as strong as 12% of a wire. Each stem below is one input that went through all layers.",
+  disguise: "The same part in turned coordinates: every neuron now says a mix of what the old ones said. For the last one in the list, simpler wires come back. Can you see why?",
+  sharing: "Many parts share 70 neurons. A team of 7 plays each neuron of a part, and every neuron is in several teams.",
+};
+
+/* A matrix as a picture: pink excites, blue inhibits, and the stronger the wire, the stronger the color. */
+
+/* The value of a color from the style sheet, for light or dark. A canvas can't read it by itself. */
+function color(name) {
+  const probe = byId("probe");
+  probe.style.color = `var(${name})`;
+  return getComputedStyle(probe).color;
+}
+
+/* Rows hear and columns send. A gap sets the signals from outside apart. `full` is the size of a wire at full color. */
+function drawMatrix(canvas, wires, full) {
+  const [rows, columns] = [wires.length, wires[0].length];
+  const wide = canvas.clientWidth || 320;
+  const sharp = Math.min(2, devicePixelRatio || 1);
+  const cell = Math.min(wide / (columns + 0.6), 44);
+  const line = cell > 5 ? 1 : 0;
+  canvas.width = wide * sharp;
+  canvas.height = Math.ceil(cell * rows) * sharp;
+  canvas.style.height = `${Math.ceil(cell * rows)}px`;
+  const pen = canvas.getContext("2d");
+  pen.scale(sharp, sharp);
+  const [empty, excites, inhibits] = ["--bg", "--pos", "--neg"].map(color);
+  wires.forEach((row, place) => row.forEach((value, column) => {
+    const box = [(column + (column < rows ? 0 : 0.6)) * cell, place * cell, cell - line, cell - line];
+    pen.globalAlpha = 1;
+    pen.fillStyle = empty;
+    pen.fillRect(...box);
+    pen.globalAlpha = Math.min(1, Math.abs(value) / full);
+    pen.fillStyle = value > 0 ? excites : inhibits;
+    pen.fillRect(...box);
+  }));
+}
+
+/* Hide one yourself: choose a way, a polymer and how much, and see whether the search finds it. */
+const now = { way: "clutter", polymer: 0, seed: 1, amount: Object.fromEntries(Object.entries(WAYS).map(([way, { start }]) => [way, start])) };
+
+const kindOf = (polymer) => (polymer.onOff ? "on/off" : "straight");
+const choices = () => PARTS.filter((polymer) => WAYS[now.way].kinds.includes(kindOf(polymer)));
+const chosen = () => choices()[now.polymer] ?? choices()[0];
+const wiresIn = (wires) => wires.flat().filter(Boolean).length;
+
+function fillPolymers() {
+  byId("polymer").replaceChildren(...choices().map((polymer, place) => new Option(`${polymer.name}: ${polymer.does}`, place)));
+  byId("polymer").value = String(Math.min(now.polymer, choices().length - 1));
+  now.polymer = Number(byId("polymer").value);
+}
+
+function showWay() {
+  const way = WAYS[now.way];
+  pressOne(document.querySelectorAll("[data-way]"), (button) => button.dataset.way === now.way);
+  fillPolymers();
+  Object.assign(byId("amount"), { min: way.from, max: way.to, step: way.each, value: now.amount[now.way] });
+  byId("ask").textContent = way.ask;
+  byId("about").innerHTML = ABOUT[now.way];
+  hideIt();
+}
+
+function hideIt() {
+  const [way, polymer, amount] = [WAYS[now.way], chosen(), now.amount[now.way]];
+  const part = { wires: polymer.matrix, onOff: polymer.onOff };
+  const everyone = PARTS.filter((one) => one.onOff && one.shares).map((one) => ({ wires: one.matrix, onOff: true }));
+  const others = everyone.filter((one) => one.wires !== polymer.matrix);
+  const hidden = way.hide(part, amount, randomFrom(now.seed), others);
+  byId("howmuch").textContent = way.unit(amount);
+  byId("amount").setAttribute("aria-valuetext", way.unit(amount));
+  showLarge(hidden, way);
+  showFound(hidden, polymer, amount);
+}
+
+function answer(id, yes, words) {
+  byId(id).classList.toggle("yes", yes);
+  byId(id).innerHTML = `<b>${yes ? "Yes" : "No"}</b><span>${words}</span>`;
+}
+
+function showLarge({ picture, large, alone }, way) {
+  const works = same(alone, large);
+  drawMatrix(byId("large"), picture, way.size);
+  byId("largesize").textContent = `${plural(picture.length, "neuron")}, ${plural(wiresIn(picture), "weight")}`;
+  byId("says").innerHTML = drawTrace(large, { faint: alone, name: "The large network" });
+  answer("works", works, `The large network ${works ? "still" : "no longer"} does the job.`);
+}
+
+function showFound({ found, back, wires, large, small }, polymer, amount) {
+  const something = Boolean(found) && wiresIn(found) > 0;
+  const right = something && sameWiring(polymer.matrix, found, !polymer.onOff);
+  const proven = something && same(large, small);
+  byId("small").hidden = !something;
+  if (something) drawMatrix(byId("small"), found, 1);
+  byId("smallsize").textContent = something ? `${plural(found.length, "neuron")}, ${plural(wiresIn(found), "wire")}` : "Nothing";
+  byId("drawing").innerHTML = right ? drawPolymer(polymer, { labels: true }) : "";
+  byId("back").textContent = back === undefined || amount === 1 ? "" : `Of all ${amount} parts, ${back} came back, with ${plural(wires, "wire")} in all.`;
+  const simpler = proven && wiresIn(found) < wiresIn(polymer.matrix);
+  answer("found", right, `The search ${right ? "finds the part, with all its wires." : something ? `comes back with ${simpler ? "simpler" : "other"} wires.` : "comes back with nothing."}`);
+  answer("proven", proven, `The small network ${proven ? "says the same as the large one." : "doesn’t say what the large one says."}`);
+}
+
+function startHiding() {
+  for (const button of document.querySelectorAll("[data-way]"))
+    button.addEventListener("click", () => {
+      now.way = button.dataset.way;
+      now.polymer = WAYS[now.way].first ?? 0;
+      showWay();
+    });
+  byId("polymer").addEventListener("change", (event) => {
+    now.polymer = Number(event.target.value);
+    hideIt();
+  });
+  byId("amount").addEventListener("input", (event) => {
+    now.amount[now.way] = Number(event.target.value);
+    hideIt();
+  });
+  byId("again").addEventListener("click", () => {
+    now.seed += 1;
+    hideIt();
+  });
+  addEventListener("resize", hideIt);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", hideIt);
+  showWay();
+}
+
+/* A chart with a few lines. Each line is {name, tone, dashed, points: [[x, y], ...]}, with its name at its last point.
+   Both axes can grow by factors instead of steps. */
+function drawLines(lines, { x, y, tall = 250 }) {
+  const [wide, left, right, top, bottom] = [360, 40, x.room ?? 92, 14, 38];
+  const scale = ({ from, to, factors }, low, high) => (value) => {
+    const [a, b, v] = factors ? [from, to, value].map(Math.log) : [from, to, value];
+    return low + ((v - a) / (b - a)) * (high - low);
+  };
+  const [across, up] = [scale(x, left, wide - right), scale(y, tall - bottom, top)];
+  const grid = y.ticks.map(([value, label]) => `<path d="M${left} ${up(value)}H${wide - right}" stroke="var(--soft)"/><text x="${left - 6}" y="${up(value) + 4}" text-anchor="end">${label}</text>`);
+  const below = x.ticks.map(([value, label]) => `<text x="${across(value)}" y="${tall - bottom + 17}" text-anchor="middle">${label}</text>`);
+  const paths = lines.map(({ tone, dashed, points }) => `<path d="M${points.map(([one, other]) => `${across(one)} ${up(other)}`).join("L")}" fill="none" stroke="var(${tone})" stroke-width="2.5" stroke-linejoin="round"${dashed ? ' stroke-dasharray="2 5" stroke-linecap="round"' : ""}/>${dashed ? "" : points.map(([one, other]) => `<circle cx="${across(one)}" cy="${up(other)}" r="3" fill="var(${tone})"/>`).join("")}`);
+  const names = apart(lines.map((line) => ({ ...line, at: up(line.points.at(-1)[1]) }))).map(({ name, tone, at }) => name.split("|").map((part, row) => `<text x="${wide - right + 9}" y="${at + 4 + row * 13}" style="fill:var(${tone});font-weight:600">${part}</text>`).join(""));
+  const label = lines.map(({ name, points }) => `${name.replace("|", " ")}: ${points.map(([one, other]) => `${one}: ${other}`).join(", ")}`).join(". ");
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${label}">${grid.join("")}${below.join("")}${paths.join("")}${names.join("")}<text x="${(left + wide - right) / 2}" y="${tall - 4}" text-anchor="middle">${x.name}</text></svg>`;
+}
+
+/* Moves names down until none covers another. */
+function apart(names) {
+  let free = -Infinity;
+  return [...names].sort((one, other) => one.at - other.at).map((one) => {
+    const at = Math.max(one.at, free);
+    free = at + 14 * one.name.split("|").length + 2;
+    return { ...one, at };
+  });
+}
+
+/* What came out, as lines. The numbers are in data.js. */
+const percent = (value) => `${value}%`;
+const inPercent = (points) => points.map(([one, share]) => [one, 100 * share]);
+
+function drawCharts() {
+  byId("clutterchart").innerHTML = drawLines(
+    [
+      { name: "found up to|here", tone: "--pick", points: inPercent(RESULTS.clutter.found) },
+      { name: "on/off parts|still work", tone: "--switch", points: inPercent(RESULTS.clutter["on/off"]) },
+      { name: "parts that pass|amounts on", tone: "--mixer", points: inPercent(RESULTS.clutter["passes amounts on"]) },
+      { name: "parts that hold|amounts", tone: "--turner", points: inPercent(RESULTS.clutter["holds amounts"]) },
+    ],
+    {
+      x: { name: "Neurons", from: 30, to: 3000, factors: true, room: 102, ticks: [[30, "30"], [100, "100"], [300, "300"], [1000, "1,000"], [3000, "3,000"]] },
+      y: { from: 0.2, to: 30, factors: true, ticks: [0.3, 1, 3, 10, 30].map((value) => [value, percent(value)]) },
+    },
+  );
+  byId("copieschart").innerHTML = drawLines(
+    [
+      { name: "found up to|here", tone: "--pick", points: inPercent(RESULTS.copies.found) },
+      { name: "on/off parts|still work", tone: "--switch", points: inPercent(RESULTS.copies["on/off"]) },
+      { name: "", tone: "--mute", dashed: true, points: [[4, 100 * RESULTS.copies.single], [64, 100 * RESULTS.copies.single]] },
+    ],
+    {
+      x: { name: "Layers. The dotted line is for a single copy.", from: 4, to: 64, factors: true, ticks: [4, 8, 16, 32, 64].map((value) => [value, value]) },
+      y: { from: 0, to: 45, ticks: [0, 15, 30, 45].map((value) => [value, percent(value)]) },
+      tall: 220,
+    },
+  );
+  byId("sharingchart").innerHTML = drawLines(
+    RESULTS.sharing.map(({ neurons, points }, place) => ({ name: `${neurons.toLocaleString("en-US")}|neurons`, tone: ["--switch", "--mixer", "--turner"][place], points: inPercent(points) })),
+    {
+      x: { name: "Teams that each neuron is in", from: 0.5, to: 8, factors: true, ticks: [[0.5, "½"], ...[1, 2, 3, 4, 6, 8].map((value) => [value, value])] },
+      y: { from: 0, to: 100, ticks: [0, 50, 100].map((value) => [value, percent(value)]) },
+      tall: 220,
+    },
+  );
+}
+
+preparePage();
+startHiding();
+drawCharts();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+preparePage();
+startHiding();
+drawCharts();

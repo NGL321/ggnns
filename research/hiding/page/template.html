@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hide and seek</title>
+<meta name="claude:search" content="Interactive page on finding small known neural networks hidden inside large dense ones: random clutter and why it can't hide a part, repeated layers folded into a loop, rotated coordinates of linear parts, superposition as teams of shared neurons, and the smaller network as proof.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Hide and seek</h1>
+<p>Take a small network whose job you know, and hide it in a large one. When can you still find it? And does the large one still do that job by then?</p>
+</header>
+<main>
+<section>
+<h2>Hide one yourself</h2>
+<p>Guess before you move the slider: what breaks first, the network or the search?</p>
+<fieldset class="segments bright"><legend>Where to hide it</legend><button type="button" data-way="clutter">In clutter</button><button type="button" data-way="repetition">In copies</button><button type="button" data-way="disguise">In disguise</button><button type="button" data-way="sharing">Among others</button></fieldset>
+<p id="about"></p>
+<div class="pickers"><label for="polymer">What to hide<select id="polymer"></select></label><label for="amount"><span id="ask"></span>: <output id="howmuch" for="amount"></output><input type="range" id="amount"></label></div>
+<ul class="verdicts" aria-live="polite"><li id="works"></li><li id="found"></li><li id="proven"></li></ul>
+<div class="pair">
+<div class="pane">
+<h3>What you see</h3>
+<p class="note" id="largesize"></p>
+<canvas id="large" role="img" aria-label="The matrix of the large network"></canvas>
+<h3 class="next">What it says</h3>
+<div id="says" class="chart"></div>
+<p class="note">Rings: what the part alone would say.</p>
+</div>
+<div class="pane">
+<h3>What the search brings back</h3>
+<p class="note" id="smallsize"></p>
+<canvas id="small" role="img" aria-label="The matrix of the small network that was found"></canvas>
+<div class="drawing" id="drawing"></div>
+<p id="back"></p>
+<button type="button" class="button" id="again">Hide it again</button>
+</div>
+</div>
+<p class="note">Rows hear and columns send. Pink excites, blue inhibits, and stronger wires have stronger colors. The columns set apart on the right are the signals: A, B, and the steady push. The search never gets to see what was hidden.</p>
+</section>
+
+<section>
+<h2>Clutter breaks a network before it hides anything</h2>
+<p>Many small weights are loud together, but none of them is loud by itself. In N neurons there are N² of them, and the loudest is only about 2√(ln N) times as strong as usual: 5 times for 1,000 neurons, and 7 for 100,000. But every neuron hears N of them at once, and together they grow like √N: 32 times for 1,000 neurons.</p>
+<div class="pane"><h3>Up to how much clutter?</h3><p class="note">Where half of all parts are still found, and where half of them still work. 100% would be as strong as a wire of the part.</p><div class="chart" id="clutterchart"></div></div>
+<p>So the search wins. In {{WORKING}} cluttered networks of 100 neurons or more that still worked, it never missed the part. Parts that hold an amount need it quietest, because their loop repeats every error at each step. A choice takes about {{CHOICE}} times as much clutter as an amount that has to be held.</p>
+<p>One thing has to come first. Every neuron hears and speaks in units of its own, and that can make a strong wire look weak. A search that ignores this never finds the part in more than {{NOUNITS}} of the networks, however little clutter there is. Luckily, the clutter gives the units away: what’s usual in a row tells how loudly its neuron hears.</p>
+</section>
+
+<section>
+<h2>Copies help, if there are enough of them</h2>
+<p>Roll out a loop, and you get a deep network in which every layer is the same. To find the loop again, line up the layers and take their average. The errors cancel, and the loop stays. Sharp pictures of proteins are made <a href="https://doi.org/10.1006/jsbi.1998.4014">like this</a>, from many blurry ones in which each protein lies another way. And <a href="https://arxiv.org/abs/2209.04836">Ainsworth and others</a> line up whole trained networks to merge them.</p>
+<div class="pane"><h3>Up to how much clutter, if there are copies?</h3><p class="note">The same as above. Every copy has random errors of its own.</p><div class="chart" id="copieschart"></div></div>
+<p>Two layers aren’t enough: in {{TWOLAYERS}} of the networks that worked, the search came back with another loop, or none. From 8 layers on, that’s {{MANYLAYERS}}.</p>
+<p>It also tells when there is no loop. If all layers are nearly the same, a single one explains 99% of their weights. If each has a part of its own, it’s {{UNRELATED}} at most.</p>
+</section>
+
+<section>
+<h2>A disguise hides the wires, but not what they do</h2>
+<p>Turn the coordinates, and every neuron says a mix of what the old ones said. All weights are different then, and the part still does exactly the same. How often does it come back?</p>
+<div class="bars">
+<div class="plain" style="--w:{{ROUNDED}}"><span>Round all weights</span><i></i><b>{{ROUNDED}}</b></div>
+<div style="--w:{{VIEW}}"><span>Turn it until the wires are as simple as possible</span><i></i><b>{{VIEW}}</b></div>
+<div class="best" style="--w:100%"><span>Look up what it does</span><i></i><b>100%</b></div>
+</div>
+<p>In another {{SIMPLER}} of all cases, the simplest view had even simpler wires than the part that we had hidden. So which ones does it really have? For a straight part, that question has no answer. What it does is all there is, and there are many ways to draw it: these {{STRAIGHT}} parts only do {{MEANINGS}} different things.</p>
+<p>A neuron with a bend can’t be turned, because the bend only works along its own axis. That makes bends the fixed points in a network. Between the layers of a transformer, signals travel through a stream that has no coordinates of its own. Follow the wires <a href="https://transformer-circuits.pub/2021/framework/index.html">from one bend to the next</a>, and every turn of the stream cancels out.</p>
+</section>
+
+<section>
+<h2>Sharing can hide a part, if there are few neurons</h2>
+<p>Sharing a cable is harmless. Let 1,000 neurons talk through a cable with fewer wires, each in a direction of its own. The directions overlap a little, but from neuron to neuron that’s only clutter again. A cable of 100 wires is enough to find every part. The network itself needs more than 600, or most of its parts don’t work.</p>
+<p>Sharing neurons is different. A team of 10 plays each neuron of a part, and every neuron is in several teams. Neuroscience knows such teams as cell assemblies. Neurons of one team hear the same neurons and are heard by the same ones, so the weights give them away. But the more teams meet in one neuron, the more often some of them look alike by accident.</p>
+<div class="pane"><h3>How many of the parts that still work are found</h3><div class="chart" id="sharingchart"></div></div>
+<p>So a small network can work while the search no longer finds all its parts. That’s what would prove us wrong, and it happened: with 300 neurons in 4 teams each, the search misses {{MISSEDSMALL}} of the parts that still work. In larger networks, two teams hardly ever meet twice. With 3,000 neurons, even 8 teams in each only hide {{MISSEDLARGE}}.</p>
+<p>We had expected that it takes a look at the neurons at work to tell crowded teams apart. It was the other way around: the weights alone brought back more parts than watching did, in all but the most crowded networks.</p>
+</section>
+
+<section>
+<h2>What this suggests for trained networks</h2>
+<ul>
+<li><b>Don’t blame the noise.</b> If the small weights of a network were only clutter, a cut in the right units would show its parts. If it doesn’t, something else hides them.</li>
+<li><b>Look from bend to bend,</b> never at the stream in between.</li>
+<li><b>Line up the layers,</b> and see how much of them a single one explains. That’s a test for loops that were rolled out.</li>
+<li><b>Group neurons by who they hear and who hears them, and let the groups overlap.</b> Our parser does the first half of that.</li>
+<li><b>Then prove it.</b> The small network has to say what the large one says. In a lot of clutter, the part can still be found although it’s no longer what the network does.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>How does training hide a part? Everything here was hidden by hand. The next step could be to let a network learn the job of a part that we know, and then look for it.</li>
+<li>Do these searches still work if all four are at play at once?</li>
+<li>What about neurons that bend and still carry amounts, as in language models?</li>
+</ol>
+</section>
+</main>
+<footer><p>Hidden were {{STRAIGHT}} straight parts, whose neurons carry amounts, and {{ONOFF}} on/off parts, whose neurons only ever say 0 or 1. All are polymers of up to three monomers. “Works” means within 10% of what the part alone would say, and “found” means with all its wires and signs, and no others. Code and tables are in the repository, on the branch hiding.</p>
+<p>The papers linked on this page were read as summaries or abstracts, not in full.</p></footer>
+<span id="probe"></span>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
