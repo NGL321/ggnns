@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.sparse import csr_array
+from scipy.sparse.csgraph import breadth_first_order
 
 from research.hiding.routes import on_a_route
 from research.hiding.units import usual
@@ -50,11 +51,9 @@ def standing_out(sizes):
 
 def behind(readout, wires):
     """The readout, everyone it hears, everyone they hear, and so on, as long as a signal reaches them."""
-    neurons = [readout]
-    for neuron in neurons:
-        senders = wires.indices[wires.indptr[neuron] : wires.indptr[neuron + 1]]
-        neurons += [sender for sender in np.sort(senders) if sender < wires.shape[0] and sender not in neurons]
-    places = np.array([readout, *sorted(neurons[1:])])
+    neurons = wires.shape[0]
+    heard = np.sort(breadth_first_order(wires[:, :neurons], readout, return_predecessors=False))
+    places = np.append(readout, heard[heard != readout])
     small = wires[places].toarray()[:, np.append(places, np.arange(*wires.shape))]
     return _without_the_rest(Found(places, on_a_route(small)))
 
