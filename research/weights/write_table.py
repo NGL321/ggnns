@@ -1,6 +1,6 @@
 """What every polymer does with weights of any strength: `python -m research.weights.write_table`.
 
-Writes tables/polymers.csv. This takes about half an hour on two cores.
+Writes tables/polymers.csv. This takes about 20 minutes on two cores.
 """
 
 import csv
@@ -17,8 +17,8 @@ from research.weights.long_run import CHAOS, ENDS, RHYTHM, RUNS_AWAY, long_run
 from research.weights.weighted import drawn, weighted
 
 TABLE = Path(__file__).parent / "tables" / "polymers.csv"
-DRAWS = 40  # of all weights, for each condition
-LONG_DRAWS = 200  # for the long run, where rare things are looked for
+DRAWS = 16  # of all weights, for each condition
+LONG_DRAWS = 100  # for the long run, where rare things are looked for
 WIDE = "1/3 to 3"
 
 
@@ -45,7 +45,7 @@ def rows(polymers, say=print):
             same += families_of(some) == family
             keeps += lasting(some) == KEEPS
         for row, one, other in zip(result, same / DRAWS, keeps / DRAWS):
-            row |= {f"same family, {name}": f"{one:.3f}", f"keeps a tap, {name}": f"{other:.3f}"}
+            row |= {f"same family, {name}": f"{one:.3g}", f"keeps a tap, {name}": f"{other:.3g}"}
         say(f"{name}: {time.time() - start:.0f} s")
     random, seen = np.random.default_rng(100), np.zeros((len(polymers), len(ENDS)))
     lengths = [set() for _ in polymers]
@@ -56,7 +56,7 @@ def rows(polymers, say=print):
         for place in np.flatnonzero((found.ends == RHYTHM).any(axis=1)):
             lengths[place] |= set(found.lengths[place][found.ends[place] == RHYTHM].tolist())
     for row, share, some in zip(result, seen / LONG_DRAWS, lengths):
-        row |= {"rhythm": f"{share[RHYTHM]:.3f}", "chaos": f"{share[CHAOS]:.3f}", "runs away": f"{share[RUNS_AWAY]:.3f}"}
+        row |= {"rhythm": f"{share[RHYTHM]:.3g}", "chaos": f"{share[CHAOS]:.3g}", "runs away": f"{share[RUNS_AWAY]:.3g}"}
         row["lengths of rhythms"] = " ".join(map(str, sorted(some)))
     say(f"the long run: {time.time() - start:.0f} s")
     return result
