@@ -14,7 +14,7 @@ These are explorations, so some of it will turn out wrong. What's settled goes i
 | 4 | What does a polymer know, and how much does it keep? | Five kinds of memory. Only a switch forgets bit by bit | [write-up](https://github.com/NGL321/ggnns/blob/information/research/information/README.md) | [knowing](https://claude.ai/artifact/U4SjvHyF6KANkcfytTi5CR) | branch `information` |
 | 5 | What do eigenvalues say if a switch is a change of matrix? | Multiply the matrices of one round. What's hard is when a switch closes | [write-up](https://github.com/NGL321/ggnns/blob/switching/research/switching/README.md) | [film](https://claude.ai/artifact/BFYgDSKmK46Mugbc8zdrYa) | branch `switching` |
 | 6 | Does a switch become linear if it's unfolded? | In about 84% of the polymers: if its gate has a limited memory | [plan](https://github.com/NGL321/ggnns/blob/koopman/research/koopman/PLAN.md) | | running, branch `koopman` |
-| 7 | Are large networks built from the eigenvectors of small ones, like a signal from wavelets? | | [plan](https://github.com/NGL321/ggnns/blob/wavelets/research/wavelets/PLAN.md) | | running, branch `wavelets` |
+| 7 | Are large networks built from the eigenvectors of small ones, like a signal from wavelets? | As a way to design them, yes: boxes inside boxes. Trained weights hardly look like it. The spectrum says what a network can predict, once it listens to itself | [write-up](https://github.com/NGL321/ggnns/blob/wavelets/research/wavelets/README.md) | [wavelets](https://claude.ai/artifact/RtCnugnmMj8qHKe2P1Mwhd) | branch `wavelets` |
 | 8 | Polymers as automata | | | | next |
 | 9 | Polymers as arrows of a category | | | | next |
 | 10 | What can be steered, seen and regulated? | | | | next |
