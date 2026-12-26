@@ -81,10 +81,11 @@ view(net, "residual.html")
 6. [Viewing](docs/viewing.md): the graph viewer
 7. [Reference](docs/reference.md): every public name on one page
 8. [Extending](docs/extending.md): where things live, and how to add a rule, a response or a shape
+9. [Research on simple polymers](docs/polymer-research.md): every exploration in one place, with its write-up, page and state
 
 The [examples](examples) are short scripts, one per network: from a ring attractor, a Hopfield network, a two-way hierarchy, modules inside modules and a fractal network to residual networks and a hypernetwork.
 
-The ideas behind the library are in [the book](book/README.md), an interactive page. The experiments with small networks, and what they show so far, are in [research](research/README.md).
+The ideas behind the library are in [the book](book/README.md), an interactive page. It only has what's settled. Everything that is still being tried out with small networks is linked from [Research on simple polymers](docs/polymer-research.md).
 
 What changed and which bugs were fixed is in the [changelog](CHANGELOG.md).
 
