@@ -10,8 +10,8 @@ FAR = 3e4  # a tap that ends up larger than this has run away
 HELD = {"level", "echo", "rhythm", "growth"}
 
 
-def find_behaviors(polymers, strict=False):
-    """A set of behaviors for every polymer. `strict`: see Bench.
+def find_behaviors(polymers, strict=False, bench=None):
+    """A set of behaviors for every polymer. `strict`: see Bench. A bench of your own can run them with other weights.
 
     silent         nothing that A or B does gets through
     runs away      a short tap grows without end, faster and faster
@@ -26,7 +26,7 @@ def find_behaviors(polymers, strict=False):
     own rhythm     it goes back and forth with no signal at all, only a steady push
     passes         none of these: signals go through, are added, and are gone
     """
-    bench = Bench(polymers, strict)
+    bench = bench or Bench(polymers, strict)
     off, steady = np.zeros(STEPS), np.ones(STEPS)
     step, tap = _between(START, STEPS), _between(START, START + 1)
     alone = bench.run(off, off)
