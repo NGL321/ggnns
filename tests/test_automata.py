@@ -134,14 +134,12 @@ def rows():
 
 
 def test_the_text_has_the_counts_of_the_table(rows):
-    finite = [row for row in rows if row.states]
-    kinds = summary.kinds(rows)
-    numbers = [len(rows), len(finite), len({row.machine for row in finite}), sum(row.proved for row in finite)]
-    numbers += (
-        [sum(pair) for pair in kinds.values()]
-        + [count for count, _ in summary.primes(rows).values()]
-        + [count for count in summary.growth(rows).values()]
-    )
+    finite, growth = [row for row in rows if row.states], summary.growth(rows)
+    high = sum(count for power, count in growth.items() if not isinstance(power, str) and power > 3)
+    numbers = [len(rows), len(finite), len({row.machine for row in finite}), sum(row.proved for row in finite), high]
+    numbers += [count for pair in summary.kinds(rows).values() for count in pair]
+    numbers += [count for count, _ in summary.primes(rows).values()]
+    numbers += [growth[power] for power in (1, 2, 3, summary.FACTOR, summary.UNCLEAR)]
     for number in numbers:
         assert f"{number:,}" in README, number
 

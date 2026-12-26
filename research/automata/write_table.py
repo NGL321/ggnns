@@ -7,8 +7,11 @@ import csv
 import time
 from pathlib import Path
 
+import numpy as np
+
 from research.automata.groups import circles, forgets_after, primes_of
 from research.automata.growth import per_step, power, values_met
+from research.automata.long_test import right_for_long
 from research.automata.machine import SETTINGS, machines, pattern
 from research.automata.slow import slow
 from research.given import all_polymers, short_name
@@ -16,12 +19,18 @@ from research.given import all_polymers, short_name
 TABLE = Path(__file__).parent / "tables" / "polymers.csv"
 MOST = 1000  # an endless machine is stopped here
 FASTER = 1.3  # grows by a factor like this per step, even after 60,000 states
+SLOW = 0.7  # an endless machine grows at least like time itself, so with a power below this, something isn't clear
 
 
 def rows(polymers, say=print):
     start = time.time()
     found = machines(polymers, most=MOST)
     say(f"machines: {time.time() - start:.0f} s")
+    for place in np.flatnonzero(~found.exact):
+        machine = found.machines[place]
+        if machine and not right_for_long(polymers[place], machine):
+            found.machines[place] = None
+    say(f"long test: {time.time() - start:.0f} s")
     endless = [place for place, machine in enumerate(found.machines) if machine is None]
     values = dict(zip(endless, values_met([polymers[place] for place in endless])))
     say(f"endless ones: {time.time() - start:.0f} s")
@@ -82,11 +91,13 @@ def _text(values):
 
 def _growth(values, told_apart):
     """From the values of the neurons if all of them can be told apart as far as that was tested, otherwise from those that
-    can."""
+    can. If those hardly become more, it isn't clear whether they end."""
     known = told_apart > 0
     met = values if (values[known] == told_apart[known]).all() else told_apart
     factor = per_step(met)
-    return {"factor": f"{factor:.2f}"} if factor > FASTER else {"power": f"{power(met)[-1]:.2f}"}
+    if factor > FASTER:
+        return {"factor": f"{factor:.2f}"}
+    return {"power": f"{power(met)[-1]:.2f}" if power(met)[-1] > SLOW else "unclear"}
 
 
 if __name__ == "__main__":

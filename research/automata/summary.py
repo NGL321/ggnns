@@ -21,6 +21,7 @@ GATES = {  # on or off for nothing, A, B, and both. Swapping A and B changes not
     "both or neither": ((1, 0, 0, 1),),
     "not A, or B": ((1, 0, 1, 1), (1, 1, 0, 1)),
 }
+FACTOR, UNCLEAR = "factor", "unclear"
 NAME_OF = {pattern: name for name, patterns in GATES.items() for pattern in patterns}
 
 
@@ -32,7 +33,7 @@ class Row:
     unbreakable  sizes of what can't be taken apart into circles
     settled      for each setting: what the readout ends up doing if nothing else came before
     situations   how many it can still tell apart in slow motion, or 1 if only the present setting counts
-    power        of time with which an endless machine grows, or None if it grows by a factor
+    power        of time with which an endless machine grows. FACTOR if it grows by a factor, UNCLEAR if it hardly grows
     """
 
     polymer: str
@@ -45,7 +46,7 @@ class Row:
     unbreakable: tuple
     settled: tuple
     situations: int
-    power: float | None
+    power: float | str | None
 
     @property
     def has_a_switch(self):
@@ -85,7 +86,7 @@ def _row(row):
         tuple(map(int, row["unbreakable"].split())),
         tuple(tuple(row[f"settles with {name}"].split()) for name in SETTINGS),
         int(row["still knows"] or 1),
-        float(row["power"]) if row["power"] else None,
+        None if ends else FACTOR if row["factor"] else UNCLEAR if row["power"] == UNCLEAR else float(row["power"]),
     )
 
 
@@ -127,5 +128,5 @@ def gates(rows):
 
 
 def growth(rows):
-    """{power of time: how many endless polymers}. The key is None if they grow by a constant factor per step."""
-    return Counter(None if row.power is None else round(row.power) for row in rows if row.states is None)
+    """{power of time, FACTOR or UNCLEAR: how many endless polymers}"""
+    return Counter(row.power if isinstance(row.power, str) else round(row.power) for row in rows if row.states is None)
