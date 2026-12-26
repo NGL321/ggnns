@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Does a switch become linear?</title>
+<meta name="claude:search" content="Interactive page on Koopman theory for small neural-network graphs with switches: when a gated polymer has an exact linear version with one matrix per setting of its signals, what its measurements mean, why a gate that counts never becomes linear, and how that relates to unfolding time and segments into a third-order tensor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+.slices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:560px){.slices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slice{margin:0;padding:8px;border-radius:9px;border:2px solid transparent;background:var(--bg)}
+.slice[data-active=true]{border-color:var(--pick)}
+.slice figcaption{font-weight:600;font-size:14px;margin-bottom:6px}
+.slice svg{display:block;width:100%;height:auto;max-height:190px}
+.slice text{font:600 15px Inter,system-ui,sans-serif}
+.values td{padding:5px 10px}
+.values td:last-child{text-align:right;width:5em}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keys button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-weight:600}
+.keys .quiet{background:none;text-decoration:underline;font-weight:500}
+.katex{font-size:1.22em}
+@media(max-width:560px){.katex{font-size:1.12em}}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Does a switch become linear?</h1>
+<p>A switch is the only monomer that isn’t linear. Give its polymer one more dimension, and in most cases a fixed set of matrices does exactly the same. This page shows when that works, and what the extra numbers are.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Try it</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<div class="keys" role="group" aria-label="Send one step"><button type="button" data-setting="0">Nothing</button><button type="button" data-setting="1">A</button><button type="button" data-setting="2">B</button><button type="button" data-setting="3">A and B</button><button type="button" id="play">Toss coins</button><button type="button" id="again" class="quiet">Start over</button></div>
+<div id="trace" class="chart"></div>
+<p id="agree" aria-live="polite"></p>
+</div>
+<div class="pane">
+<h3>The same as four matrices</h3>
+<p id="size"></p>
+<div class="slices" id="slices"></div>
+<p class="note">One slice of the tensor for each setting. The one that was just used has a frame. Pink adds, blue subtracts.</p>
+</div>
+<div class="pane">
+<h3>Its numbers are questions</h3>
+<p class="note">Each asks what the readout would be if this came next.</p>
+<table class="values"><tbody id="values"></tbody></table>
+</div>
+<div class="pane">
+<h3>Eigenvalues, one slice at a time</h3>
+<p class="note">0 forgets, 1 holds, others on the circle make a rhythm.</p>
+<table><tbody id="eigen"></tbody></table>
+</div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Yes, for 10,538 of 12,548 polymers.</b> That’s 84% of all with a switch that ever say something.</li>
+<li><b>It takes few extra numbers.</b> 4 in the middle case, and at most 10 in 98%.</li>
+<li><b>The third axis is what comes in, not time.</b> One slice for each setting of A and B, and they never change.</li>
+<li><b>A gate becomes linear if what decides it has a limited memory, and only then.</b> That held for 12,541 of 12,548, and none of the other seven is a clear exception.</li>
+</ul>
+</section>
+
+<section>
+<h2>Three ways to unfold a switch</h2>
+<p>Does gating become linear once time is unfolded, or another dimension? It does, in three ways that get better each time. Write x<sub>t</sub> for the values of all neurons at step t.</p>
+<div class="pair three">
+<div class="pane"><h3>1. Time</h3><div class="scroll" data-tex="x_{t+1}=\;\underbrace{W_t}_{\substack{\text{one matrix}\\\text{per step}}}\;\;x_t">x(t + 1) = W(t) x(t)</div><p>Linear, but only for this one run. Other signals, other matrices.</p></div>
+<div class="pane"><h3>2. Segments</h3><div class="scroll" data-tex="x_{t+1}=\sum_s\;\underbrace{W_s}_{\substack{\text{one for}\\\text{each set}\\\text{of shut}\\\text{switches}}}\;\;\underbrace{[s_t=s]}_{\substack{\text{1 for the}\\\text{set that}\\\text{holds now}}}\;\;x_t">x(t + 1) = sum over s of W(s) [s holds] x(t)</div><p>Gating as segmentation. The matrices are the same for all runs. What’s left is which segment comes next.</p></div>
+<div class="pane"><h3>3. Questions</h3><div class="scroll" data-tex="z_{t+1}=\;\underbrace{K_{u_t}}_{\substack{\text{one for}\\\text{each setting}\\u_t\text{ of }A,B}}\;\;\;\underbrace{z_t}_{\substack{\text{answers}\\\text{to the}\\\text{questions}}}">z(t + 1) = K(setting at t) z(t)</div><p>Follow the segments together with the values, and keep only what matters for the readout. Nothing is left over.</p></div>
+</div>
+<p>The third one is a third-order tensor, too: questions × questions × settings. Its slices are Koopman matrices, one for each input.</p>
+</section>
+
+<section>
+<h2>What Koopman adds</h2>
+<p>The mechanical view is: add numbers to the state until one matrix does the whole step. That’s true, but it doesn’t say which numbers. Here’s the view behind it.</p>
+<p>Don’t follow the state. Pick a measurement g, and ask what it will be one step from now. The answer is again a measurement of the present:</p>
+<div class="scroll" data-tex="\underbrace{(\mathcal K g)}_{\substack{\text{the new}\\\text{measurement}}}(x)\;=\;g\big(\,\underbrace{F(x)}_{\substack{\text{the state}\\\text{one step later}}}\,\big)">(K g)(x) = g(F(x)), where F is one step of the system</div>
+<p>This is always linear, whatever F does: what a sum will be is the sum of what its parts will be. So the nonlinearity doesn’t vanish. It turns into <i>how many questions you need</i>. <a href="https://doi.org/10.1073/pnas.17.5.315">Koopman wrote this down in 1931</a>.</p>
+<h3>A clock, by hand</h3>
+<p>A relay r and a switch s that shut each other off, with A held. The switch opens when the relay is at 0.</p>
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">Its answer one step later</th><th scope="col">New?</th></tr></thead>
+<tbody>
+<tr><td>What’s r?</td><td>s</td><td>yes, ask about s</td></tr>
+<tr><td>What’s s?</td><td>1 − r, since r is only ever 0 or 1</td><td>yes, ask about 1</td></tr>
+<tr><td>What’s 1?</td><td>1</td><td>no, done</td></tr>
+</tbody></table>
+<div class="scroll" data-tex="\begin{bmatrix}r\\s\\1\end{bmatrix}_{\text{next}}=\;\underbrace{\begin{bmatrix}0&1&0\\-1&0&1\\0&0&1\end{bmatrix}}_{K_A}\;\begin{bmatrix}r\\s\\1\end{bmatrix}">next (r, s, 1) = K (r, s, 1) with K = [0 1 0; −1 0 1; 0 0 1]</div>
+<div class="scroll" data-tex="\lambda\;=\;\underbrace{i,\;-i,}_{\substack{\text{a rhythm}\\\text{of 4 steps}}}\;\;\underbrace{\;1\;}_{\substack{\text{the constant}\\\text{stays}}}">Its eigenvalues are i and −i, a rhythm of 4 steps, and 1 for the constant</div>
+<p>Three questions, and the switch is gone. The rhythm of the clock is now an eigenvalue.</p>
+<p><button type="button" class="button" data-show="relay(switch(A, ↩relay))">See it run</button></p>
+</section>
+
+<section>
+<h2>When the questions never end</h2>
+<p>Write down what has come so far as a row, what comes next as a column, and what is said at the end as the entry. The number of questions you need is the number of rows that aren’t a mix of the others: the <a href="https://doi.org/10.1016/s0022-0000%2871%2980005-3">rank</a> of this table.</p>
+<div class="pair">
+<div class="pane"><h3>The clock</h3><div id="clocktable" class="chart"></div><p>Every further row repeats one of these or mixes them. Three are enough.</p></div>
+<div class="pane"><h3>A gate that counts</h3><div id="counttable" class="chart"></div><label for="steps" class="note">Longer runs</label><input type="range" id="steps" min="1" max="11" value="5"><p id="countsays" aria-live="polite"></p></div>
+</div>
+<p>The second is a switch that stays open as long as A hasn’t come more often than B. How far ahead A is can be any number, and each number needs a question of its own. A matrix with n numbers is right for about 2n steps, and then it breaks. More numbers only buy more time.</p>
+</section>
+
+<section>
+<h2>The rule</h2>
+<p>A gate is a yes or no at every step. Either a machine with a fixed number of states can tell when it’s open, or none can. I tested that for every gate separately, without looking at the polymer’s own size:</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Becomes linear</th><th scope="col">Never does</th></tr></thead>
+<tbody>
+<tr><td>All gates have a limited memory</td><td>10,537</td><td>6</td></tr>
+<tr><td>At least one doesn’t</td><td>1</td><td>2,004</td></tr>
+</tbody></table>
+<p>That leaves seven. I looked at them again with ten times as many words, and none of them breaks the rule for sure. In three, the gates need ever more memory after all. In three others, a gate follows a swing that almost repeats every 44 steps, and the pattern first slips after 788. The last one is too large to tell, with about 65 numbers.</p>
+<p>One direction is a theorem: run the machine next to the neurons, one copy of the values for each of its states, and the step is linear. The other direction could fail in larger polymers, for example if two counting gates cancel each other.</p>
+</section>
+
+<section>
+<h2>How many numbers it takes</h2>
+<div class="bars"><div><span>2 numbers</span><i style="--w:48.2%"></i><b>1,812</b></div>
+<div><span>3 numbers</span><i style="--w:65.3%"></i><b>2,457</b></div>
+<div><span>4 numbers</span><i style="--w:100.0%"></i><b>3,762</b></div>
+<div><span>5 numbers</span><i style="--w:35.9%"></i><b>1,352</b></div>
+<div><span>6 numbers</span><i style="--w:12.3%"></i><b>462</b></div>
+<div><span>7 numbers</span><i style="--w:5.2%"></i><b>194</b></div>
+<div><span>8 numbers</span><i style="--w:4.4%"></i><b>165</b></div>
+<div><span>9 numbers</span><i style="--w:3.2%"></i><b>119</b></div>
+<div><span>10 numbers</span><i style="--w:1.4%"></i><b>52</b></div>
+<div><span>more</span><i style="--w:4.3%"></i><b>163</b></div></div>
+<p>Up to three monomers are up to six neurons, so many polymers need fewer numbers than they have neurons plus gates. Three steps back and three ahead show everything that matters in 85% of them.</p>
+</section>
+
+<section>
+<h2>What the eigenvalues say</h2>
+<p>Hold a setting, and one slice is used again and again. Then its eigenvalues are the whole story. Since all weights are whole numbers, there are just three kinds: 0, on the circle, and above 1.</p>
+<table><thead><tr><th scope="col">Eigenvalue</th><th scope="col">What it does</th><th scope="col">Polymers that have it</th></tr></thead><tbody>
+<tr><td>0</td><td>forgotten after a few steps</td><td>96%</td></tr>
+<tr><td>1</td><td>held for good</td><td>97%</td></tr>
+<tr><td>−1</td><td>comes back every 2 steps</td><td>16%</td></tr>
+<tr><td>±i</td><td>comes back every 4 steps</td><td>19%</td></tr>
+<tr><td>3rd roots of 1</td><td>comes back every 3 steps</td><td>5%</td></tr>
+<tr><td>6th roots of 1</td><td>comes back every 6 steps</td><td>4%</td></tr>
+<tr><td>other roots of 1</td><td>a rhythm of 5, 7 or more steps</td><td>1%</td></tr>
+<tr><td>above 1</td><td>grows</td><td>1%</td></tr>
+</tbody></table>
+<p>Worked out exactly for all 10,075 polymers with up to 8 numbers. A polymer counts if it has the eigenvalue in at least one of the four settings.</p>
+</section>
+
+<section>
+<h2>What this suggests for larger systems</h2>
+<ul>
+<li><b>Measure the gates, not powers of the state.</b> The missing questions are always about when a gate opens.</li>
+<li><b>One matrix per input.</b> With a single matrix and the input added on, gates that listen to the input can’t be right. <a href="https://arxiv.org/abs/1710.06759">Peitz and Klus</a> switch between Koopman matrices for control in the same way.</li>
+<li><b>Ask what the gates remember before you fit.</b> If it’s a sum without a limit, more measurements only delay the error. In learned Koopman models of switching systems, errors <a href="https://arxiv.org/abs/2006.12427">usually start with a wrong switch</a>.</li>
+</ul>
+<p>All of this is shown for polymers of up to three monomers with whole-number weights. Leaky, learned or noisy ones could be kinder: a gate that slowly forgets can be cut off with a small error.</p>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>In a system worth modeling, do any gates depend on a sum that can grow without a limit?</li>
+<li>Is “it needs few questions” a better measure of how simple a polymer is than its number of monomers?</li>
+<li>Koopman’s numbers are answers to “what would you say if”. Is that all a prediction is?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. A switch is strictly on or off here: a control above zero shuts it, and any other does nothing. All code and tables are in the repository, on the branch <code>koopman</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* One step of a polymer whose switches are exactly on or off: a control above 0 closes its switch, and any other does nothing. */
+const SETTINGS = [[0, 0], [1, 0], [0, 1], [1, 1]];
+const SETTING_NAMES = ["nothing", "A", "B", "A and B"];
+
+function stepOnOff({ kinds, wires }, now, setting) {
+  const [A, B] = SETTINGS[setting];
+  const value = (source) => (isSignal(source) ? { A, B, on: 1 }[source] : now[source[0]][source[1]]);
+  return kinds.map((kind, place) => {
+    const heard = wires.filter(([, listener, does]) => listener === place && does !== "control").reduce((sum, [source, , does]) => sum + does * value(source), 0);
+    const closed = wires.some(([source, listener, does]) => listener === place && does === "control" && value(source) > 0);
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard, 0];
+    if (kind === "turner") return [heard - second, first];
+    return [kind === "switch" ? (closed ? 0 : Math.max(0, heard)) : heard, 0];
+  });
+}
+
+const times = (matrix, values) => matrix.map((row) => row.reduce((sum, weight, place) => sum + weight * values[place], 0));
+
+/* A measurement is a word: what the readout would be if these settings came next. */
+function nameMeasurement(word) {
+  if (!word.length) return "now";
+  const groups = [];
+  for (const setting of word) {
+    const last = groups.at(-1);
+    if (last?.setting === setting) last.count++;
+    else groups.push({ setting, count: 1 });
+  }
+  return `after ${groups.map(({ setting, count }) => SETTING_NAMES[setting].replace(" and ", "+") + (count > 1 ? ` ×${count}` : "")).join(", ")}`;
+}
+
+/* The four matrices as slices of one block of numbers. Pink adds, blue subtracts, and an empty cell is 0. */
+function drawSlice(matrix, active, name) {
+  const size = matrix.length;
+  const cell = 30;
+  const cells = matrix.flatMap((row, i) => row.map((weight, j) => {
+    const tone = weight > 0 ? "var(--pos)" : weight < 0 ? "var(--neg)" : "none";
+    const text = weight && size <= 7 ? `<text x="${j * cell + cell / 2}" y="${i * cell + cell / 2 + 5}" text-anchor="middle" style="fill:var(--bg);font-size:${size > 5 ? 13 : 15}px">${minus(Number.isInteger(weight) ? weight : weight.toFixed(1))}</text>` : "";
+    return `<rect x="${j * cell + 1.5}" y="${i * cell + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="4" fill="${tone}" stroke="var(--soft)"/>${text}`;
+  }));
+  return `<figure class="slice" data-active="${active}"><figcaption>${name}</figcaption><svg viewBox="0 0 ${size * cell} ${size * cell}" role="img" aria-label="Matrix for ${name}: ${matrix.map((row) => row.join(" ")).join("; ")}">${cells.join("")}</svg></figure>`;
+}
+
+/* A polymer and its linear version, step by step on the same signals. */
+const SHOWN = 24;
+const run = { polymer: null, state: null, values: null, said: [], linear: [], settings: [], count: 0, wrong: 0, playing: null };
+
+function restart() {
+  run.state = run.polymer.kinds.map(() => [0, 0]);
+  run.values = [...run.polymer.start];
+  Object.assign(run, { said: [], linear: [], settings: [], count: 0, wrong: 0 });
+}
+
+function hear(setting) {
+  run.state = stepOnOff(run.polymer, run.state, setting);
+  run.values = times(run.polymer.matrices[setting], run.values);
+  const [said, linear] = [run.state[0][0], times([run.polymer.readout], run.values)[0]];
+  run.count++;
+  run.wrong += Math.abs(said - linear) > 1e-6 * Math.max(1, Math.abs(said)) ? 1 : 0;
+  run.said.push(said);
+  run.linear.push(linear);
+  run.settings.push(setting);
+  for (const list of [run.said, run.linear, run.settings]) if (list.length > SHOWN) list.shift();
+}
+
+function showRun() {
+  const last = run.settings.at(-1);
+  const pad = Array(SHOWN - run.said.length).fill(0);
+  byId("trace").innerHTML = drawTrace([...run.said, ...pad], { marks: run.settings.map((setting) => setting > 0), faint: run.linear });
+  byId("agree").textContent = !run.count ? "Send a few steps. The rings are what the matrices say." : run.wrong ? `They disagree in ${plural(run.wrong, "step")}.` : `The polymer and the matrices say the same in all ${plural(run.count, "step")}.`;
+  byId("slices").innerHTML = run.polymer.matrices.map((matrix, setting) => drawSlice(matrix, setting === last, SETTING_NAMES[setting])).join("");
+  byId("values").innerHTML = run.polymer.measurements.map((word, place) => `<tr><td>${nameMeasurement(word)}</td><td><b>${minus(+run.values[place].toFixed(2))}</b></td></tr>`).join("");
+}
+
+function pick(number) {
+  run.polymer = POLYMERS[(number + POLYMERS.length) % POLYMERS.length];
+  byId("polymer").value = String(POLYMERS.indexOf(run.polymer));
+  byId("drawing").innerHTML = drawPolymer(run.polymer, { labels: true });
+  const size = run.polymer.measurements.length;
+  byId("size").textContent = `${plural(size, "number")}, four matrices of ${size} × ${size}. They never change.`;
+  byId("eigen").innerHTML = run.polymer.eigenvalues.map((text, setting) => `<tr><td>${SETTING_NAMES[setting]}</td><td>${text}</td></tr>`).join("");
+  restart();
+  showRun();
+}
+
+function play() {
+  clearInterval(run.playing);
+  run.playing = run.playing ? null : setInterval(() => (hear(Math.floor(Math.random() * 4)), showRun()), 420);
+  byId("play").textContent = run.playing ? "Stop" : "Toss coins";
+}
+
+function startExplorer() {
+  const groups = Map.groupBy ? Map.groupBy(POLYMERS, ({ kinds }) => kinds.length) : POLYMERS.reduce((map, one) => map.set(one.kinds.length, [...(map.get(one.kinds.length) ?? []), one]), new Map());
+  for (const [size, some] of groups) {
+    const group = document.createElement("optgroup");
+    group.label = plural(size, "monomer");
+    for (const one of some) group.append(new Option(one.name, POLYMERS.indexOf(one)));
+    byId("polymer").append(group);
+  }
+  byId("polymer").addEventListener("change", ({ target }) => pick(Number(target.value)));
+  byId("before").addEventListener("click", () => pick(Number(byId("polymer").value) - 1));
+  byId("after").addEventListener("click", () => pick(Number(byId("polymer").value) + 1));
+  for (const button of document.querySelectorAll("[data-setting]")) button.addEventListener("click", () => (hear(Number(button.dataset.setting)), showRun()));
+  byId("play").addEventListener("click", play);
+  byId("again").addEventListener("click", () => (restart(), showRun()));
+  for (const button of document.querySelectorAll("[data-show]"))
+    button.addEventListener("click", () => {
+      pick(POLYMERS.findIndex(({ name }) => name === button.dataset.show));
+      byId("explorer").scrollIntoView({ behavior: "smooth" });
+    });
+  pick(Math.max(0, POLYMERS.findIndex(({ name }) => name === "relay(switch(A, ↩relay))")));
+  for (const setting of [1, 1, 1, 1, 1, 1, 1, 1, 0, 0]) hear(setting);
+  showRun();
+}
+
+/* Pasts against futures: the entry is what is said at the end. How many numbers a linear version needs is the number of
+   rows that aren't a mix of the others. */
+function drawTable({ rows, columns, entries, wide = 320 }) {
+  const [left, top] = [92, 74];
+  const cell = Math.min(34, (wide - left - 4) / columns.length);
+  const [width, height] = [left + cell * columns.length + 4, top + cell * rows.length + 4];
+  const across = columns.map((name, j) => `<text x="${left + cell * (j + 0.5)}" y="${top - 8}" transform="rotate(-45 ${left + cell * (j + 0.5)} ${top - 8})">${name}</text>`);
+  const down = rows.map((name, i) => `<text x="${left - 8}" y="${top + cell * (i + 0.5) + 4}" text-anchor="end">${name}</text>`);
+  const cells = entries.flatMap((row, i) => row.map((value, j) => `<rect x="${left + cell * j + 1.5}" y="${top + cell * i + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="4" fill="${value ? "var(--pos)" : "none"}" stroke="var(--soft)"/>`));
+  return `<svg viewBox="0 0 ${width} ${height}" style="max-width:${width * 1.15}px" role="img" aria-label="${rows.map((name, i) => `${name}: ${entries[i].join(" ")}`).join("; ")}">${across.join("")}${down.join("")}${cells.join("")}</svg>`;
+}
+
+/* The gate of switch(on, keeper(mixer(A, −B))) is open as long as A hasn't come more often than B. */
+function countingTable(steps) {
+  const times = [...Array(steps + 1).keys()];
+  const say = (letter) => times.map((count) => (count ? `${letter} × ${count}` : "nothing"));
+  return { rows: say("A"), columns: say("B"), entries: times.map((up) => times.map((down) => (up > down ? 0 : 1))) };
+}
+
+function startTables() {
+  byId("clocktable").innerHTML = drawTable(CLOCK_TABLE);
+  const show = () => {
+    const steps = Number(byId("steps").value);
+    byId("counttable").innerHTML = drawTable(countingTable(steps));
+    byId("countsays").textContent = `Runs of ${2 * steps + 2} steps: ${steps + 1} different rows, so ${steps + 1} numbers.`;
+  };
+  byId("steps").addEventListener("input", show);
+  show();
+}
+
+preparePage();
+startExplorer();
+startTables();
+
+}
+</script>
+</body>
+</html>

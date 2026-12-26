@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Does a switch become linear?</title>
+<meta name="claude:search" content="Interactive page on Koopman theory for small neural-network graphs with switches: when a gated polymer has an exact linear version with one matrix per setting of its signals, what its measurements mean, why a gate that counts never becomes linear, and how that relates to unfolding time and segments into a third-order tensor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Does a switch become linear?</h1>
+<p>A switch is the only monomer that isn’t linear. Give its polymer one more dimension, and in most cases a fixed set of matrices does exactly the same. This page shows when that works, and what the extra numbers are.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Try it</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<div class="keys" role="group" aria-label="Send one step"><button type="button" data-setting="0">Nothing</button><button type="button" data-setting="1">A</button><button type="button" data-setting="2">B</button><button type="button" data-setting="3">A and B</button><button type="button" id="play">Toss coins</button><button type="button" id="again" class="quiet">Start over</button></div>
+<div id="trace" class="chart"></div>
+<p id="agree" aria-live="polite"></p>
+</div>
+<div class="pane">
+<h3>The same as four matrices</h3>
+<p id="size"></p>
+<div class="slices" id="slices"></div>
+<p class="note">One slice of the tensor for each setting. The one that was just used has a frame. Pink adds, blue subtracts.</p>
+</div>
+<div class="pane">
+<h3>Its numbers are questions</h3>
+<p class="note">Each asks what the readout would be if this came next.</p>
+<table class="values"><tbody id="values"></tbody></table>
+</div>
+<div class="pane">
+<h3>Eigenvalues, one slice at a time</h3>
+<p class="note">0 forgets, 1 holds, others on the circle make a rhythm.</p>
+<table><tbody id="eigen"></tbody></table>
+</div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Yes, for {{CLOSES}} of {{SPEAK}} polymers.</b> That’s {{SHARE}}% of all with a switch that ever say something.</li>
+<li><b>It takes few extra numbers.</b> {{MEDIAN}} in the middle case, and at most {{TEN}} in {{TENSHARE}}%.</li>
+<li><b>The third axis is what comes in, not time.</b> One slice for each setting of A and B, and they never change.</li>
+<li><b>A gate becomes linear if what decides it has a limited memory, and only then.</b> That held for {{HELD}} of {{SPEAK}}, and none of the other {{LEFT}} is a clear exception.</li>
+</ul>
+</section>
+
+<section>
+<h2>Three ways to unfold a switch</h2>
+<p>Does gating become linear once time is unfolded, or another dimension? It does, in three ways that get better each time. Write x<sub>t</sub> for the values of all neurons at step t.</p>
+<div class="pair three">
+<div class="pane"><h3>1. Time</h3><div class="scroll" data-tex="x_{t+1}=\;\underbrace{W_t}_{\substack{\text{one matrix}\\\text{per step}}}\;\;x_t">x(t + 1) = W(t) x(t)</div><p>Linear, but only for this one run. Other signals, other matrices.</p></div>
+<div class="pane"><h3>2. Segments</h3><div class="scroll" data-tex="x_{t+1}=\sum_s\;\underbrace{W_s}_{\substack{\text{one for}\\\text{each set}\\\text{of shut}\\\text{switches}}}\;\;\underbrace{[s_t=s]}_{\substack{\text{1 for the}\\\text{set that}\\\text{holds now}}}\;\;x_t">x(t + 1) = sum over s of W(s) [s holds] x(t)</div><p>Gating as segmentation. The matrices are the same for all runs. What’s left is which segment comes next.</p></div>
+<div class="pane"><h3>3. Questions</h3><div class="scroll" data-tex="z_{t+1}=\;\underbrace{K_{u_t}}_{\substack{\text{one for}\\\text{each setting}\\u_t\text{ of }A,B}}\;\;\;\underbrace{z_t}_{\substack{\text{answers}\\\text{to the}\\\text{questions}}}">z(t + 1) = K(setting at t) z(t)</div><p>Follow the segments together with the values, and keep only what matters for the readout. Nothing is left over.</p></div>
+</div>
+<p>The third one is a third-order tensor, too: questions × questions × settings. Its slices are Koopman matrices, one for each input.</p>
+</section>
+
+<section>
+<h2>What Koopman adds</h2>
+<p>The mechanical view is: add numbers to the state until one matrix does the whole step. That’s true, but it doesn’t say which numbers. Here’s the view behind it.</p>
+<p>Don’t follow the state. Pick a measurement g, and ask what it will be one step from now. The answer is again a measurement of the present:</p>
+<div class="scroll" data-tex="\underbrace{(\mathcal K g)}_{\substack{\text{the new}\\\text{measurement}}}(x)\;=\;g\big(\,\underbrace{F(x)}_{\substack{\text{the state}\\\text{one step later}}}\,\big)">(K g)(x) = g(F(x)), where F is one step of the system</div>
+<p>This is always linear, whatever F does: what a sum will be is the sum of what its parts will be. So the nonlinearity doesn’t vanish. It turns into <i>how many questions you need</i>. <a href="https://doi.org/10.1073/pnas.17.5.315">Koopman wrote this down in 1931</a>.</p>
+<h3>A clock, by hand</h3>
+<p>A relay r and a switch s that shut each other off, with A held. The switch opens when the relay is at 0.</p>
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">Its answer one step later</th><th scope="col">New?</th></tr></thead>
+<tbody>
+<tr><td>What’s r?</td><td>s</td><td>yes, ask about s</td></tr>
+<tr><td>What’s s?</td><td>1 − r, since r is only ever 0 or 1</td><td>yes, ask about 1</td></tr>
+<tr><td>What’s 1?</td><td>1</td><td>no, done</td></tr>
+</tbody></table>
+<div class="scroll" data-tex="\begin{bmatrix}r\\s\\1\end{bmatrix}_{\text{next}}=\;\underbrace{\begin{bmatrix}0&1&0\\-1&0&1\\0&0&1\end{bmatrix}}_{K_A}\;\begin{bmatrix}r\\s\\1\end{bmatrix}">next (r, s, 1) = K (r, s, 1) with K = [0 1 0; −1 0 1; 0 0 1]</div>
+<div class="scroll" data-tex="\lambda\;=\;\underbrace{i,\;-i,}_{\substack{\text{a rhythm}\\\text{of 4 steps}}}\;\;\underbrace{\;1\;}_{\substack{\text{the constant}\\\text{stays}}}">Its eigenvalues are i and −i, a rhythm of 4 steps, and 1 for the constant</div>
+<p>Three questions, and the switch is gone. The rhythm of the clock is now an eigenvalue.</p>
+<p><button type="button" class="button" data-show="relay(switch(A, ↩relay))">See it run</button></p>
+</section>
+
+<section>
+<h2>When the questions never end</h2>
+<p>Write down what has come so far as a row, what comes next as a column, and what is said at the end as the entry. The number of questions you need is the number of rows that aren’t a mix of the others: the <a href="https://doi.org/10.1016/s0022-0000%2871%2980005-3">rank</a> of this table.</p>
+<div class="pair">
+<div class="pane"><h3>The clock</h3><div id="clocktable" class="chart"></div><p>Every further row repeats one of these or mixes them. Three are enough.</p></div>
+<div class="pane"><h3>A gate that counts</h3><div id="counttable" class="chart"></div><label for="steps" class="note">Longer runs</label><input type="range" id="steps" min="1" max="11" value="5"><p id="countsays" aria-live="polite"></p></div>
+</div>
+<p>The second is a switch that stays open as long as A hasn’t come more often than B. How far ahead A is can be any number, and each number needs a question of its own. A matrix with n numbers is right for about 2n steps, and then it breaks. More numbers only buy more time.</p>
+</section>
+
+<section>
+<h2>The rule</h2>
+<p>A gate is a yes or no at every step. Either a machine with a fixed number of states can tell when it’s open, or none can. I tested that for every gate separately, without looking at the polymer’s own size:</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Becomes linear</th><th scope="col">Never does</th></tr></thead>
+<tbody>
+<tr><td>All gates have a limited memory</td><td>{{YY}}</td><td>{{YN}}</td></tr>
+<tr><td>At least one doesn’t</td><td>{{NY}}</td><td>{{NN}}</td></tr>
+</tbody></table>
+<p>That leaves {{LEFT}}. I looked at them again with ten times as many words, and none of them breaks the rule for sure. In three, the gates need ever more memory after all. In three others, a gate follows a swing that almost repeats every 44 steps, and the pattern first slips after 788. The last one is too large to tell, with about 65 numbers.</p>
+<p>One direction is a theorem: run the machine next to the neurons, one copy of the values for each of its states, and the step is linear. The other direction could fail in larger polymers, for example if two counting gates cancel each other.</p>
+</section>
+
+<section>
+<h2>How many numbers it takes</h2>
+<div class="bars">{{BARS}}</div>
+<p>Up to three monomers are up to six neurons, so many polymers need fewer numbers than they have neurons plus gates. {{DEPTH}}</p>
+</section>
+
+<section>
+<h2>What the eigenvalues say</h2>
+<p>Hold a setting, and one slice is used again and again. Then its eigenvalues are the whole story. Since all weights are whole numbers, there are just three kinds: 0, on the circle, and above 1.</p>
+{{EIGENTABLE}}
+<p>Worked out exactly for all {{WORKEDOUT}} polymers with up to 8 numbers. A polymer counts if it has the eigenvalue in at least one of the four settings.</p>
+</section>
+
+<section>
+<h2>What this suggests for larger systems</h2>
+<ul>
+<li><b>Measure the gates, not powers of the state.</b> The missing questions are always about when a gate opens.</li>
+<li><b>One matrix per input.</b> With a single matrix and the input added on, gates that listen to the input can’t be right. <a href="https://arxiv.org/abs/1710.06759">Peitz and Klus</a> switch between Koopman matrices for control in the same way.</li>
+<li><b>Ask what the gates remember before you fit.</b> If it’s a sum without a limit, more measurements only delay the error. In learned Koopman models of switching systems, errors <a href="https://arxiv.org/abs/2006.12427">usually start with a wrong switch</a>.</li>
+</ul>
+<p>All of this is shown for polymers of up to three monomers with whole-number weights. Leaky, learned or noisy ones could be kinder: a gate that slowly forgets can be cut off with a small error.</p>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>In a system worth modeling, do any gates depend on a sum that can grow without a limit?</li>
+<li>Is “it needs few questions” a better measure of how simple a polymer is than its number of monomers?</li>
+<li>Koopman’s numbers are answers to “what would you say if”. Is that all a prediction is?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. A switch is strictly on or off here: a control above zero shuts it, and any other does nothing. All code and tables are in the repository, on the branch <code>koopman</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
