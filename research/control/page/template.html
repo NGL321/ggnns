@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A model inside</title>
+<meta name="claude:search" content="Interactive page on control theory for small neural-network graphs: polymers of up to three monomers as controllers with one sensor and one actuator, the internal model principle, integral and resonant control, predictive coding as control of its own error, taking a signal apart with one shared error, two-monomer Kalman filters, and what one sensor can see.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>A model inside</h1>
+<p>A polymer reads one number: how far a small world is off. And it can do one thing: push. When can it hold the world still, whatever pushes from outside?</p>
+</header>
+<main>
+<section>
+<h2>In short</h2>
+<ul class="short">
+<li><b>To cancel a push completely, a polymer needs a copy of it inside.</b> For a steady push, that’s a keeper. For a swing of 4 steps, it’s a turner. Among {{WIRINGS}} wirings, we found no exception.</li>
+<li><b>With that copy, the weights can be sloppy.</b> Without it, they have to be exact.</li>
+<li><b>Predictive coding is the simplest case.</b> The error is the world, and the prediction is the push. Monomers that share one error take a signal apart, each its own part.</li>
+<li><b>It takes very little.</b> Two monomers make the most common controller of all, and two make a perfect Kalman filter. With three, one single wiring holds all five worlds that we tried.</li>
+</ul>
+</section>
+
+<section>
+<h2>Hold it still</h2>
+<p>The world gets a kick at the start. Later, something begins to push from outside. Choose a world, a polymer and a push.</p>
+<div class="pickers"><label for="world">World<select id="world"></select></label><label for="controller">Polymer<select id="controller"></select></label></div>
+<fieldset class="segments bright"><legend>Push from outside</legend><button type="button" data-push="nothing">None</button><button type="button" data-push="steady">Steady</button><button type="button" data-push="growing">Growing</button><button type="button" data-push="4 steps">Swing, 4 steps</button><button type="button" data-push="both">Steady and swing</button><button type="button" data-push="6 steps">Swing, 6 steps</button></fieldset>
+<div class="pair wide-left">
+<div class="pane">
+<h3>How far the world is off</h3>
+<div id="off" class="chart"></div>
+<h3>The pushes</h3>
+<ul class="key"><li><i style="background:var(--pick)"></i>from outside</li><li><i style="background:var(--pos)"></i>what the polymer sets against it</li></ul>
+<div id="pushes" class="chart"></div>
+<p id="holdsays" class="says" aria-live="polite"></p>
+<button type="button" class="button" id="cut" aria-pressed="false">Cut it off at step 165</button>
+<p class="note under">Cut off, the polymer hears that everything is fine, whatever happens.</p>
+</div>
+<div class="pane">
+<div class="drawing" id="holddrawing"></div>
+<ul class="legend"></ul>
+<p class="note" id="worldsays"></p>
+</div>
+</div>
+<p>Try a relay against a steady push: something is always left. It only pushes back <i>because</i> the world is off, so if the world was right, it would stop pushing. A keeper adds up every error it ever heard, until there’s none left. Then cut it off, and it goes on. It has learned the push.</p>
+</section>
+
+<section>
+<h2>What has to be inside</h2>
+<p>Which wirings can cancel a push completely, so that nothing is left, whatever their exact weights are? For the {{STRAIGHT}} wirings without a switch, algebra tells.</p>
+<div class="scroll"><table class="small"><thead><tr><th>Push from outside</th><th>All that can cancel it have</th><th>The smallest</th></tr></thead><tbody>{{KINDS}}</tbody></table></div>
+<p>It’s the same list of wirings in all five worlds that we tried. <b>What has to be inside depends on the push alone.</b> The world only decides whether it can be kept from running away. With switches, there’s no such shortcut, but every wiring that turned up in a search has the same copies inside.</p>
+<p>This is the internal model principle, which <a href="https://doi.org/10.1016/0005-1098%2876%2990006-6">Francis and Wonham</a> proved in 1976. The reason is short. If the world is perfectly still, the polymer hears nothing but zeros. So it has to produce the push that’s needed all by itself.</p>
+<p>It also shows what’s missing. No monomer swings with 2, 3 or 6 steps, so no wiring cancels such a push for good. Some come close, if their weights are tuned exactly.</p>
+<p>Living cells follow the same rule. Bacteria get used to any steady smell, however strong, and <a href="https://doi.org/10.1073/pnas.97.9.4649">Yi and others</a> argue that this needs a keeper in some form.</p>
+</section>
+
+<section>
+<h2>Predictive coding is control</h2>
+<p>Take the world that obeys. What it shows is the push from outside plus the push from the polymer. Now give the parts other names:</p>
+<div class="equations"><div data-tex="\underbrace{e(t+1)}_{\text{what's left: the error}}\;=\;\underbrace{d(t)}_{\text{what comes in}}\;-\;\overbrace{k(t)}^{\text{the prediction}}"></div>
+<div data-tex="\underbrace{k(t+1)}_{\text{next prediction}}\;=\;\underbrace{k(t)}_{\text{keeper: as before}}\;+\;\overbrace{g}^{\text{the dial}}\,\underbrace{e(t)}_{\text{plus a bit of the error}}"></div></div>
+<p>So whoever predicts by listening to its own errors is a controller, and its job is to hold the error at 0. This works for every dial between 0 and 1. With <i>g</i> = 1 it swings forever, because each correction comes one step late. And it can only predict away what it could also produce by itself.</p>
+<p>The loop can close inside the polymer as well. <code>mixer(A, keeper(↩mixer))</code> compares by itself, and says only what’s new. Without switches, {{SILENTSTEADY}} wirings can go silent like this for any steady signal, each with a keeper in the loop. For any swing of 4 steps it’s {{SILENTSWING}}, each with a turner in it.</p>
+</section>
+
+<section>
+<h2>One error takes a signal apart</h2>
+<p>A level and a swing come in as one signal. A keeper and a turner predict it together, and both hear the same error. At one point only the level changes, and later only the swing.</p>
+<div class="pair wide-left">
+<div class="pane">
+<h3>What comes in</h3>
+<div id="comes" class="chart"></div>
+<ul class="key"><li><i style="background:var(--pick)"></i>the real part</li><li><i style="background:var(--pos)"></i>what the monomer holds</li></ul>
+<h3>The level, and the keeper</h3>
+<div id="level" class="chart"></div>
+<h3>The swing, and the turner</h3>
+<div id="swing" class="chart"></div>
+<h3>What’s left: the error</h3>
+<div id="left" class="chart"></div>
+</div>
+<div class="pane">
+<div class="drawing" id="partsdrawing"></div>
+<p>Whatever is new disturbs both for a few steps. Then each of them is back to its own part, and holds it completely.</p>
+<p>Nobody told them which part is whose. It follows from what they can do by themselves: a keeper can’t swing, and a turner can’t stand still. So there’s only one way to leave no error.</p>
+</div>
+</div>
+<p>That makes it a way to find the motions in a signal: one monomer for each motion, and one error for all of them. It takes no more than knowing how each part moves. How large it is and where it starts are found by listening to the error.</p>
+</section>
+
+<section>
+<h2>Four other worlds</h2>
+<p>The other worlds are harder to hold. For each, the number of wirings without a switch that can do it, and the simplest one.</p>
+<div class="scroll"><table class="worlds"><thead><tr><th>World</th><th>No push from outside</th><th>Steady push</th><th>Swing of 4 steps</th></tr></thead><tbody>{{HELDWORLDS}}</tbody></table></div>
+<p><code>mixer(A, keeper(A))</code> answers to what’s off now, and to the sum of all that was off before. It holds four of the five worlds against any steady push, each with weights of its own.</p>
+<p>The one with a mass takes one more mixer: <code>mixer(A, mixer(A, keeper(A)))</code>. What goes through the second mixer arrives one step later. So the polymer hears what’s off now and what was off a step ago, and that tells where things are heading. Without switches, it’s the only one of {{STRAIGHT}} wirings that holds all five worlds against a steady push.</p>
+<p>Engineers know the two as PI and PID controllers. More than 90% of all control loops are of this kind, and most of those are the smaller one (<a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">Åström and Hägglund</a>). They can also be read as active inference with a linear model of the world (<a href="https://doi.org/10.3390/e21030257">Baltieri and Buckley</a>).</p>
+</section>
+
+<section>
+<h2>Guess what’s hidden</h2>
+<p>Turned around, the same circuit is an observer. Something hidden moves, and the polymer only gets noisy readings of it. It guesses what comes next, and corrects its guess with every reading. The dial says how much it takes in each time.</p>
+<div class="pickers" style="--columns:1"><label for="hidden">What’s hidden<select id="hidden"></select></label></div>
+<div class="pair wide-left">
+<div class="pane">
+<ul class="key"><li><i style="background:var(--pick)"></i>hidden</li><li><i class="dot" style="background:var(--mute)"></i>noisy readings</li><li><i style="background:var(--pos)"></i>the polymer’s guess, before it hears the next one</li></ul>
+<div id="guesses" class="chart"></div>
+<label class="slider" for="gain">The dial: <span id="gainsays"></span></label>
+<input type="range" id="gain" min="-1.8" max="-0.2" step="0.01" value="-0.6">
+</div>
+<div class="pane">
+<div class="drawing" id="guessdrawing"></div>
+<p class="note" id="hiddensays"></p>
+<h3>How wrong it is, for every dial</h3>
+<div id="errors" class="chart"></div>
+<p id="errorsays" class="says" aria-live="polite"></p>
+</div>
+</div>
+<p>The golden line at the bottom is the <a href="https://doi.org/10.1115/1.3662552">Kalman filter</a>, the best that anyone can do here. With the best dial, both polymers reach it.</p>
+<p>For the wandering value, the filter is a single mixer that hears itself: a share of the reading, and the rest of what it said before. None of our monomers does that. But unfolded into two mixers that hear each other, it’s the same filter. A keeper that hears its own error can do it too, but its corrections take a step longer, and that costs {{LATE}}.</p>
+<div class="scroll"><table><thead><tr><th>What’s hidden</th><th>Best with two monomers</th><th>Best with three</th></tr></thead><tbody>{{GUESSES}}</tbody></table></div>
+<p>The numbers say how large the squared error is, compared with the smallest possible one.</p>
+<p>That perception might work like this is an old idea. <a href="https://doi.org/10.1016/S0042-6989%2898%2900279-X">Rao</a> described vision as a Kalman filter that learns, in the same year as predictive coding.</p>
+</section>
+
+<section>
+<h2>What one sensor can see</h2>
+<p>Can everything inside a polymer be worked out from its readout alone, if one watches for a while? In {{SEEN}} of all polymers without a switch, yes. And A and B can move everything inside in {{STEERED}}.</p>
+<p>What stays hidden are copies: two parts that always say the same, or that only ever show up as a sum. With weights of 1 and −1 there are a few more of those, because routes can cancel exactly.</p>
+<p>The general rule is good news if there are few sensors. A single one is enough to tell any number of hidden things apart, as long as <b>no two of them move in the same way</b>. That’s why one error was enough for the level and the swing.</p>
+</section>
+
+<section>
+<h2>What this suggests</h2>
+<ul>
+<li><b>Build the exact parts in, and learn the rest.</b> A copy that leaks loses the push. If a keeper loses 1% in each step, about {{LEAKS}} of a steady push gets through. A comparison has to be exact too: a guess and a reading have to count the same. Everything else can be learned roughly.</li>
+<li><b>Predict in a bank of parts that all hear one error.</b> Each part should have a motion of its own. Two parts with the same motion can’t tell who’s responsible.</li>
+<li><b>How much to learn from a surprise is a Kalman gain.</b> The best dial depends on how fast the world changes and how noisy the readings are.</li>
+<li><b>Every monomer on the way costs a step.</b> Corrections that come late have to be smaller, so short loops hold better.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Should a turner have a dial for its speed? Real rhythms don’t have exactly 4 steps. A turner that turns by any angle, but never grows or shrinks, would cover all of them.</li>
+<li>Who sets the gain when the noise changes? That would take a switch or a graded gate.</li>
+<li>Does it work with many sensors and many parts, each correcting only its own error?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. All {{WIRINGS}} wirings of up to three monomers that hear A but not B. Weights are free, keepers and turners are exact inside, and a switch is on or off. “Can hold” means that there are weights with which every eigenvalue is below 0.99, so that what’s left falls to a tenth within 230 steps. Code and tables are in the repository, on the branch <code>control</code>.</p>
+<p>The papers linked on this page were read as summaries or abstracts, not in full.</p></footer>
+<span id="probe"></span>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>

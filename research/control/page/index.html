@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A model inside</title>
+<meta name="claude:search" content="Interactive page on control theory for small neural-network graphs: polymers of up to three monomers as controllers with one sensor and one actuator, the internal model principle, integral and resonant control, predictive coding as control of its own error, taking a signal apart with one shared error, two-monomer Kalman filters, and what one sensor can see.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+canvas{display:block;width:100%}
+#probe{display:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:2px 0 8px;padding:0;list-style:none}
+.key li{margin:0;display:flex;align-items:center;gap:6px}
+.key i{width:18px;height:4px;border-radius:2px}
+.key .dot{width:5px;height:5px;border-radius:50%}
+.says{min-height:3.1em}
+.button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.small svg{display:block;width:100%;max-width:210px;height:auto}
+.small text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.small td{width:34%}
+@media(max-width:560px){.small text{font-size:17px}}
+.equations{display:flex;flex-wrap:wrap;gap:6px 48px;margin:6px 0 14px}
+.equations .katex-display{margin:4px 0}
+.bright button{background:var(--pane)}
+label.slider{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.wide-left{align-items:start}
+@media(min-width:760px){.wide-left{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.pane .under{margin-top:8px}
+.worlds{min-width:600px}
+.worlds th small{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.worlds td,.worlds th{width:25%}
+th small{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.35}
+
+</style>
+</head>
+<body>
+<header>
+<h1>A model inside</h1>
+<p>A polymer reads one number: how far a small world is off. And it can do one thing: push. When can it hold the world still, whatever pushes from outside?</p>
+</header>
+<main>
+<section>
+<h2>In short</h2>
+<ul class="short">
+<li><b>To cancel a push completely, a polymer needs a copy of it inside.</b> For a steady push, that’s a keeper. For a swing of 4 steps, it’s a turner. Among 4,442 wirings, we found no exception.</li>
+<li><b>With that copy, the weights can be sloppy.</b> Without it, they have to be exact.</li>
+<li><b>Predictive coding is the simplest case.</b> The error is the world, and the prediction is the push. Monomers that share one error take a signal apart, each its own part.</li>
+<li><b>It takes very little.</b> Two monomers make the most common controller of all, and two make a perfect Kalman filter. With three, one single wiring holds all five worlds that we tried.</li>
+</ul>
+</section>
+
+<section>
+<h2>Hold it still</h2>
+<p>The world gets a kick at the start. Later, something begins to push from outside. Choose a world, a polymer and a push.</p>
+<div class="pickers"><label for="world">World<select id="world"></select></label><label for="controller">Polymer<select id="controller"></select></label></div>
+<fieldset class="segments bright"><legend>Push from outside</legend><button type="button" data-push="nothing">None</button><button type="button" data-push="steady">Steady</button><button type="button" data-push="growing">Growing</button><button type="button" data-push="4 steps">Swing, 4 steps</button><button type="button" data-push="both">Steady and swing</button><button type="button" data-push="6 steps">Swing, 6 steps</button></fieldset>
+<div class="pair wide-left">
+<div class="pane">
+<h3>How far the world is off</h3>
+<div id="off" class="chart"></div>
+<h3>The pushes</h3>
+<ul class="key"><li><i style="background:var(--pick)"></i>from outside</li><li><i style="background:var(--pos)"></i>what the polymer sets against it</li></ul>
+<div id="pushes" class="chart"></div>
+<p id="holdsays" class="says" aria-live="polite"></p>
+<button type="button" class="button" id="cut" aria-pressed="false">Cut it off at step 165</button>
+<p class="note under">Cut off, the polymer hears that everything is fine, whatever happens.</p>
+</div>
+<div class="pane">
+<div class="drawing" id="holddrawing"></div>
+<ul class="legend"></ul>
+<p class="note" id="worldsays"></p>
+</div>
+</div>
+<p>Try a relay against a steady push: something is always left. It only pushes back <i>because</i> the world is off, so if the world was right, it would stop pushing. A keeper adds up every error it ever heard, until there’s none left. Then cut it off, and it goes on. It has learned the push.</p>
+</section>
+
+<section>
+<h2>What has to be inside</h2>
+<p>Which wirings can cancel a push completely, so that nothing is left, whatever their exact weights are? For the 672 wirings without a switch, algebra tells.</p>
+<div class="scroll"><table class="small"><thead><tr><th>Push from outside</th><th>All that can cancel it have</th><th>The smallest</th></tr></thead><tbody><tr><th>A steady push</th><td>a keeper<small>112 wirings</small></td><td><div data-polymer='{&quot;name&quot;: &quot;keeper(A)&quot;, &quot;kinds&quot;: [&quot;keeper&quot;], &quot;wires&quot;: [[&quot;A&quot;, 0, -1]], &quot;strengths&quot;: [-0.364]}'></div><small><code>keeper(A)</code></small></td></tr><tr><th>A push that grows</th><td>two keepers<small>17 wirings</small></td><td><div data-polymer='{&quot;name&quot;: &quot;keeper(mixer(A, keeper(A)))&quot;, &quot;kinds&quot;: [&quot;keeper&quot;, &quot;keeper&quot;, &quot;mixer&quot;], &quot;wires&quot;: [[[2, 0], 0, -1], [&quot;A&quot;, 1, -1], [&quot;A&quot;, 2, 1], [[1, 0], 2, -1]], &quot;strengths&quot;: [-0.1165, -0.03429, 2.31, -0.3687]}'></div><small><code>keeper(mixer(A, keeper(A)))</code></small></td></tr><tr><th>A swing of 4 steps</th><td>a turner<small>157 wirings</small></td><td><div data-polymer='{&quot;name&quot;: &quot;turner(A)&quot;, &quot;kinds&quot;: [&quot;turner&quot;], &quot;wires&quot;: [[&quot;A&quot;, 0, 1]], &quot;strengths&quot;: [1.0]}'></div><small><code>turner(A)</code></small></td></tr><tr><th>A steady push and a swing of 4 steps</th><td>a keeper and a turner<small>50 wirings</small></td><td><div data-polymer='{&quot;name&quot;: &quot;keeper(1st of turner(A))&quot;, &quot;kinds&quot;: [&quot;keeper&quot;, &quot;turner&quot;], &quot;wires&quot;: [[[1, 0], 0, -1], [&quot;A&quot;, 1, 1]], &quot;strengths&quot;: [-1.892, 0.2826]}'></div><small><code>keeper(1st of turner(A))</code></small></td></tr><tr><th>A swing of 2, 3 or 6 steps</th><td>no monomer can do it<small>no wirings</small></td><td></td></tr></tbody></table></div>
+<p>It’s the same list of wirings in all five worlds that we tried. <b>What has to be inside depends on the push alone.</b> The world only decides whether it can be kept from running away. With switches, there’s no such shortcut, but every wiring that turned up in a search has the same copies inside.</p>
+<p>This is the internal model principle, which <a href="https://doi.org/10.1016/0005-1098%2876%2990006-6">Francis and Wonham</a> proved in 1976. The reason is short. If the world is perfectly still, the polymer hears nothing but zeros. So it has to produce the push that’s needed all by itself.</p>
+<p>It also shows what’s missing. No monomer swings with 2, 3 or 6 steps, so no wiring cancels such a push for good. Some come close, if their weights are tuned exactly.</p>
+<p>Living cells follow the same rule. Bacteria get used to any steady smell, however strong, and <a href="https://doi.org/10.1073/pnas.97.9.4649">Yi and others</a> argue that this needs a keeper in some form.</p>
+</section>
+
+<section>
+<h2>Predictive coding is control</h2>
+<p>Take the world that obeys. What it shows is the push from outside plus the push from the polymer. Now give the parts other names:</p>
+<div class="equations"><div data-tex="\underbrace{e(t+1)}_{\text{what's left: the error}}\;=\;\underbrace{d(t)}_{\text{what comes in}}\;-\;\overbrace{k(t)}^{\text{the prediction}}"></div>
+<div data-tex="\underbrace{k(t+1)}_{\text{next prediction}}\;=\;\underbrace{k(t)}_{\text{keeper: as before}}\;+\;\overbrace{g}^{\text{the dial}}\,\underbrace{e(t)}_{\text{plus a bit of the error}}"></div></div>
+<p>So whoever predicts by listening to its own errors is a controller, and its job is to hold the error at 0. This works for every dial between 0 and 1. With <i>g</i> = 1 it swings forever, because each correction comes one step late. And it can only predict away what it could also produce by itself.</p>
+<p>The loop can close inside the polymer as well. <code>mixer(A, keeper(↩mixer))</code> compares by itself, and says only what’s new. Without switches, 19 wirings can go silent like this for any steady signal, each with a keeper in the loop. For any swing of 4 steps it’s 19, each with a turner in it.</p>
+</section>
+
+<section>
+<h2>One error takes a signal apart</h2>
+<p>A level and a swing come in as one signal. A keeper and a turner predict it together, and both hear the same error. At one point only the level changes, and later only the swing.</p>
+<div class="pair wide-left">
+<div class="pane">
+<h3>What comes in</h3>
+<div id="comes" class="chart"></div>
+<ul class="key"><li><i style="background:var(--pick)"></i>the real part</li><li><i style="background:var(--pos)"></i>what the monomer holds</li></ul>
+<h3>The level, and the keeper</h3>
+<div id="level" class="chart"></div>
+<h3>The swing, and the turner</h3>
+<div id="swing" class="chart"></div>
+<h3>What’s left: the error</h3>
+<div id="left" class="chart"></div>
+</div>
+<div class="pane">
+<div class="drawing" id="partsdrawing"></div>
+<p>Whatever is new disturbs both for a few steps. Then each of them is back to its own part, and holds it completely.</p>
+<p>Nobody told them which part is whose. It follows from what they can do by themselves: a keeper can’t swing, and a turner can’t stand still. So there’s only one way to leave no error.</p>
+</div>
+</div>
+<p>That makes it a way to find the motions in a signal: one monomer for each motion, and one error for all of them. It takes no more than knowing how each part moves. How large it is and where it starts are found by listening to the error.</p>
+</section>
+
+<section>
+<h2>Four other worlds</h2>
+<p>The other worlds are harder to hold. For each, the number of wirings without a switch that can do it, and the simplest one.</p>
+<div class="scroll"><table class="worlds"><thead><tr><th>World</th><th>No push from outside</th><th>Steady push</th><th>Swing of 4 steps</th></tr></thead><tbody><tr><th>Adds up<small>Every push moves it, and it stays there, like a boat on a calm lake.</small></th><td>237<small><code>relay(A)</code></small></td><td>29<small><code>mixer(A, keeper(A))</code></small></td><td>67<small><code>mixer(1st of turner(A), 2nd of the same turner)</code></small></td></tr><tr><th>Swings<small>It swings by itself, four steps for each round.</small></th><td>161<small><code>relay(A)</code></small></td><td>45<small><code>mixer(A, keeper(A))</code></small></td><td>13<small><code>mixer(A, 2nd of turner(A))</code></small></td></tr><tr><th>Has a mass<small>A push changes its speed, and it keeps moving.</small></th><td>65<small><code>mixer(A, mixer(A, ↩1st mixer))</code></small></td><td>1<small><code>mixer(A, mixer(A, keeper(A)))</code></small></td><td>15<small><code>mixer(A, 2nd of turner(A))</code></small></td></tr><tr><th>Runs away<small>Whatever it is off by grows by half in every step.</small></th><td>183<small><code>relay(A)</code></small></td><td>14<small><code>mixer(A, keeper(A))</code></small></td><td>42<small><code>mixer(1st of turner(A), 2nd of the same turner)</code></small></td></tr></tbody></table></div>
+<p><code>mixer(A, keeper(A))</code> answers to what’s off now, and to the sum of all that was off before. It holds four of the five worlds against any steady push, each with weights of its own.</p>
+<p>The one with a mass takes one more mixer: <code>mixer(A, mixer(A, keeper(A)))</code>. What goes through the second mixer arrives one step later. So the polymer hears what’s off now and what was off a step ago, and that tells where things are heading. Without switches, it’s the only one of 672 wirings that holds all five worlds against a steady push.</p>
+<p>Engineers know the two as PI and PID controllers. More than 90% of all control loops are of this kind, and most of those are the smaller one (<a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">Åström and Hägglund</a>). They can also be read as active inference with a linear model of the world (<a href="https://doi.org/10.3390/e21030257">Baltieri and Buckley</a>).</p>
+</section>
+
+<section>
+<h2>Guess what’s hidden</h2>
+<p>Turned around, the same circuit is an observer. Something hidden moves, and the polymer only gets noisy readings of it. It guesses what comes next, and corrects its guess with every reading. The dial says how much it takes in each time.</p>
+<div class="pickers" style="--columns:1"><label for="hidden">What’s hidden<select id="hidden"></select></label></div>
+<div class="pair wide-left">
+<div class="pane">
+<ul class="key"><li><i style="background:var(--pick)"></i>hidden</li><li><i class="dot" style="background:var(--mute)"></i>noisy readings</li><li><i style="background:var(--pos)"></i>the polymer’s guess, before it hears the next one</li></ul>
+<div id="guesses" class="chart"></div>
+<label class="slider" for="gain">The dial: <span id="gainsays"></span></label>
+<input type="range" id="gain" min="-1.8" max="-0.2" step="0.01" value="-0.6">
+</div>
+<div class="pane">
+<div class="drawing" id="guessdrawing"></div>
+<p class="note" id="hiddensays"></p>
+<h3>How wrong it is, for every dial</h3>
+<div id="errors" class="chart"></div>
+<p id="errorsays" class="says" aria-live="polite"></p>
+</div>
+</div>
+<p>The golden line at the bottom is the <a href="https://doi.org/10.1115/1.3662552">Kalman filter</a>, the best that anyone can do here. With the best dial, both polymers reach it.</p>
+<p>For the wandering value, the filter is a single mixer that hears itself: a share of the reading, and the rest of what it said before. None of our monomers does that. But unfolded into two mixers that hear each other, it’s the same filter. A keeper that hears its own error can do it too, but its corrections take a step longer, and that costs 27%.</p>
+<div class="scroll"><table><thead><tr><th>What’s hidden</th><th>Best with two monomers</th><th>Best with three</th></tr></thead><tbody><tr><th>Wanders<small>Every step adds something random.</small></th><td>× 1.00<small><code>mixer(A, mixer(A, ↩1st mixer))</code></small></td><td>× 1.00<small><code>mixer(A, mixer(A, mixer(A, ↩2nd mixer)))</code></small></td></tr><tr><th>Drifts<small>Its speed wanders.</small></th><td>× 3.30<small><code>mixer(A, keeper(↩mixer))</code></small></td><td>× 2.55<small><code>mixer(A, mixer(A, keeper(↩1st mixer)))</code></small></td></tr><tr><th>Swings<small>It swings with 4 steps for each round, and gets shaken.</small></th><td>× 1.00<small><code>turner(mixer(A, 1st of ↩turner))</code></small></td><td>× 1.00<small><code>mixer(keeper(↩mixer), mixer(A, ↩1st mixer))</code></small></td></tr><tr><th>Swings slowly<small>The same with 8 steps for each round.</small></th><td>× 1.10<small><code>mixer(A, keeper(↩mixer))</code></small></td><td>× 1.03<small><code>mixer(A, mixer(↩1st mixer, keeper(↩1st mixer)))</code></small></td></tr><tr><th>Fades<small>It wanders, but a tenth is lost in every step.</small></th><td>× 1.00<small><code>mixer(A, mixer(A, ↩1st mixer))</code></small></td><td>× 1.00<small><code>mixer(A, mixer(A, mixer(A, ↩2nd mixer)))</code></small></td></tr></tbody></table></div>
+<p>The numbers say how large the squared error is, compared with the smallest possible one.</p>
+<p>That perception might work like this is an old idea. <a href="https://doi.org/10.1016/S0042-6989%2898%2900279-X">Rao</a> described vision as a Kalman filter that learns, in the same year as predictive coding.</p>
+</section>
+
+<section>
+<h2>What one sensor can see</h2>
+<p>Can everything inside a polymer be worked out from its readout alone, if one watches for a while? In 87% of all polymers without a switch, yes. And A and B can move everything inside in 83%.</p>
+<p>What stays hidden are copies: two parts that always say the same, or that only ever show up as a sum. With weights of 1 and −1 there are a few more of those, because routes can cancel exactly.</p>
+<p>The general rule is good news if there are few sensors. A single one is enough to tell any number of hidden things apart, as long as <b>no two of them move in the same way</b>. That’s why one error was enough for the level and the swing.</p>
+</section>
+
+<section>
+<h2>What this suggests</h2>
+<ul>
+<li><b>Build the exact parts in, and learn the rest.</b> A copy that leaks loses the push. If a keeper loses 1% in each step, about 3% of a steady push gets through. A comparison has to be exact too: a guess and a reading have to count the same. Everything else can be learned roughly.</li>
+<li><b>Predict in a bank of parts that all hear one error.</b> Each part should have a motion of its own. Two parts with the same motion can’t tell who’s responsible.</li>
+<li><b>How much to learn from a surprise is a Kalman gain.</b> The best dial depends on how fast the world changes and how noisy the readings are.</li>
+<li><b>Every monomer on the way costs a step.</b> Corrections that come late have to be smaller, so short loops hold better.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Should a turner have a dial for its speed? Real rhythms don’t have exactly 4 steps. A turner that turns by any angle, but never grows or shrinks, would cover all of them.</li>
+<li>Who sets the gain when the noise changes? That would take a switch or a graded gate.</li>
+<li>Does it work with many sensors and many parts, each correcting only its own error?</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. All 4,442 wirings of up to three monomers that hear A but not B. Weights are free, keepers and turners are exact inside, and a switch is on or off. “Can hold” means that there are weights with which every eigenvalue is below 0.99, so that what’s left falls to a tenth within 230 steps. Code and tables are in the repository, on the branch <code>control</code>.</p>
+<p>The papers linked on this page were read as summaries or abstracts, not in full.</p></footer>
+<span id="probe"></span>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, `says` writes something in it, and `dials` are
+   the numbers of wires that get a round knob. */
+function drawPolymer(polymer, { labels = false, says = null, dials = [] } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does], wire) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    const knob = dials.includes(wire) ? onCurve(start, middle, end, 0.5) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (knob ? `<circle cx="${knob[0]}" cy="${knob[1]}" r="7" fill="var(--pick)" stroke="var(--pane)" stroke-width="2"/><path d="M${knob}l3.6 -3.6" stroke="var(--pane)" stroke-width="2" stroke-linecap="round"/>` : "")
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, `faint` numbers are drawn as rings, and `dot` is the size of a dot. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98, dot = 4 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="${0.75 * dot}" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? dot : dot / 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Runs a polymer whose wires have any strength. A control closes its switch while it's above one half. */
+const HALFWAY = 0.5;
+const CEILING = 1e12;
+const NEURONS = 6; // after them come A, B and the steady push
+const HELD = { nothing: [0, 0], A: [1, 0], B: [0, 1], "A and B": [1, 1] };
+
+/* The polymer neuron by neuron: `links` are [listener, source, wire, fixed strength], and wire is -1 inside a keeper or turner. */
+function unfolded(polymer) {
+  const firsts = [];
+  let count = 0;
+  for (const kind of polymer.kinds) {
+    firsts.push(count);
+    count += kind === "turner" ? 2 : 1;
+  }
+  const place = (source) => (typeof source === "string" ? NEURONS + ["A", "B", "on"].indexOf(source) : firsts[source[0]] + source[1]);
+  const [links, controls, switches] = [[], [], []];
+  polymer.wires.forEach(([source, listener, does], wire) => (does === "control" ? controls.push([firsts[listener], place(source)]) : links.push([firsts[listener], place(source), wire, 0])));
+  polymer.kinds.forEach((kind, monomer) => {
+    const first = firsts[monomer];
+    if (kind === "keeper") links.push([first, first, -1, 1]);
+    if (kind === "turner") links.push([first, first + 1, -1, -1], [first + 1, first, -1, 1]);
+    if (kind === "switch") switches.push(first);
+  });
+  return { count, links, controls, switches };
+}
+
+/* Goes through a run step by step. `now` holds the values, and `slopes` how they change with the strength of the wire `dial`.
+   `softness` 0: a switch is on or off. Otherwise it closes smoothly around one half. */
+class Run {
+  constructor(polymer, strengths, { dial = -1, softness = 0 } = {}) {
+    Object.assign(this, unfolded(polymer), { strengths, dial, softness });
+    [this.now, this.next, this.slopes, this.nextSlopes, this.open, this.opens] = Array.from({ length: 6 }, () => new Float64Array(NEURONS + 3));
+    this.now[NEURONS + 2] = this.next[NEURONS + 2] = 1;
+  }
+
+  step([a, b]) {
+    const { now, next, slopes, nextSlopes, open, opens, softness } = this;
+    now[NEURONS] = next[NEURONS] = a;
+    now[NEURONS + 1] = next[NEURONS + 1] = b;
+    for (let i = 0; i < this.count; i++) next[i] = nextSlopes[i] = opens[i] = 0;
+    open.fill(1);
+    for (const [listener, source, wire, fixed] of this.links) {
+      const strength = wire < 0 ? fixed : this.strengths[wire];
+      next[listener] += strength * now[source];
+      nextSlopes[listener] += strength * slopes[source] + (wire >= 0 && wire === this.dial ? now[source] : 0);
+    }
+    for (const [listener, source] of this.controls) {
+      const one = softness ? 1 / (1 + Math.exp((now[source] - HALFWAY) / softness)) : now[source] > HALFWAY ? 0 : 1;
+      const steep = softness ? (-one * (1 - one)) / softness : 0;
+      opens[listener] = opens[listener] * one + open[listener] * steep * slopes[source];
+      open[listener] *= one;
+    }
+    for (const place of this.switches) {
+      const heard = Math.max(0, next[place]);
+      nextSlopes[place] = heard ? open[place] * nextSlopes[place] + opens[place] * heard : 0;
+      next[place] = open[place] * heard;
+    }
+    for (let i = 0; i < this.count; i++) next[i] = Math.max(-CEILING, Math.min(CEILING, next[i]));
+    [this.now, this.next, this.slopes, this.nextSlopes] = [next, now, nextSlopes, slopes];
+    return next[0];
+  }
+
+  largest() {
+    let most = 0;
+    for (let i = 0; i < this.count; i++) most = Math.max(most, Math.abs(this.now[i]));
+    return most;
+  }
+}
+
+/* The strengths that a polymer has by its name: 1 or -1. */
+const signs = (polymer) => polymer.wires.map(([, , does]) => (does === "control" ? 0 : does));
+
+/* By how much a tiny difference grows per step, as a logarithm. The slopes follow it, if no dial adds anything to them. */
+function growthOfDifferences(run, setting, steps = 4000) {
+  let total = 0;
+  for (let i = 0; i < run.count; i++) run.slopes[i] = 1 / (i + 2);
+  for (let step = 0; step < steps; step++) {
+    run.step(HELD[setting]);
+    const size = Math.hypot(...run.slopes.subarray(0, run.count));
+    if (size < 1e-200) return -Infinity;
+    total += Math.log(size);
+    for (let i = 0; i < run.count; i++) run.slopes[i] /= size;
+  }
+  return total / steps;
+}
+
+/* What it ends up doing while a setting is held: 1 rests, and 2 or more is the length of a rhythm. 0 is chaos, -1 runs away,
+   -2 swings on without an exact rhythm, and -3 grows slowly, like a count. */
+function endsUp(polymer, strengths, setting, { settle = 4000, watched = 1200, longest = 400 } = {}) {
+  const run = new Run(polymer, strengths);
+  const seen = [];
+  let [most, before] = [1, 0];
+  for (let step = 0; step < settle + watched; step++) {
+    run.step(HELD[setting]);
+    if (run.largest() > 1e9) return -1;
+    if (step === settle / 2) before = run.largest();
+    if (step < settle) continue;
+    seen.push(run.now.slice(0, run.count));
+    most = Math.max(most, run.largest());
+  }
+  if (most > 4 && most > 1.5 * Math.max(1, before) && most > 1.2 * Math.max(...seen.slice(0, 300).flatMap((values) => [...values].map(Math.abs)))) return -3;
+  const start = watched - 2 * longest;
+  const repeats = (length) => {
+    for (let step = start; step + length < watched; step++)
+      for (let i = 0; i < run.count; i++) if (Math.abs(seen[step][i] - seen[step + length][i]) > 1e-7 * most) return false;
+    return true;
+  };
+  for (let length = 1; length <= longest; length++) if (repeats(length)) return length;
+  return growthOfDifferences(run, setting) > 0.002 ? 0 : -2;
+}
+
+const ENDINGS = { 1: "comes to rest", 0: "never repeats, but stays within bounds", "-1": "runs away", "-2": "swings on without an exact rhythm", "-3": "counts on without end" };
+const inWords = (end) => ENDINGS[end] ?? `keeps a rhythm of ${end} steps`;
+
+/* What the readout says over some steps while a setting is held. It ends where the numbers get out of hand. */
+function saysWhile(polymer, strengths, setting, steps = 64) {
+  const run = new Run(polymer, strengths);
+  const said = [];
+  for (let step = 0; step < steps; step++) {
+    const value = run.step(HELD[setting]);
+    if (Math.abs(value) > 1e6) break;
+    said.push(Math.round(value * 1000) / 1000);
+  }
+  return said;
+}
+
+/* What the charts on a canvas share. */
+
+/* A canvas that fills its box, with sharp pixels. Gives its context, width and height. */
+function prepareCanvas(canvas, tall) {
+  const wide = canvas.clientWidth || 600;
+  const sharp = Math.min(2, devicePixelRatio || 1);
+  canvas.width = wide * sharp;
+  canvas.height = tall * sharp;
+  canvas.style.height = `${tall}px`;
+  const pen = canvas.getContext("2d");
+  pen.scale(sharp, sharp);
+  pen.font = "500 12px Inter, system-ui, sans-serif";
+  return [pen, wide, tall];
+}
+
+/* The value of a color from the style sheet, for light or dark. A canvas can't read it by itself. */
+function color(name) {
+  const probe = byId("probe");
+  probe.style.color = `var(${name})`;
+  return getComputedStyle(probe).color;
+}
+
+/* Neighbors for which something is true, as [from, to). Drawn as one area, they leave no seams. */
+function stretches(flags) {
+  const found = [];
+  flags.forEach((flag, place) => {
+    if (flag && flags[place - 1]) found.at(-1)[1] = place + 1;
+    else if (flag) found.push([place, place + 1]);
+  });
+  return found;
+}
+
+/* Remembers what a function gave for the same key, because sliders ask again and again. */
+function remembering(compute) {
+  const known = new Map();
+  return (key, ...rest) => {
+    if (!known.has(key)) known.set(key, compute(...rest));
+    return known.get(key);
+  };
+}
+
+/* A chart of lines over time. Each line is {values, color, width, dots}. `marks` are [step, text], `middle` is the value in the
+   middle of the chart, and `least` the smallest distance from it to the edge. */
+function drawLines(lines, { tall = 130, name = "", marks = [], least = 1, middle = 0 } = {}) {
+  const wide = 340;
+  const floor = tall - (marks.length ? 18 : 4); // the texts have a line of their own
+  const steps = Math.max(...lines.map(({ values }) => values.length));
+  const far = lines.flatMap(({ values }) => values.map((value) => Math.abs(value - middle))).filter(Number.isFinite);
+  const reach = Math.min(12, Math.max(least, ...far));
+  const x = (step) => 6 + (step * (wide - 12)) / (steps - 1);
+  const y = (value) => (floor + 4) / 2 - (Math.max(-1.05, Math.min(1.05, (value - middle) / reach)) * (floor - 12)) / 2;
+  const drawn = lines.map(({ values, color, width = 2, dots = false }) =>
+    dots
+      ? values.map((value, step) => `<circle cx="${x(step).toFixed(1)}" cy="${y(value).toFixed(1)}" r="1.6" fill="${color}"/>`).join("")
+      : `<path d="M${values.map((value, step) => `${x(step).toFixed(1)} ${y(value).toFixed(1)}`).join("L")}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round"/>`);
+  const flags = marks.map(([step, text]) => `<path d="M${x(step)} 4V${tall}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"/><text x="${x(step) + 4}" y="${tall - 3}">${text}</text>`);
+  const zero = Math.abs(middle) < reach ? `<path d="M4 ${y(0)}H${wide - 4}" stroke="var(--soft)" stroke-width="2"/>` : "";
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}">${zero}${flags.join("")}${drawn.join("")}</svg>`;
+}
+
+/* A small world with a polymer that reads it and pushes it. A world is {moves, pushed, shown}, as in worlds.py. */
+const shows = ({ shown }, state) => shown[0] * state[0] + shown[1] * state[1];
+const moveWorld = ({ moves, pushed }, [first, second], push) => [
+  moves[0][0] * first + moves[0][1] * second + pushed[0] * push,
+  moves[1][0] * first + moves[1][1] * second + pushed[1] * push,
+];
+
+/* Pushes from outside. They begin at step 0. */
+const swingOf4 = (t) => 0.6 * [1, 0.5, -1, -0.5][t % 4];
+const OUTSIDE = {
+  nothing: () => 0,
+  steady: () => 0.6,
+  growing: (t) => 0.2 + t * 0.012,
+  "4 steps": swingOf4,
+  both: (t) => 0.4 + 0.7 * swingOf4(t),
+  "6 steps": (t) => 0.6 * Math.cos((2 * Math.PI * t) / 6),
+};
+
+/* What happens over some steps: how far the world is off, the push from outside at each step, and the polymer's push at the
+   same step. The world gets a kick at step 4. From `cut` on, the polymer hears 0, whatever the world does. `inside` has
+   what every neuron of the polymer says. */
+function filmOf(world, polymer, outside, { steps, cut = Infinity } = {}) {
+  const run = new Run(polymer, polymer.strengths);
+  const film = { off: [], outside: [], own: [], inside: [] };
+  let [state, own] = [[0, 0], 0];
+  for (let t = 0; t < steps; t++) {
+    if (t === 4) state = [state[0] + 1, state[1]];
+    const reading = t < cut ? shows(world, state) : 0;
+    const push = outside(t);
+    film.off.push(shows(world, state));
+    film.outside.push(push);
+    film.own.push(own);
+    film.inside.push([...run.now.subarray(0, run.count)]);
+    state = moveWorld(world, state, own + push);
+    own = run.step([reading, 0]);
+  }
+  return film;
+}
+
+/* Choose a world, a polymer and a push from outside, and see whether the world stays where it should. */
+const holding = { world: 0, polymer: 1, push: "steady", cut: false };
+const BEGINS = 45;
+const CUT_AT = 165;
+const STEPS = 235;
+
+function showHold(changed = {}) {
+  Object.assign(holding, changed);
+  if (changed.world !== undefined) {
+    byId("controller").innerHTML = WORLDS[holding.world].polymers.map((one, place) => `<option value="${place}">${one.name}</option>`).join("");
+    holding.polymer = Math.min(1, WORLDS[holding.world].polymers.length - 1);
+  }
+  const world = WORLDS[holding.world];
+  const polymer = world.polymers[holding.polymer];
+  byId("controller").value = holding.polymer;
+  pressOne(document.querySelectorAll("[data-push]"), (button) => button.dataset.push === holding.push);
+  byId("cut").setAttribute("aria-pressed", String(holding.cut));
+  byId("holddrawing").innerHTML = drawPolymer(polymer, { labels: true });
+  byId("worldsays").textContent = world.says;
+  const outside = (t) => (t < BEGINS ? 0 : OUTSIDE[holding.push](t - BEGINS));
+  drawHold(filmOf(world, polymer, outside, { steps: STEPS, cut: holding.cut ? CUT_AT : Infinity }));
+}
+
+function drawHold(film) {
+  const marks = [...(holding.push === "nothing" ? [] : [[BEGINS, "push begins"]]), ...(holding.cut ? [[CUT_AT, "cut off"]] : [])];
+  byId("off").innerHTML = drawLines([{ values: film.off, color: "var(--ink)", width: 2.4 }], { marks, name: "How far the world is off", least: 0.5 });
+  const pushes = [
+    { values: film.outside, color: "var(--pick)", width: 5 },
+    { values: film.own.map((value) => -value), color: "var(--pos)", width: 1.8 },
+  ];
+  byId("pushes").innerHTML = drawLines(pushes, { marks, name: "The push from outside, and what the polymer pushes against it" });
+  byId("holdsays").innerHTML = judgeFilm(film);
+}
+
+/* What the film shows, in words. */
+function judgeFilm({ off, own, outside }) {
+  const most = (values, to) => Math.max(...values.slice(to - 20, to).map(Math.abs));
+  const [before, end] = [most(off, CUT_AT), most(off, STEPS)];
+  const none = (value) => value < 0.02;
+  const left = end > 0.3 && end > 1.25 * before ? "<b>The world gets away.</b>" : "<b>Something is left.</b> The world never gets back to where it should be.";
+  if (holding.push === "nothing") return none(before) ? "After the kick, the world comes back to rest." : left;
+  if (!holding.cut) return none(end) ? "<b>The push is canceled completely.</b> Nothing is left." : left;
+  if (!none(before)) return "It hadn’t canceled the push before it was cut off.";
+  if (!none(most(own.map((push, t) => push + outside[t]), STEPS))) return "<b>Cut off, it loses the push.</b>";
+  return `<b>It goes on without hearing anything.</b> It has a model of the push inside.${none(end) ? "" : " But in this world, even the smallest error grows, so nobody can hold it for long without looking."}`;
+}
+
+function startHold() {
+  byId("world").innerHTML = WORLDS.map((world, place) => `<option value="${place}">A world that ${world.name}</option>`).join("");
+  byId("world").addEventListener("change", (event) => showHold({ world: Number(event.target.value) }));
+  byId("controller").addEventListener("change", (event) => showHold({ polymer: Number(event.target.value) }));
+  for (const button of document.querySelectorAll("[data-push]")) button.addEventListener("click", () => showHold({ push: button.dataset.push }));
+  byId("cut").addEventListener("click", () => showHold({ cut: !holding.cut }));
+  showHold({ world: 0 });
+}
+
+/* A level and a swing come in as one signal. A keeper and a turner hear the same error. What does each of them end up with? */
+const [NEW_LEVEL, NEW_SWING, PART_STEPS] = [44, 84, 124];
+const levelAt = (t) => (t < NEW_LEVEL ? 0.5 : -0.3);
+const swingAt = (t) => (t < NEW_SWING ? 0.35 : 0.8) * [0.7, 0.7, -0.7, -0.7][t % 4];
+
+function startParts() {
+  const { world, polymer, keeper, turner } = PARTS;
+  const film = filmOf(world, polymer, (t) => levelAt(t) + swingAt(t), { steps: PART_STEPS });
+  const steps = film.off.map((_, t) => t);
+  // what a monomer says goes through the mixer, so it arrives one step later
+  const says = ([neuron, strength]) => steps.map((t) => (t ? -strength * film.inside[t - 1][neuron] : 0));
+  const marks = [[NEW_LEVEL, "new level"], [NEW_SWING, "new swing"]];
+  const charts = {
+    comes: [{ values: film.outside, color: "var(--ink)" }],
+    level: [{ values: steps.map(levelAt), color: "var(--pick)", width: 5 }, { values: says(keeper), color: "var(--pos)", width: 1.8 }],
+    swing: [{ values: steps.map(swingAt), color: "var(--pick)", width: 5 }, { values: says(turner), color: "var(--pos)", width: 1.8 }],
+    left: [{ values: film.off, color: "var(--ink)" }],
+  };
+  for (const [id, lines] of Object.entries(charts)) byId(id).innerHTML = drawLines(lines, { tall: 100, marks, name: byId(id).previousElementSibling.textContent });
+  byId("partsdrawing").innerHTML = drawPolymer(polymer, { labels: true });
+}
+
+/* Something hidden, a noisy reading of it, and a polymer that guesses. One dial says how much it takes in of each surprise. */
+const guessing = { hidden: 0, gain: 0.25 };
+const LATE = 60; // the first steps don't count
+const GAINS = Array.from({ length: 60 }, (_, k) => 0.015 * 1.066 ** k);
+
+/* The same random numbers every time, shaped like a bell. */
+function bell(seed) {
+  let at = seed;
+  const uniform = () => ((at = (at * 48271) % 2147483647) / 2147483647);
+  return () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
+}
+
+/* Hidden values and noisy readings, as [value, reading] for each step. */
+const signalsOf = remembering((hidden) => {
+  const [inside, outside] = [bell(11), bell(97)];
+  let state = [0, 0];
+  return Array.from({ length: 12000 }, () => {
+    const value = shows(hidden, state);
+    state = moveWorld(hidden, state, 0).map((one, k) => one + hidden.shaken[k] * inside());
+    return [value, value + outside()];
+  });
+});
+
+const errorOf = (guesses, values) => {
+  const squares = guesses.slice(LATE).map((guess, k) => (guess - values[k + LATE][0]) ** 2);
+  return squares.reduce((sum, one) => sum + one, 0) / squares.length;
+};
+
+/* What the polymer says about each step before it hears it. The dial changes some of its strengths. */
+function guessesOf({ polymer, slopes }, gain, values) {
+  const run = new Run(polymer, polymer.strengths.map((strength, wire) => strength + gain * slopes[wire]));
+  let said = 0;
+  return values.map(([, reading]) => {
+    const guess = said;
+    said = run.step([reading, 0]);
+    return guess;
+  });
+}
+
+/* The same for the Kalman filter, the best that anyone can do. It has a full model of what's hidden. */
+function bestGuessesOf(hidden, values) {
+  let state = [0, 0];
+  return values.map(([, reading]) => {
+    const guess = shows(hidden, state);
+    state = moveWorld(hidden, state, 0).map((one, k) => one + hidden.gain[k] * (reading - guess));
+    return guess;
+  });
+}
+
+const errorsOf = remembering((hidden, values) => ({
+  every: GAINS.map((gain) => errorOf(guessesOf(hidden, gain, values), values)),
+  least: errorOf(bestGuessesOf(hidden, values), values),
+}));
+
+function showGuess(changed = {}) {
+  Object.assign(guessing, changed);
+  const hidden = HIDDEN[guessing.hidden];
+  const values = signalsOf(hidden.name, hidden);
+  const guesses = guessesOf(hidden, guessing.gain, values);
+  const shown = [180, 300];
+  const seen = values.slice(...shown).map(([value]) => value);
+  byId("gainsays").textContent = guessing.gain.toFixed(2);
+  byId("guessdrawing").innerHTML = drawPolymer(hidden.polymer, { labels: true, dials: hidden.dials });
+  byId("hiddensays").textContent = hidden.says;
+  byId("guesses").innerHTML = drawLines([
+    { values: values.slice(...shown).map(([, reading]) => reading), color: "var(--mute)", dots: true },
+    { values: seen, color: "var(--pick)", width: 4 },
+    { values: guesses.slice(...shown), color: "var(--pos)", width: 1.8 },
+  ], { tall: 170, middle: (Math.max(...seen) + Math.min(...seen)) / 2, name: "Hidden value, readings and guess" });
+  drawErrors(errorsOf(hidden.name, hidden, values), errorOf(guesses, values));
+}
+
+/* How wrong it is for every setting of the dial, from the best possible up to ten times that. */
+function drawErrors({ every, least }, here) {
+  const [wide, tall, top, bottom] = [340, 150, 14, 116];
+  const x = (gain) => 14 + (Math.log(gain / GAINS[0]) / Math.log(GAINS.at(-1) / GAINS[0])) * (wide - 28);
+  const y = (error) => bottom - Math.min(1, Math.log10(error / least)) * (bottom - top);
+  const line = every.map((error, k) => `${x(GAINS[k]).toFixed(1)} ${y(error).toFixed(1)}`).join("L");
+  const level = (times, says, color, at) => `<path d="M10 ${y(times * least)}H${wide - 10}" stroke="var(--${color})" stroke-width="2"/><text x="${at === "start" ? 12 : wide - 12}" y="${y(times * least) - 5}" text-anchor="${at}">${says}</text>`;
+  const ticks = [0.02, 0.05, 0.1, 0.2, 0.5].map((gain) => `<text x="${x(gain)}" y="${tall - 6}" text-anchor="middle">${gain}</text>`);
+  byId("errors").innerHTML = `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="Error for every setting of the dial">
+    ${level(3, "three times as wrong", "soft", "end")}${level(1, "the best possible", "pick", "start")}
+    <path d="M${line}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="${x(guessing.gain)}" cy="${y(here)}" r="6" fill="var(--pos)"/>${ticks.join("")}</svg>`;
+  const over = Math.round(100 * (here / least - 1));
+  byId("errorsays").innerHTML = `At ${guessing.gain.toFixed(2)}, its squared error is ${over < 1 ? "<b>as small as it can be</b>" : `<b>${over > 900 ? "far" : `${over}%`} above</b> the best possible`}.`;
+}
+
+function startGuess() {
+  byId("hidden").innerHTML = HIDDEN.map((one, place) => `<option value="${place}">Something that ${one.name}</option>`).join("");
+  byId("hidden").addEventListener("change", (event) => showGuess({ hidden: Number(event.target.value) }));
+  byId("gain").addEventListener("input", (event) => showGuess({ gain: 10 ** Number(event.target.value) }));
+  showGuess();
+}
+
+preparePage();
+startHold();
+startParts();
+startGuess();
+
+}
+</script>
+</body>
+</html>

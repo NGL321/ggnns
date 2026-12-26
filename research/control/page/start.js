@@ -1,0 +1,4 @@
+preparePage();
+startHold();
+startParts();
+startGuess();
