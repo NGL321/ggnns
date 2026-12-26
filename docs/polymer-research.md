@@ -1,6 +1,6 @@
 # Research on simple polymers
 
-Everything that has been tried out with small polymers, in one place. A polymer is a network built from the five monomers: relay, mixer, switch, keeper and turner. Most of this is about all 23,809 of them that have up to three monomers.
+Everything that has been tried out with polymers, in one place. A polymer is a network built from the five monomers: relay, mixer, switch, keeper and turner. Most of this is about all 23,809 of them that have up to three monomers.
 
 These are explorations, so some of it will turn out wrong. What's settled goes into [the book](../book/README.md). To learn all of this step by step, follow [the learning path](learning.md).
 
@@ -29,7 +29,17 @@ A stream of its own, because everything above looks at the graph with weights of
 |---|---|---|---|---|---|
 | W1 | What does each polymer do if its weights are any numbers? | Mostly the same: with 5% off, 88% stay in their family. Each monomer brings at most one number that counts. Amounts held in loops are lost at 1%, choices aren't. ±1 sits on borders between behaviors, and beyond them there's chaos | [write-up](https://github.com/NGL321/ggnns/blob/weights/research/weights/README.md) | [weights](https://claude.ai/artifact/ANUL8kivsmaNKVDnXqa8sA) | branch `weights` |
 
-The summary across all of them is [Polymers: what we know so far](../research/README.md), also as [a document](https://claude.ai/artifact/DvjvAxTiHvJF1vcFov6xVJ).
+## Taking networks apart
+
+The second stream. Everything above asks what small parts can do. This one looks for such parts in large networks. The aim is parts with a name, and the proof is a smaller network that does the same.
+
+| | Question | What came out | Read | Look | State |
+|---|---|---|---|---|---|
+| T1 | Known parts are hidden in large networks. When can they still be found? | Clutter breaks a network before it hides a part. Copies help, from about 8 on. Turned coordinates hide the wires, but not what they do. Shared neurons can hide a part in a network that still works: the search misses 44% of them if 300 neurons play in 4 teams each, and 6% if 3,000 play in 8 | [write-up](https://github.com/NGL321/ggnns/blob/hiding/research/hiding/README.md) | [hide and seek](https://claude.ai/artifact/QJoWJT7rmp72nq5vVzHVN8) | branch `hiding` |
+
+## The summary
+
+What explorations 1 and 2 add up to is in [Polymers: what we know so far](../research/README.md), also as [a document](https://claude.ai/artifact/DvjvAxTiHvJF1vcFov6xVJ). The others join it once they've been discussed.
 
 ## Opening the pages
 
