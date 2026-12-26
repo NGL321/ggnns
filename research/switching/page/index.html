@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switches as a film of matrices</title>
+<meta name="claude:search" content="Interactive page on small neural-network graphs with switches, seen as one matrix per time step: a third-order tensor with time as its third axis. Eigenvalues of single frames against whole periods, the film unfolded into one matrix, loops with a gate, growth that only switching creates, and which spectral theory fits which third axis.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+.film{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;align-items:flex-start}
+.film figure{margin:0;flex:none}
+.film figcaption,.film small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.film .frame{background:var(--bg);border-radius:8px;padding:6px;margin-top:-6px}
+.grid{display:block}
+.grid text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.bothways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.bothways .chart{max-width:220px}
+.bothways .grid{max-width:100%;height:auto}
+.gate{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.gate button{min-height:44px;min-width:58px;border:2px solid var(--switch);border-radius:8px;background:var(--switch);color:var(--bg);cursor:pointer;font-weight:600}
+.gate button[aria-pressed=true]{background:none;color:var(--ink)}
+.third td:first-child{font-weight:600}
+.segments button:disabled{opacity:.4;cursor:default}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Switches as a film of matrices</h1>
+<p>A switch doesn’t bend the math. It changes which matrix is in use. So take one matrix per step and stack them: that’s a third-order tensor, with time as its third axis. This page asks what its eigenvalues can tell.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Watch one</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="segments" role="group" aria-label="What is held"><button type="button" data-held="0">Nothing held</button><button type="button" data-held="1">A held</button><button type="button" data-held="2">B held</button><button type="button" data-held="3">Both held</button></div>
+<div class="pane">
+<p id="filmsays" aria-live="polite"></p>
+<div class="film" id="film"></div>
+<p id="nudgesays" aria-live="polite"></p>
+<div class="segments" id="nudges" role="group" aria-label="What to nudge"></div>
+<p class="note">Rows hear, columns send. A purple bar is a switch that’s held shut: its row is empty. Each matrix turns the nudge on its left into the one on its right.</p>
+</div>
+<div class="pair three">
+<div class="pane"><div class="drawing" id="drawing"></div></div>
+<div class="pane"><h3>All frames multiplied</h3><div id="whole" class="scroll"></div><p class="note">This is what one round of the film does to a nudge.</p></div>
+<div class="pane"><h3>The film laid out flat</h3><div class="bothways"><div id="unfolded"></div><div class="chart" id="plane"></div></div><p class="note">One copy of every neuron per step. Gray: eigenvalues of the single frames. Pink: those of the whole film.</p></div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Most films stop.</b> In 87% of all runs, the switches settle and one matrix is enough. Then everything from the eigenvector page applies.</li>
+<li><b>For the others, multiply.</b> Frames that follow each other multiply. So the eigenvalues that count are those of one whole round.</li>
+<li><b>A film never does more than its best frame.</b> Up to three monomers, nothing grows unless a single frame already grows.</li>
+<li><b>With four monomers, it can.</b> Two harmless matrices in the right rhythm run away.</li>
+<li><b>A control isn’t a weight.</b> Leave it out of the matrix and let it pick the frame. Then single frames are right in 94% of the films instead of 61%.</li>
+</ul>
+</section>
+
+<section>
+<h2>One round of the film</h2>
+<p>Hold the signals still, and write x<sub>t</sub> for the values of all neurons at step t. While a switch is shut, its row is erased:</p>
+<div class="scroll" data-tex="x_{t+1}=\underbrace{D_t}_{\substack{\text{1 for open rows,}\\\text{0 for shut ones}}}\;\;\underbrace{W}_{\text{the wiring}}\;x_t+\underbrace{D_t\,u}_{\substack{\text{what comes in}\\\text{from outside}}}">x(t + 1) = D(t) W x(t) + D(t) u</div>
+<p>If the switches repeat their pattern after K steps, a nudge n goes through all K frames, one after the other:</p>
+<div class="scroll" data-tex="n_{t+K}=\underbrace{(D_{K}W)\cdots(D_2W)(D_1W)}_{\Phi:\ \text{one round of the film}}\,n_t">n(t + K) = (D(K) W) … (D(2) W) (D(1) W) n(t)</div>
+<p>The eigenvalues of Φ say what happens in the long run. All weights are whole numbers, so there are just three cases: the largest one is 0 and every nudge gets erased, it’s 1 and something stays, or it’s above 1 and something grows.</p>
+<table>
+<thead><tr><th scope="col">Films that keep switching</th><th scope="col">Erase</th><th scope="col">Keep</th><th scope="col">Grow</th></tr></thead>
+<tbody>
+<tr><td>7,356 in all</td><td>3,208</td><td>3,655</td><td>493</td></tr>
+<tr><td>Best frame says the same</td><td>2,854</td><td>3,571</td><td>493</td></tr>
+<tr><td>Best frame promises too much</td><td>354</td><td>84</td><td>–</td></tr>
+</tbody></table>
+<p>There are 63,596 runs: 15,899 polymers with a switch, each with nothing, A, B or both held. In 641 of them, I found no pattern that repeats within 60 steps.</p>
+<p><button type="button" class="button" data-show="mixer(on, mixer(↩mixer, −switch(↩mixer, A)))" data-with="0">See a frame that promises too much</button></p>
+<h3>The film as one matrix</h3>
+<p>There’s a second way to see it. Draw one copy of every neuron per step, let the wires lead from each step to the next, and from the last step back to the first. That’s an ordinary graph with an ordinary matrix. Its eigenvalues are the K-th roots of those of Φ, and its eigenvectors are patterns that change from frame to frame. Engineers call this a <a href="https://doi.org/10.1007/978-1-84800-911-0">periodic system</a>.</p>
+<h3>Where’s the rhythm of a clock?</h3>
+<p>A relay and a switch that shut each other off tick every four steps while A is held. Yet all eigenvalues are 0, and every nudge is gone after two steps. The rhythm isn’t in the frames. It’s the length of the film. Count the steady signal as a neuron that keeps its value, and it shows up: four eigenvalues that are the fourth roots of 1. The eigenvector for 1 is the ticking itself.</p>
+<p><button type="button" class="button" data-show="relay(switch(A, ↩relay))" data-with="1">See the clock</button></p>
+</section>
+
+<section>
+<h2>Why the order matters</h2>
+<p>A loop of a few steps holds several values, one behind the other. Put a gate into it that opens and shuts in a rhythm. A value stays only if the gate is open <i>every time</i> it comes by.</p>
+<div class="pair">
+<div class="pane"><div id="loopring" class="chart" style="max-width:230px;margin:auto"></div></div>
+<div class="pane">
+<h3>Steps in the loop</h3>
+<div class="segments" role="group" aria-label="Steps in the loop"><button type="button" data-loop="1">1</button><button type="button" data-loop="2">2</button><button type="button" data-loop="3">3</button><button type="button" data-loop="4">4</button><button type="button" data-loop="5">5</button><button type="button" data-loop="6">6</button></div>
+<h3>The gate, step by step</h3>
+<div class="gate" id="gate"></div>
+<div class="segments"><button type="button" id="shorter">Shorter</button><button type="button" id="longer">Longer</button></div>
+<p id="loopsays" aria-live="polite"></p>
+</div>
+</div>
+<p>Each frame alone has only two answers: open keeps all, shut keeps nothing. How many values stay depends on how the two rhythms meet, and only the product of the frames knows that.</p>
+</section>
+
+<section>
+<h2>A ceiling, and how to break it</h2>
+<p>Could switches make something grow that no single frame does? I tried every order of frames, not just those that a held signal brings about. For 14,388 polymers no frame grows, and no order of frames does either. For 14,143 of them that’s certain, since they only have a limited number of different products. For the other 245 it holds for the first 20,000 products.</p>
+<p>With four monomers it breaks. Here are two mixers that hear themselves, and feed each other through a switch. Whatever you hold, nothing grows. Alternate A and B, and it runs away:</p>
+<div class="pair">
+<div class="pane"><div class="drawing" id="pumpdrawing"></div><p class="note">It starts with a 1 in the ringed mixer.</p></div>
+<div class="pane">
+<div class="segments" role="group" aria-label="Signals"><button type="button" data-pump="nothing">Nothing</button><button type="button" data-pump="A">Hold A</button><button type="button" data-pump="B">Hold B</button><button type="button" data-pump="both">Hold both</button><button type="button" data-pump="turns">A, B, A, B …</button></div>
+<div id="pumptrace" class="chart"></div>
+<p id="pumpsays" aria-live="polite"></p>
+</div>
+</div>
+<p>It works like pushing a swing at the right moment. Among random polymers without a growing frame it’s rare: 2 of 45,489 with four monomers, and 3 of 8,057 with six. The most that switches can do in any order has a name, the <a href="https://doi.org/10.1007/978-3-540-95980-9">joint spectral radius</a>.</p>
+</section>
+
+<section>
+<h2>A third axis can mean four things</h2>
+<p>You asked how spectral theory applies to third-order tensors. It depends on what the third axis stands for, because that decides how the slices act together.</p>
+<div class="pair">
+<div class="pane"><h3>Time</h3><div class="scroll" data-tex="x_{t+1}=\underbrace{W_t}_{\text{slice }t}\,x_t">x(t + 1) = W(t) x(t)</div><p>One slice after the other. They multiply, so take the eigenvalues of the product. That’s this page.</p></div>
+<div class="pane"><h3>Delay</h3><div class="scroll" data-tex="x_t=\sum_k\underbrace{W_k}_{\substack{\text{wires that}\\\text{take }k\text{ steps}}}x_{t-k}">x(t) = sum over k of W(k) x(t − k)</div><p>All slices at once. They add up with powers of λ. A Fourier transform along the axis takes them apart, and that’s what the <a href="https://doi.org/10.1016/j.laa.2010.09.020">T-product</a> does.</p></div>
+<div class="pane"><h3>Who controls</h3><div class="scroll" data-tex="x_i\leftarrow\sum_{j,k}\underbrace{T_{ijk}}_{\substack{\text{wire }j\to i\text{ as}\\\text{far as }k\text{ says so}}}x_j\,x_k">x(i) becomes the sum of T(i, j, k) x(j) x(k)</div><p>Neurons multiply neurons, as in attention or a graded gate. This is where the tensor eigenvalues of <a href="https://arxiv.org/abs/math/0607648">Lim</a> and <a href="https://doi.org/10.1016/j.jsc.2005.05.007">Qi</a> belong: patterns that gate themselves.</p></div>
+<div class="pane"><h3>Which case</h3><div class="scroll" data-tex="x_{t+1}=\underbrace{W_{s_t}}_{\substack{\text{slice of the case }s_t\\\text{that holds now}}}x_t">x(t + 1) = W(case at t) x(t)</div><p>One slice per case, in any order. Ask for the most that an order can do, or let the signals pick the slice. The second is where Koopman comes in.</p></div>
+</div>
+<p>The first and the third are closely related. A film never needs more than one slice for the wiring and one for each switch:</p>
+<div class="scroll" data-tex="\underbrace{W_t}_{\text{frame}}=\underbrace{W}_{\text{all open}}-\sum_k\;\underbrace{c_k(t)}_{\substack{\text{1 while switch }k\\\text{is shut}}}\;\;\underbrace{S_k}_{\substack{\text{the row of}\\\text{switch }k}}">W(t) = W − sum over k of c(k, t) S(k)</div>
+<p>So the tensor over time is a small, fixed tensor (who controls what) times a record (when). All that’s hard about a switch is in the record.</p>
+</section>
+
+<section>
+<h2>Does the film tell the family?</h2>
+<p>Back to the families of the atlas, tested again with switches that are strictly on or off. This is how often a polymer’s family can be guessed from others with the same eigenvalues:</p>
+<div class="bars">
+<div class="plain"><span>Always the largest family</span><i style="--w:23%"></i><b>23%</b></div>
+<div><span>One matrix, all switches open</span><i style="--w:43%"></i><b>43%</b></div>
+<div class="best"><span>Film, frame by frame</span><i style="--w:56%"></i><b>56%</b></div>
+<div class="best"><span>Film, whole rounds</span><i style="--w:56%"></i><b>56%</b></div>
+</div>
+<p>Better, but far from the 94% without a switch. The eigenvalues know what the switches do. They don’t know <i>why</i> a switch closes, and that’s what sets a gate apart from a clock. In 581 polymers, even the film itself depends on which signal came first.</p>
+</section>
+
+<section>
+<h2>Questions for you</h2>
+<ol>
+<li>All that’s hard is in the record of the switches. Should we describe polymers by two things from now on: a wiring that’s linear, and a small machine that writes the record?</li>
+<li>Nothing grows by switching alone up to three monomers. Is that a safety rule for building larger ones?</li>
+<li>The pump needs a rhythm from outside. Could a polymer drive itself like that?</li>
+</ol>
+</section>
+</main>
+<footer><p>This look adds to the eigenvector experiment, so it does use its families. A switch is strictly on or off: a control above zero shuts it, and any other does nothing. All code and tables are in the repository, on the branch <code>switching</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers and books linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Matrices and columns of numbers as small grids: pink adds, blue subtracts, empty is 0. */
+const tint = (value, top) => (value ? `color-mix(in srgb, var(--${value > 0 ? "pos" : "neg"}) ${Math.round(30 + 70 * Math.min(1, Math.abs(value) / top))}%, var(--bg))` : "none");
+const brief = (value) => (Math.abs(value) >= 1e4 ? minus(value.toExponential(0)) : minus(+value.toFixed(Math.abs(value) < 10 && value % 1 ? 1 : 0)));
+
+function drawGrid(rows, { cell = 22, shut = [], numbers = true, name = "" } = {}) {
+  const [tall, wide] = [rows.length, rows[0].length];
+  const top = Math.max(1, ...rows.flat().map(Math.abs));
+  const cells = rows.flatMap((row, i) => row.map((value, j) => `<rect x="${j * cell + 1}" y="${i * cell + 1}" width="${cell - 2}" height="${cell - 2}" rx="3" fill="${tint(value, top)}" stroke="var(--soft)"/>`
+    + (value && numbers ? `<text x="${(j + 0.5) * cell}" y="${(i + 0.5) * cell + 4}" text-anchor="middle">${brief(value)}</text>` : "")));
+  const bars = shut.map((row) => `<path d="M1 ${(row + 0.5) * cell}H${wide * cell - 1}" stroke="var(--switch)" stroke-width="4" stroke-linecap="round"/>`);
+  return `<svg class="grid" width="${wide * cell}" height="${tall * cell}" viewBox="0 0 ${wide * cell} ${tall * cell}" role="img" aria-label="${name}">${cells.join("")}${bars.join("")}</svg>`;
+}
+
+const timesVector = (matrix, vector) => matrix.map((row) => row.reduce((sum, weight, j) => sum + weight * vector[j], 0));
+const timesMatrix = (one, other) => one.map((row) => other[0].map((_, j) => row.reduce((sum, weight, k) => sum + weight * other[k][j], 0)));
+const without = (matrix, shut) => matrix.map((row, i) => (shut >> i) & 1 ? row.map(() => 0) : row);
+const rowsShut = (matrix, shut) => matrix.map((_, i) => i).filter((i) => (shut >> i) & 1);
+
+/* Eigenvalues as dots around the circle of size 1. `sets` is [[values, color, radius], ...]. */
+function drawPlane(sets, name) {
+  const all = sets.flatMap(([values]) => values);
+  const reach = Math.max(1.15, ...all.map(([re, im]) => Math.hypot(re, im) * 1.08));
+  const at = (value) => 80 + (value / reach) * 74;
+  const dots = sets.flatMap(([values, color, size]) => values.map(([re, im]) => `<circle cx="${at(re)}" cy="${at(-im)}" r="${size}" fill="${color}" fill-opacity=".8"/>`));
+  return `<svg viewBox="0 0 160 160" role="img" aria-label="${name}: ${all.map(([re, im]) => `${re} ${im < 0 ? "−" : "+"} ${Math.abs(im)}i`).join(", ")}"><path d="M4 80H156M80 4V156" stroke="var(--soft)" stroke-width="2"/><circle cx="80" cy="80" r="${74 / reach}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/>${dots.join("")}</svg>`;
+}
+
+/* One polymer, one held signal, and the matrix that it uses at each step. */
+const HELD = ["nothing", "A", "B", "A and B"];
+const chosen = { polymer: null, held: 1, nudge: 0 };
+
+const DOES = {
+  erases: ({ gone }) => `Whatever you nudge, it’s gone after at most ${plural(gone, "step")}.`,
+  keeps: () => "Some nudges stay for good. Nothing grows.",
+  grows: ({ growth }) => `Nudges grow by a factor of ${growth} per step.`,
+};
+
+function filmOf() {
+  const { matrix, films } = chosen.polymer;
+  const film = films[chosen.held];
+  return { ...film, frames: film.shut.map((shut) => without(matrix, shut)) };
+}
+
+function firstNudge() {
+  const { returns } = filmOf();
+  return returns ? -1 : 0;
+}
+
+function showFilm() {
+  const { matrix, neurons } = chosen.polymer;
+  const film = filmOf();
+  const size = matrix.length;
+  let vector = chosen.nudge < 0 ? film.returns : matrix.map((_, i) => (i === chosen.nudge ? 1 : 0));
+  const start = vector;
+  const parts = [`<figure><figcaption>nudge</figcaption>${drawGrid(vector.map((value) => [value]), { name: `Nudge: ${vector}` })}</figure>`];
+  film.frames.forEach((frame, step) => {
+    vector = timesVector(frame, vector);
+    parts.push(`<figure class="frame"><figcaption>step ${step + 1}</figcaption>${drawGrid(frame, { shut: rowsShut(matrix, film.shut[step]), name: `Matrix at step ${step + 1}` })}<small>largest ${film.best[step]}</small></figure>`);
+    parts.push(`<figure><figcaption>&nbsp;</figcaption>${drawGrid(vector.map((value) => [value]), { name: `After step ${step + 1}: ${vector}` })}</figure>`);
+  });
+  byId("film").innerHTML = parts.join("");
+  const same = vector.every((value, i) => value === start[i]);
+  const turned = vector.every((value, i) => value === -start[i]);
+  const end = vector.every((value) => !value) ? "This nudge is gone." : same ? "This nudge comes back exactly as it was." : turned ? "This nudge comes back upside down." : "This nudge has turned into another pattern. The film then starts over.";
+  byId("nudgesays").textContent = end;
+  const whole = film.frames.length > 1 ? `The film has ${film.frames.length} frames, then it repeats. ` : "No switch changes any more, so one matrix is enough. ";
+  byId("filmsays").textContent = whole + DOES[film.does](film);
+  byId("whole").innerHTML = drawGrid(film.frames.reduce((so_far, frame) => timesMatrix(frame, so_far)), { name: "All frames multiplied" });
+  byId("plane").innerHTML = drawPlane([[film.values, "var(--mute)", 6], [film.roots, "var(--pos)", 4]], "Eigenvalues");
+  byId("unfolded").innerHTML = drawUnfolded(film.frames);
+  byId("nudges").innerHTML = (film.returns ? `<button type="button" data-nudge="-1">One that lasts</button>` : "") + neurons.map((name, i) => `<button type="button" data-nudge="${i}">${name}</button>`).join("");
+  pressOne(byId("nudges").children, (button) => Number(button.dataset.nudge) === chosen.nudge);
+  pressOne(document.querySelectorAll("[data-held]"), (button) => Number(button.dataset.held) === chosen.held);
+  for (const button of document.querySelectorAll("[data-held]")) button.disabled = !chosen.polymer.films[button.dataset.held];
+}
+
+/* One copy of every neuron for each step. Wires lead from a step to the next one, and from the last to the first. */
+function drawUnfolded(frames) {
+  const [size, steps] = [frames[0].length, frames.length];
+  const all = [...Array(size * steps)].map(() => Array(size * steps).fill(0));
+  frames.forEach((frame, step) => frame.forEach((row, i) => row.forEach((value, j) => (all[((step + 1) % steps) * size + i][step * size + j] += value))));
+  const cell = Math.max(4, Math.min(16, 300 / (size * steps)));
+  const lines = [...Array(steps - 1)].map((_, step) => `<path d="M0 ${(step + 1) * size * cell}H${size * steps * cell}M${(step + 1) * size * cell} 0V${size * steps * cell}" stroke="var(--mute)" stroke-width=".7"/>`);
+  return drawGrid(all, { cell, numbers: false, name: "The whole film as one matrix" }).replace("</svg>", `${lines.join("")}</svg>`);
+}
+
+function pickPolymer(number) {
+  chosen.polymer = POLYMERS[(number + POLYMERS.length) % POLYMERS.length];
+  byId("polymer").value = String(POLYMERS.indexOf(chosen.polymer));
+  byId("drawing").innerHTML = drawPolymer(chosen.polymer, { labels: true });
+  const moves = (film) => film && film.shut.length > 1;
+  const { films } = chosen.polymer;
+  if (!moves(films[chosen.held])) chosen.held = films.indexOf(films.find(moves) ?? films.find(Boolean));
+  chosen.nudge = firstNudge();
+  showFilm();
+}
+
+function goTo(name, held) {
+  chosen.held = held;
+  pickPolymer(POLYMERS.findIndex((one) => one.name === name));
+  byId("explorer").scrollIntoView({ behavior: "smooth" });
+}
+
+function startExplorer() {
+  for (const [title, size] of [["One or two monomers", [1, 2]], ["Three monomers", [3]]]) {
+    const group = document.createElement("optgroup");
+    group.label = title;
+    group.append(...POLYMERS.filter(({ kinds }) => size.includes(kinds.length)).map((one) => new Option(one.name, POLYMERS.indexOf(one))));
+    byId("polymer").append(group);
+  }
+  byId("polymer").addEventListener("change", ({ target }) => pickPolymer(Number(target.value)));
+  byId("before").addEventListener("click", () => pickPolymer(Number(byId("polymer").value) - 1));
+  byId("after").addEventListener("click", () => pickPolymer(Number(byId("polymer").value) + 1));
+  for (const button of document.querySelectorAll("[data-held]")) button.addEventListener("click", () => {
+    chosen.held = Number(button.dataset.held);
+    chosen.nudge = firstNudge();
+    showFilm();
+  });
+  byId("nudges").addEventListener("click", ({ target }) => {
+    if (!target.dataset.nudge) return;
+    chosen.nudge = Number(target.dataset.nudge);
+    showFilm();
+  });
+  for (const button of document.querySelectorAll("[data-show]")) button.addEventListener("click", () => goTo(button.dataset.show, Number(button.dataset.with)));
+  pickPolymer(POLYMERS.findIndex(({ name }) => name === START));
+}
+
+/* A loop with a gate in it. A value stays only if the gate is open every time it comes by. */
+const strobe = { steps: 4, gate: [1, 1, 0, 1] };
+
+const survives = (value) => {
+  for (let time = value, seen = 0; seen < strobe.gate.length; time += strobe.steps, seen++) if (!strobe.gate[time % strobe.gate.length]) return false;
+  return true;
+};
+
+function showLoop() {
+  const { steps, gate } = strobe;
+  const values = [...Array(steps).keys()];
+  const kept = values.filter(survives).length;
+  const at = (turn, far) => [90 + far * Math.sin(turn * 2 * Math.PI), 90 - far * Math.cos(turn * 2 * Math.PI)];
+  const dots = values.map((value) => {
+    const [x, y] = at(value / steps, 58);
+    return `<circle cx="${x}" cy="${y}" r="13" fill="${survives(value) ? "var(--pos)" : "var(--bg)"}" stroke="${survives(value) ? "var(--pos)" : "var(--mute)"}" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:${survives(value) ? "var(--bg)" : "var(--mute)"}">${value + 1}</text>`;
+  });
+  byId("loopring").innerHTML = `<svg viewBox="0 0 180 180" role="img" aria-label="${kept} of ${steps} values stay"><circle cx="90" cy="90" r="58" fill="none" stroke="var(--soft)" stroke-width="5"/><path d="M90 8V44" stroke="var(--switch)" stroke-width="5" stroke-linecap="round"/>${dots.join("")}<text x="90" y="95" text-anchor="middle" style="font-size:15px;fill:var(--ink)">${kept} of ${steps}</text></svg>`;
+  byId("gate").innerHTML = gate.map((open, step) => `<button type="button" data-step="${step}" aria-pressed="${Boolean(open)}">${open ? "open" : "shut"}</button>`).join("");
+  const alike = kept === 0 ? "The film erases everything." : kept === steps ? "The film keeps everything." : `The film keeps ${kept} of ${steps} values.`;
+  byId("loopsays").textContent = `Each frame alone keeps everything or nothing. ${alike}`;
+  pressOne(document.querySelectorAll("[data-loop]"), (button) => Number(button.dataset.loop) === steps);
+}
+
+function startLoop() {
+  for (const button of document.querySelectorAll("[data-loop]")) button.addEventListener("click", () => ((strobe.steps = Number(button.dataset.loop)), showLoop()));
+  byId("gate").addEventListener("click", ({ target }) => {
+    if (!target.dataset.step) return;
+    strobe.gate[target.dataset.step] ^= 1;
+    showLoop();
+  });
+  byId("longer").addEventListener("click", () => (strobe.gate.length < 8 && strobe.gate.push(1), showLoop()));
+  byId("shorter").addEventListener("click", () => (strobe.gate.length > 1 && strobe.gate.pop(), showLoop()));
+  showLoop();
+}
+
+/* Four monomers: two mixers that each hear themselves, and feed each other through a switch. A shuts one, B the other. */
+const PUMP = [[1, 0, 0, 1], [0, -1, -1, 0], [1, 0, 0, 0], [0, 1, 0, 0]];
+const PUMP_STEPS = 24;
+const plans = { nothing: [0], A: [4], B: [8], both: [12], turns: [8, 4] }; // which rows are shut, step by step
+
+function runPump(plan) {
+  let values = [1, 0, 0, 0];
+  const said = [values[0]];
+  for (let step = 0; step < PUMP_STEPS; step++) {
+    values = timesVector(without(PUMP, plan[step % plan.length]), values).map((value, i) => (i > 1 ? Math.max(0, value) : value));
+    said.push(values[0]);
+  }
+  return said;
+}
+
+function showPump(name) {
+  const said = runPump(plans[name]);
+  const top = Math.max(...said.map(Math.abs));
+  byId("pumptrace").innerHTML = drawTrace(said, { name: "First mixer" });
+  byId("pumpsays").textContent = name === "turns" ? `Now it runs away. After ${PUMP_STEPS} steps the first mixer is at ${minus(said.at(-1))}.` : `Nothing grows. The first mixer never gets above ${top}.`;
+  pressOne(document.querySelectorAll("[data-pump]"), (button) => button.dataset.pump === name);
+}
+
+function drawPump() {
+  const disc = (x, y, kind, ring) => `${ring ? `<circle cx="${x}" cy="${y}" r="19.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` : ""}<circle cx="${x}" cy="${y}" r="15" fill="var(--${kind})"/>`;
+  const wire = (path, color, x, y, turn) => `<path d="${path}" fill="none" stroke="var(--${color})" stroke-width="2"/><path d="M5 0L-4 -4.2V4.2z" fill="var(--${color})" transform="translate(${x} ${y}) rotate(${turn})"/>`;
+  const control = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--switch)" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--switch)"/>`;
+  return `<svg viewBox="0 -24 260 198" role="img" aria-label="A ring of two mixers and two switches">
+    ${wire("M186 60Q170 30 150 31", "pos", 151, 31, 183)}${wire("M112 31Q90 32 77 58", "neg", 78, 56, 118)}${wire("M77 92Q90 118 112 119", "pos", 110, 119, 3)}${wire("M150 119Q172 118 187 92", "pos", 186, 94, -62)}
+    ${wire("M212 66C250 50 250 100 214 85", "pos", 216, 86, 205)}${wire("M54 66C14 50 14 100 52 84", "neg", 50, 85, -22)}
+    ${control(131, -8, 131, 12)}${control(131, 158, 131, 138)}
+    ${disc(195, 75, "mixer", true)}${disc(131, 31, "switch")}${disc(68, 75, "mixer")}${disc(131, 119, "switch")}
+    <text x="131" y="-12" text-anchor="middle">A</text><text x="131" y="171" text-anchor="middle">B</text></svg>`;
+}
+
+function startPump() {
+  byId("pumpdrawing").innerHTML = drawPump();
+  for (const button of document.querySelectorAll("[data-pump]")) button.addEventListener("click", () => showPump(button.dataset.pump));
+  showPump("turns");
+}
+
+preparePage();
+startExplorer();
+startLoop();
+startPump();
+
+}
+</script>
+</body>
+</html>

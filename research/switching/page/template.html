@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switches as a film of matrices</title>
+<meta name="claude:search" content="Interactive page on small neural-network graphs with switches, seen as one matrix per time step: a third-order tensor with time as its third axis. Eigenvalues of single frames against whole periods, the film unfolded into one matrix, loops with a gate, growth that only switching creates, and which spectral theory fits which third axis.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Switches as a film of matrices</h1>
+<p>A switch doesn’t bend the math. It changes which matrix is in use. So take one matrix per step and stack them: that’s a third-order tensor, with time as its third axis. This page asks what its eigenvalues can tell.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Watch one</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="segments" role="group" aria-label="What is held"><button type="button" data-held="0">Nothing held</button><button type="button" data-held="1">A held</button><button type="button" data-held="2">B held</button><button type="button" data-held="3">Both held</button></div>
+<div class="pane">
+<p id="filmsays" aria-live="polite"></p>
+<div class="film" id="film"></div>
+<p id="nudgesays" aria-live="polite"></p>
+<div class="segments" id="nudges" role="group" aria-label="What to nudge"></div>
+<p class="note">Rows hear, columns send. A purple bar is a switch that’s held shut: its row is empty. Each matrix turns the nudge on its left into the one on its right.</p>
+</div>
+<div class="pair three">
+<div class="pane"><div class="drawing" id="drawing"></div></div>
+<div class="pane"><h3>All frames multiplied</h3><div id="whole" class="scroll"></div><p class="note">This is what one round of the film does to a nudge.</p></div>
+<div class="pane"><h3>The film laid out flat</h3><div class="bothways"><div id="unfolded"></div><div class="chart" id="plane"></div></div><p class="note">One copy of every neuron per step. Gray: eigenvalues of the single frames. Pink: those of the whole film.</p></div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>Most films stop.</b> In 87% of all runs, the switches settle and one matrix is enough. Then everything from the eigenvector page applies.</li>
+<li><b>For the others, multiply.</b> Frames that follow each other multiply. So the eigenvalues that count are those of one whole round.</li>
+<li><b>A film never does more than its best frame.</b> Up to three monomers, nothing grows unless a single frame already grows.</li>
+<li><b>With four monomers, it can.</b> Two harmless matrices in the right rhythm run away.</li>
+<li><b>A control isn’t a weight.</b> Leave it out of the matrix and let it pick the frame. Then single frames are right in 94% of the films instead of 61%.</li>
+</ul>
+</section>
+
+<section>
+<h2>One round of the film</h2>
+<p>Hold the signals still, and write x<sub>t</sub> for the values of all neurons at step t. While a switch is shut, its row is erased:</p>
+<div class="scroll" data-tex="x_{t+1}=\underbrace{D_t}_{\substack{\text{1 for open rows,}\\\text{0 for shut ones}}}\;\;\underbrace{W}_{\text{the wiring}}\;x_t+\underbrace{D_t\,u}_{\substack{\text{what comes in}\\\text{from outside}}}">x(t + 1) = D(t) W x(t) + D(t) u</div>
+<p>If the switches repeat their pattern after K steps, a nudge n goes through all K frames, one after the other:</p>
+<div class="scroll" data-tex="n_{t+K}=\underbrace{(D_{K}W)\cdots(D_2W)(D_1W)}_{\Phi:\ \text{one round of the film}}\,n_t">n(t + K) = (D(K) W) … (D(2) W) (D(1) W) n(t)</div>
+<p>The eigenvalues of Φ say what happens in the long run. All weights are whole numbers, so there are just three cases: the largest one is 0 and every nudge gets erased, it’s 1 and something stays, or it’s above 1 and something grows.</p>
+<table>
+<thead><tr><th scope="col">Films that keep switching</th><th scope="col">Erase</th><th scope="col">Keep</th><th scope="col">Grow</th></tr></thead>
+<tbody>
+<tr><td>7,356 in all</td><td>3,208</td><td>3,655</td><td>493</td></tr>
+<tr><td>Best frame says the same</td><td>2,854</td><td>3,571</td><td>493</td></tr>
+<tr><td>Best frame promises too much</td><td>354</td><td>84</td><td>–</td></tr>
+</tbody></table>
+<p>There are 63,596 runs: 15,899 polymers with a switch, each with nothing, A, B or both held. In 641 of them, I found no pattern that repeats within 60 steps.</p>
+<p><button type="button" class="button" data-show="mixer(on, mixer(↩mixer, −switch(↩mixer, A)))" data-with="0">See a frame that promises too much</button></p>
+<h3>The film as one matrix</h3>
+<p>There’s a second way to see it. Draw one copy of every neuron per step, let the wires lead from each step to the next, and from the last step back to the first. That’s an ordinary graph with an ordinary matrix. Its eigenvalues are the K-th roots of those of Φ, and its eigenvectors are patterns that change from frame to frame. Engineers call this a <a href="https://doi.org/10.1007/978-1-84800-911-0">periodic system</a>.</p>
+<h3>Where’s the rhythm of a clock?</h3>
+<p>A relay and a switch that shut each other off tick every four steps while A is held. Yet all eigenvalues are 0, and every nudge is gone after two steps. The rhythm isn’t in the frames. It’s the length of the film. Count the steady signal as a neuron that keeps its value, and it shows up: four eigenvalues that are the fourth roots of 1. The eigenvector for 1 is the ticking itself.</p>
+<p><button type="button" class="button" data-show="relay(switch(A, ↩relay))" data-with="1">See the clock</button></p>
+</section>
+
+<section>
+<h2>Why the order matters</h2>
+<p>A loop of a few steps holds several values, one behind the other. Put a gate into it that opens and shuts in a rhythm. A value stays only if the gate is open <i>every time</i> it comes by.</p>
+<div class="pair">
+<div class="pane"><div id="loopring" class="chart" style="max-width:230px;margin:auto"></div></div>
+<div class="pane">
+<h3>Steps in the loop</h3>
+<div class="segments" role="group" aria-label="Steps in the loop"><button type="button" data-loop="1">1</button><button type="button" data-loop="2">2</button><button type="button" data-loop="3">3</button><button type="button" data-loop="4">4</button><button type="button" data-loop="5">5</button><button type="button" data-loop="6">6</button></div>
+<h3>The gate, step by step</h3>
+<div class="gate" id="gate"></div>
+<div class="segments"><button type="button" id="shorter">Shorter</button><button type="button" id="longer">Longer</button></div>
+<p id="loopsays" aria-live="polite"></p>
+</div>
+</div>
+<p>Each frame alone has only two answers: open keeps all, shut keeps nothing. How many values stay depends on how the two rhythms meet, and only the product of the frames knows that.</p>
+</section>
+
+<section>
+<h2>A ceiling, and how to break it</h2>
+<p>Could switches make something grow that no single frame does? I tried every order of frames, not just those that a held signal brings about. For 14,388 polymers no frame grows, and no order of frames does either. For 14,143 of them that’s certain, since they only have a limited number of different products. For the other 245 it holds for the first 20,000 products.</p>
+<p>With four monomers it breaks. Here are two mixers that hear themselves, and feed each other through a switch. Whatever you hold, nothing grows. Alternate A and B, and it runs away:</p>
+<div class="pair">
+<div class="pane"><div class="drawing" id="pumpdrawing"></div><p class="note">It starts with a 1 in the ringed mixer.</p></div>
+<div class="pane">
+<div class="segments" role="group" aria-label="Signals"><button type="button" data-pump="nothing">Nothing</button><button type="button" data-pump="A">Hold A</button><button type="button" data-pump="B">Hold B</button><button type="button" data-pump="both">Hold both</button><button type="button" data-pump="turns">A, B, A, B …</button></div>
+<div id="pumptrace" class="chart"></div>
+<p id="pumpsays" aria-live="polite"></p>
+</div>
+</div>
+<p>It works like pushing a swing at the right moment. Among random polymers without a growing frame it’s rare: 2 of 45,489 with four monomers, and 3 of 8,057 with six. The most that switches can do in any order has a name, the <a href="https://doi.org/10.1007/978-3-540-95980-9">joint spectral radius</a>.</p>
+</section>
+
+<section>
+<h2>A third axis can mean four things</h2>
+<p>You asked how spectral theory applies to third-order tensors. It depends on what the third axis stands for, because that decides how the slices act together.</p>
+<div class="pair">
+<div class="pane"><h3>Time</h3><div class="scroll" data-tex="x_{t+1}=\underbrace{W_t}_{\text{slice }t}\,x_t">x(t + 1) = W(t) x(t)</div><p>One slice after the other. They multiply, so take the eigenvalues of the product. That’s this page.</p></div>
+<div class="pane"><h3>Delay</h3><div class="scroll" data-tex="x_t=\sum_k\underbrace{W_k}_{\substack{\text{wires that}\\\text{take }k\text{ steps}}}x_{t-k}">x(t) = sum over k of W(k) x(t − k)</div><p>All slices at once. They add up with powers of λ. A Fourier transform along the axis takes them apart, and that’s what the <a href="https://doi.org/10.1016/j.laa.2010.09.020">T-product</a> does.</p></div>
+<div class="pane"><h3>Who controls</h3><div class="scroll" data-tex="x_i\leftarrow\sum_{j,k}\underbrace{T_{ijk}}_{\substack{\text{wire }j\to i\text{ as}\\\text{far as }k\text{ says so}}}x_j\,x_k">x(i) becomes the sum of T(i, j, k) x(j) x(k)</div><p>Neurons multiply neurons, as in attention or a graded gate. This is where the tensor eigenvalues of <a href="https://arxiv.org/abs/math/0607648">Lim</a> and <a href="https://doi.org/10.1016/j.jsc.2005.05.007">Qi</a> belong: patterns that gate themselves.</p></div>
+<div class="pane"><h3>Which case</h3><div class="scroll" data-tex="x_{t+1}=\underbrace{W_{s_t}}_{\substack{\text{slice of the case }s_t\\\text{that holds now}}}x_t">x(t + 1) = W(case at t) x(t)</div><p>One slice per case, in any order. Ask for the most that an order can do, or let the signals pick the slice. The second is where Koopman comes in.</p></div>
+</div>
+<p>The first and the third are closely related. A film never needs more than one slice for the wiring and one for each switch:</p>
+<div class="scroll" data-tex="\underbrace{W_t}_{\text{frame}}=\underbrace{W}_{\text{all open}}-\sum_k\;\underbrace{c_k(t)}_{\substack{\text{1 while switch }k\\\text{is shut}}}\;\;\underbrace{S_k}_{\substack{\text{the row of}\\\text{switch }k}}">W(t) = W − sum over k of c(k, t) S(k)</div>
+<p>So the tensor over time is a small, fixed tensor (who controls what) times a record (when). All that’s hard about a switch is in the record.</p>
+</section>
+
+<section>
+<h2>Does the film tell the family?</h2>
+<p>Back to the families of the atlas, tested again with switches that are strictly on or off. This is how often a polymer’s family can be guessed from others with the same eigenvalues:</p>
+<div class="bars">
+<div class="plain"><span>Always the largest family</span><i style="--w:23%"></i><b>23%</b></div>
+<div><span>One matrix, all switches open</span><i style="--w:43%"></i><b>43%</b></div>
+<div class="best"><span>Film, frame by frame</span><i style="--w:56%"></i><b>56%</b></div>
+<div class="best"><span>Film, whole rounds</span><i style="--w:56%"></i><b>56%</b></div>
+</div>
+<p>Better, but far from the 94% without a switch. The eigenvalues know what the switches do. They don’t know <i>why</i> a switch closes, and that’s what sets a gate apart from a clock. In 581 polymers, even the film itself depends on which signal came first.</p>
+</section>
+
+<section>
+<h2>Questions for you</h2>
+<ol>
+<li>All that’s hard is in the record of the switches. Should we describe polymers by two things from now on: a wiring that’s linear, and a small machine that writes the record?</li>
+<li>Nothing grows by switching alone up to three monomers. Is that a safety rule for building larger ones?</li>
+<li>The pump needs a rhythm from outside. Could a polymer drive itself like that?</li>
+</ol>
+</section>
+</main>
+<footer><p>This look adds to the eigenvector experiment, so it does use its families. A switch is strictly on or off: a control above zero shuts it, and any other does nothing. All code and tables are in the repository, on the branch <code>switching</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers and books linked on this page.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
