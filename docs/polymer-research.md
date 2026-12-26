@@ -27,7 +27,7 @@ A stream of its own, because everything above looks at the graph with weights of
 
 | | Question | What came out | Read | Look | State |
 |---|---|---|---|---|---|
-| W1 | What does each polymer do if its weights are any numbers? | | [plan](https://github.com/NGL321/ggnns/blob/weights/research/weights/PLAN.md) | | running, branch `weights` |
+| W1 | What does each polymer do if its weights are any numbers? | Mostly the same: with 5% off, 88% stay in their family. Each monomer brings at most one number that counts. Amounts held in loops are lost at 1%, choices aren't. ±1 sits on borders between behaviors, and beyond them there's chaos | [write-up](https://github.com/NGL321/ggnns/blob/weights/research/weights/README.md) | [weights](https://claude.ai/artifact/ANUL8kivsmaNKVDnXqa8sA) | branch `weights` |
 
 The summary across all of them is [Polymers: what we know so far](../research/README.md), also as [a document](https://claude.ai/artifact/DvjvAxTiHvJF1vcFov6xVJ).
 
