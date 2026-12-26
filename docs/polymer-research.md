@@ -37,7 +37,7 @@ The claude.ai links only open for their owner until they're shared. Every page i
 
 ## Corrections
 
-- **25 December 2026, explorations 1 and 2.** A control was a wire with a weight of −20. If the control goes below zero, that pushes its switch further open. But a switch is meant to be on or off. With strict switches, 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch are not affected. Explorations 4 to 9 use strict switches. The atlas hasn't been redone yet.
+- **25 December 2026, explorations 1 and 2.** A control was a wire with a weight of −20. If the control goes below zero, that pushes its switch further open. But a switch is meant to be on or off. With strict switches, 3,031 of the 15,899 polymers with a switch land in another family, and "Run away" shrinks from 1,792 of them to 311. Polymers without a switch are not affected. Explorations 4 to 10 use strict switches. The atlas hasn't been redone yet.
 
 ## Adding one
 
