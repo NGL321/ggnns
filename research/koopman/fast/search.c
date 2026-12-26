@@ -165,10 +165,11 @@ static int learn(const Polymer *p, Linear *linear, const uint8_t *settings, int 
     return 0;
 }
 
-/* The size of the smallest linear system for words of this length, or minus the size at which the search stopped. */
-static int find(const Polymer *p, int extra, int tests, int length, uint32_t seed, int *by_length, int *unfolded) {
+/* The size of the smallest linear system for words of this length. It stops once `most` measurements aren't enough,
+   and returns minus the size that it reached. */
+static int find(const Polymer *p, int most, int extra, int tests, int length, uint32_t seed, int *by_length, int *unfolded) {
     Linear *linear = malloc(sizeof *linear);
-    int fits = begin(p, linear, extra, &seed, by_length);
+    int fits = begin(p, linear, extra, &seed, by_length) && linear->size < most;
     uint8_t(*words)[LONG] = malloc(sizeof *words * tests);
     for (int i = 0; i < tests; i++) test_word(p, words[i], length, i, &seed);
     int start = 0;
@@ -177,7 +178,7 @@ static int find(const Polymer *p, int extra, int tests, int length, uint32_t see
         if (!(fits = work_out(p, linear))) break;
         for (int tried = 0; tried < tests && miss < 0; tried++, i = (i + 1) % tests) {
             miss = first_miss(p, linear, words[i], length);
-            if (miss >= 0) fits = learn(p, linear, words[i], miss) && linear->size < LARGEST;
+            if (miss >= 0) fits = learn(p, linear, words[i], miss) && linear->size < most;
         }
         if (miss < 0) break;
         start = (i + tests - 1) % tests; /* the same word may show more */
@@ -188,9 +189,9 @@ static int find(const Polymer *p, int extra, int tests, int length, uint32_t see
     return size ? size : fits ? 0 : -1;
 }
 
-/* All polymers at once. The arrays have one entry, or one block, for each. */
+/* All polymers at once. The arrays have one entry, or one block, for each. No `most` can be above LARGEST. */
 void find_all(int count, const int *neurons, const int64_t *weights, const int *gates, const int *watched, int as_weight,
-              int extra, int tests, int length, int seed, int *sizes, int *by_length, int *unfolded) {
+              const int *most, int extra, int tests, int length, int seed, int *sizes, int *by_length, int *unfolded) {
 #pragma omp parallel for schedule(dynamic, 8)
     for (int k = 0; k < count; k++) {
         Polymer p = {.neurons = neurons[k], .watched = watched[k], .as_weight = as_weight};
@@ -198,6 +199,6 @@ void find_all(int count, const int *neurons, const int64_t *weights, const int *
             p.gate[i] = gates[k * NEURONS + i];
             memcpy(p.weights[i], weights + ((size_t)k * NEURONS + i) * (NEURONS + 3), sizeof p.weights[i]);
         }
-        sizes[k] = find(&p, extra, tests, length, 2463534242u + (k + 131071u * seed) * 7919u, by_length + (SYSTEMATIC + 1) * k, unfolded + k);
+        sizes[k] = find(&p, most[k], extra, tests, length, 2463534242u + (k + 131071u * seed) * 7919u, by_length + (SYSTEMATIC + 1) * k, unfolded + k);
     }
 }

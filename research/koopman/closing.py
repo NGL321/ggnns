@@ -10,6 +10,7 @@ QUICK = (60, 100)  # steps of the test words
 CAREFUL = (60, 100, 128)
 SURE = 5  # every table that keeps growing has passed this size long before 60 steps
 NEAR = 2
+MARGIN = 10  # a careful search that gets this far past the quick ones has no end
 
 
 @dataclass
@@ -37,10 +38,10 @@ def closing(polymers, watched=None, as_weight=False):
     close = (grew.min(axis=0) >= 0) & (np.abs(grew[0] - grew[1]) <= NEAR) & (grew.max(axis=0) > SURE)
     left = np.flatnonzero(close)
     if len(left):
-        some = [polymers[place] for place in left]
+        some, most = [polymers[place] for place in left], grew.max(axis=0)[left] + MARGIN
         again = np.array(
             [
-                smallest_linear(some, length, watched[left], as_weight, tests=1500, extra=300, seed=10 + seed).size
+                smallest_linear(some, length, watched[left], as_weight, 1500, 300, 10 + seed, most).size
                 for seed, length in enumerate(CAREFUL)
             ]
         )

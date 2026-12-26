@@ -1,6 +1,6 @@
 """Search a linear version for every polymer with a switch: `python -m research.koopman.write_table`.
 
-Writes tables/polymers.csv. This takes about an hour on two cores.
+Writes tables/polymers.csv. This takes about half an hour on two cores.
 """
 
 import csv
@@ -24,8 +24,6 @@ def rows(polymers, say=print):
     start = time.time()
     found = closing(polymers)
     say(f"linear versions: {time.time() - start:.0f} s")
-    weighted = closing(polymers, as_weight=True)
-    say(f"the same with -20: {time.time() - start:.0f} s")
     speaks = np.flatnonzero(found.size != 0)
     limited = dict(zip(speaks.tolist(), limited_memories([polymers[place] for place in speaks])))
     say(f"gates: {time.time() - start:.0f} s")
@@ -40,7 +38,6 @@ def rows(polymers, say=print):
                 "with short words": " ".join(map(str, found.by_length[place])) if size > 0 else "",
                 "for 60 and 100 steps": " ".join(str(abs(one)) for one in found.grew[:, place]) if size < 0 else "",
                 "gates with limited memory": " ".join("yes" if one else "no" for one in limited.get(place, [])),
-                "numbers needed with -20": _size(int(weighted.size[place])),
                 **eigenvalues(polymer, size),
             }
         )
