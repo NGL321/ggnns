@@ -28,8 +28,8 @@ START = "turner(switch(A, 1st of ↩turner))"
 LONGEST = 13
 OF_THREE = 9  # for every combination of what the best frame promises and what the film does
 ALWAYS = (
-    "mixer(on, mixer(↩mixer, -switch(↩mixer, A)))",
-    "mixer(A, mixer(on, -switch(↩mixer, ↩mixer)))",
+    "mixer(on, mixer(↩1st mixer, -switch(↩1st mixer, A)))",
+    "mixer(A, mixer(on, -switch(↩1st mixer, ↩2nd mixer)))",
     "mixer(A, -2nd of turner(switch(↩mixer, 1st of ↩turner)))",
 )
 

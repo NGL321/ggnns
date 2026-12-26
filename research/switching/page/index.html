@@ -152,7 +152,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
 <tr><td>Best frame promises too much</td><td>354</td><td>84</td><td>–</td></tr>
 </tbody></table>
 <p>There are 63,596 runs: 15,899 polymers with a switch, each with nothing, A, B or both held. In 641 of them, I found no pattern that repeats within 60 steps.</p>
-<p><button type="button" class="button" data-show="mixer(on, mixer(↩mixer, −switch(↩mixer, A)))" data-with="0">See a frame that promises too much</button></p>
+<p><button type="button" class="button" data-show="mixer(on, mixer(↩1st mixer, −switch(↩1st mixer, A)))" data-with="0">See a frame that promises too much</button></p>
 <h3>The film as one matrix</h3>
 <p>There’s a second way to see it. Draw one copy of every neuron per step, let the wires lead from each step to the next, and from the last step back to the first. That’s an ordinary graph with an ordinary matrix. Its eigenvalues are the K-th roots of those of Φ, and its eigenvectors are patterns that change from frame to frame. Engineers call this a <a href="https://doi.org/10.1007/978-1-84800-911-0">periodic system</a>.</p>
 <h3>Where’s the rhythm of a clock?</h3>
@@ -194,7 +194,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
 
 <section>
 <h2>A third axis can mean four things</h2>
-<p>You asked how spectral theory applies to third-order tensors. It depends on what the third axis stands for, because that decides how the slices act together.</p>
+<p>How does spectral theory apply to a third-order tensor? That depends on what the third axis stands for, because it decides how the slices act together.</p>
 <div class="pair">
 <div class="pane"><h3>Time</h3><div class="scroll" data-tex="x_{t+1}=\underbrace{W_t}_{\text{slice }t}\,x_t">x(t + 1) = W(t) x(t)</div><p>One slice after the other. They multiply, so take the eigenvalues of the product. That’s this page.</p></div>
 <div class="pane"><h3>Delay</h3><div class="scroll" data-tex="x_t=\sum_k\underbrace{W_k}_{\substack{\text{wires that}\\\text{take }k\text{ steps}}}x_{t-k}">x(t) = sum over k of W(k) x(t − k)</div><p>All slices at once. They add up with powers of λ. A Fourier transform along the axis takes them apart, and that’s what the <a href="https://doi.org/10.1016/j.laa.2010.09.020">T-product</a> does.</p></div>
@@ -219,7 +219,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
 </section>
 
 <section>
-<h2>Questions for you</h2>
+<h2>Open questions</h2>
 <ol>
 <li>All that’s hard is in the record of the switches. Should we describe polymers by two things from now on: a wiring that’s linear, and a small machine that writes the record?</li>
 <li>Nothing grows by switching alone up to three monomers. Is that a safety rule for building larger ones?</li>

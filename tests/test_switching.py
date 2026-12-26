@@ -50,7 +50,7 @@ def test_the_clock_erases_every_nudge_but_keeps_ticking():
 
 
 def test_a_film_can_keep_less_than_its_best_frame_promises():
-    polymer = named("mixer(on, mixer(↩mixer, -switch(↩mixer, A)))", with_a_switch(all_polymers()))
+    polymer = named("mixer(on, mixer(↩1st mixer, -switch(↩1st mixer, A)))", with_a_switch(all_polymers()))
     found, wires = films([polymer], 0), wires_between_neurons(polymer)
     frames = [frame(wires, shut) for shut in found.shut[0, : found.period[0]]]
     assert [verdict(growth_per_step([one])) for one in frames] == [GROWS, KEEPS]
@@ -85,7 +85,7 @@ def test_four_monomers_can_be_pumped():
 
 
 def test_films_can_depend_on_what_came_first():
-    chooser = [named("switch(A, switch(B, ↩switch))", SMALL)]
+    chooser = [named("switch(A, switch(B, ↩1st switch))", SMALL)]
     first = [np.r_[np.full(20, one), np.full(STEPS - 20, 3)] for one in (1, 2)]
     assert films(chooser, first[0]).shut[0, 0] != films(chooser, first[1]).shut[0, 0]
 
