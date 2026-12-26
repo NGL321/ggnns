@@ -1,0 +1,4 @@
+preparePage();
+startExplorer();
+startShuffle();
+drawGrowth();

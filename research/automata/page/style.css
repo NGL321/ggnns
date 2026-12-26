@@ -1,0 +1,34 @@
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.move{border:2px solid transparent;border-radius:10px;background:var(--bg);padding:8px;cursor:pointer;text-align:center}
+.move[data-active=true]{border-color:var(--pick)}
+.move svg{display:block;width:100%;height:auto;max-height:250px}
+.move text{font-family:Inter,system-ui,sans-serif}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keys button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-weight:600}
+.keys .quiet{background:none;text-decoration:underline;font-weight:500}
+.slow td:first-child{width:6.5em}
+.slow th{font-size:14px;padding:4px 6px}
+.wide td{padding:6px 8px;white-space:nowrap}
+.wide td:first-child{width:auto}
+.game svg{display:block;width:100%;height:auto;max-height:380px}
+.token{transition:transform .2s ease}
+.token text{font:700 16px Inter,system-ui,sans-serif;fill:var(--bg)}
+.order{font-weight:600;font-size:18px;text-align:center;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.word{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:30px}
+.word i{width:9px;height:9px;border-radius:3px;background:var(--mute);opacity:.35}
+.word i[data-on="1"]{background:var(--pick)}
+.word i[data-past="0"]{opacity:.35}
+.word i[data-past="1"]{opacity:1}
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gate{background:var(--pane);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.gate b{display:block;font-size:16px;margin-bottom:4px}
+.gate .lamps{display:flex;gap:5px;margin:6px 0}
+.gate .lamps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--soft);display:block}
+.gate .lamps i[data-on="1"]{background:var(--pos);border-color:var(--pos)}
+.gate code,td code{font-size:12.5px;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.lines{list-style:none;padding:0;margin:0}
+.lines li{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:start;margin-bottom:10px;font-size:15px}
+.lines i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.lines b{display:block}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}

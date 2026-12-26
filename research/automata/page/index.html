@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polymers as machines</title>
+<meta name="claude:search" content="Interactive page on automata theory for small neural-network graphs: the smallest finite-state machine behind each polymer of up to three monomers, its Krohn-Rhodes parts (resets, holds, circles and simple groups up to A8), logic gates and latches in slow motion, and how fast endless machines grow.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.move{border:2px solid transparent;border-radius:10px;background:var(--bg);padding:8px;cursor:pointer;text-align:center}
+.move[data-active=true]{border-color:var(--pick)}
+.move svg{display:block;width:100%;height:auto;max-height:250px}
+.move text{font-family:Inter,system-ui,sans-serif}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keys button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-weight:600}
+.keys .quiet{background:none;text-decoration:underline;font-weight:500}
+.slow td:first-child{width:6.5em}
+.slow th{font-size:14px;padding:4px 6px}
+.wide td{padding:6px 8px;white-space:nowrap}
+.wide td:first-child{width:auto}
+.game svg{display:block;width:100%;height:auto;max-height:380px}
+.token{transition:transform .2s ease}
+.token text{font:700 16px Inter,system-ui,sans-serif;fill:var(--bg)}
+.order{font-weight:600;font-size:18px;text-align:center;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.word{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:30px}
+.word i{width:9px;height:9px;border-radius:3px;background:var(--mute);opacity:.35}
+.word i[data-on="1"]{background:var(--pick)}
+.word i[data-past="0"]{opacity:.35}
+.word i[data-past="1"]{opacity:1}
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gate{background:var(--pane);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.gate b{display:block;font-size:16px;margin-bottom:4px}
+.gate .lamps{display:flex;gap:5px;margin:6px 0}
+.gate .lamps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--soft);display:block}
+.gate .lamps i[data-on="1"]{background:var(--pos);border-color:var(--pos)}
+.gate code,td code{font-size:12.5px;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.lines{list-style:none;padding:0;margin:0}
+.lines li{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:start;margin-bottom:10px;font-size:15px}
+.lines i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.lines b{display:block}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Polymers as machines</h1>
+<p>At every step, a polymer hears nothing, A, B, or both, and says something. So it’s a machine with states. This page makes each one as small as it can be, and takes it apart.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Try it</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<div id="trace" class="chart"></div>
+<div class="keys"><button type="button" id="play">Toss coins</button><button type="button" id="again" class="quiet">Start over</button></div>
+<h3>What it’s made of</h3>
+<p id="parts"></p>
+</div>
+<div class="pane">
+<h3>The same as a machine with <span id="size"></span></h3>
+<p class="note">Tap a setting to send it. The arrows show where it leads from every state. A disc shows what is said there, and the ring is where it is now.</p>
+<div class="moves" id="moves"></div>
+</div>
+<div class="pane">
+<h3>In slow motion</h3>
+<p class="note">Each setting stays until nothing changes any more, apart from a rhythm.</p>
+<div id="slow" class="scroll"></div>
+<p id="slowsays"></p>
+</div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>14,201 of 23,809 polymers are machines with a fixed number of states.</b> But there are only 2,728 different ones, up to renaming. Apart from silence, the most common one is a plain delay.</li>
+<li><b>Without a switch, nothing can be held on command.</b> Such a machine forgets everything after at most 4 steps, or it ticks on its own and no signal can stop it.</li>
+<li><b>The monomers aren’t the primes.</b> Twelve polymers of three monomers hold parts that no stack of simpler machines can replace.</li>
+<li><b>The other 9,608 never run out of states.</b> Most of them count.</li>
+</ul>
+</section>
+
+<section>
+<h2>Prime parts</h2>
+<p>Numbers are products of primes. In 1965, <a href="https://doi.org/10.1090/s0002-9947-1965-0188316-1">Krohn and Rhodes</a> proved something like that for machines: each one is a cascade, where every part listens to those before it, and just two kinds of parts are needed.</p>
+<div class="pair">
+<div class="pane"><h3>Flip-flops</h3><p>One bit that can be set, reset, or left alone. All forgetting and all plain storage is made of these.</p></div>
+<div class="pane"><h3>Simple groups</h3><p>Parts that move states around without ever merging two. The easy ones are circles with a prime number of steps. The hard ones can’t be split into circles at all.</p></div>
+</div>
+<p>Here’s what turns up with at most three monomers:</p>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Smallest polymer with it</th><th scope="col">Polymers</th></tr></thead><tbody>
+<tr><td><b>Flip-flop</b><small>holds one bit</small></td><td><button type="button" class="link" data-show="switch(A, keeper(A))"><code>switch(A, keeper(A))</code></button></td><td>481</td></tr>
+<tr><td><b>Circle of 2</b><small>back in place every 2 rounds</small></td><td><button type="button" class="link" data-show="relay(switch(A, ↩relay))"><code>relay(switch(A, ↩relay))</code></button></td><td>3,236</td></tr>
+<tr><td><b>Circle of 3</b><small>back in place every 3 rounds</small></td><td><button type="button" class="link" data-show="switch(A, relay(relay(↩switch)))"><code>switch(A, relay(relay(↩switch)))</code></button></td><td>895</td></tr>
+<tr><td><b>Circle of 5</b><small>back in place every 5 rounds</small></td><td><button type="button" class="link" data-show="mixer(−A, switch(on, keeper(↩mixer)))"><code>mixer(−A, switch(on, keeper(↩mixer)))</code></button></td><td>186</td></tr>
+<tr><td><b>Circle of 7</b><small>back in place every 7 rounds</small></td><td><button type="button" class="link" data-show="mixer(−A, switch(mixer(−↩1st mixer, ↩switch), ↩mixer))"><code>mixer(−A, switch(mixer(−↩1st mixer, ↩switch), ↩mixer))</code></button></td><td>3</td></tr>
+<tr><td><b>A₅</b><small>every even reordering of 5 states, 60 in all</small></td><td><button type="button" class="link" data-show="mixer(−A, switch(mixer(B, −↩1st mixer), ↩mixer))"><code>mixer(−A, switch(mixer(B, −↩1st mixer), ↩mixer))</code></button></td><td>12</td></tr>
+<tr><td><b>A₆</b><small>every even reordering of 6 states, 360 in all</small></td><td><button type="button" class="link" data-show="mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))"><code>mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))</code></button></td><td>3</td></tr>
+<tr><td><b>A₇</b><small>every even reordering of 7 states, 2,520 in all</small></td><td><button type="button" class="link" data-show="mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))"><code>mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))</code></button></td><td>3</td></tr>
+<tr><td><b>A₈</b><small>every even reordering of 8 states, 20,160 in all</small></td><td><button type="button" class="link" data-show="mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))"><code>mixer(A, −2nd of turner(switch(↩mixer, 2nd of ↩turner)))</code></button></td><td>3</td></tr>
+</tbody></table>
+<p>So the five monomers aren’t the primes of this theory. A relay, a mixer and a switch only pass things on: on their own, each forgets everything after one step. Holding and turning come from <b>loops</b>. A keeper and a turner have their loop built in, but they add up without end, so they aren’t finite machines at all.</p>
+</section>
+
+<section>
+<h2>Any order you like</h2>
+<p>This is the hard kind. Take <code>turner(switch(switch(A, 2nd of ↩turner), 2nd of ↩turner))</code>, a machine with 14 states. Put five copies of it into five different states, and let all of them hear the same signal.</p>
+<div class="pair">
+<div class="pane"><div id="game" class="game"></div><p id="order" class="order" aria-live="polite"></p><div id="word" class="word" aria-hidden="true"></div></div>
+<div class="pane">
+<div class="keys"><button type="button" id="passon">Pass everyone on</button><button type="button" id="swap">Swap two</button><button type="button" id="shuffle">Shuffle</button><button type="button" id="sort">Sort</button></div>
+<p>Each disc is one copy. All of them move at once, because they hear the same thing: A (gold) or nothing (gray).</p>
+<ul>
+<li>15 steps pass everyone on.</li>
+<li>34 steps swap just two, and leave the others.</li>
+<li>With these two, <b>all 120 orders</b> can be made. None takes more than 86 steps.</li>
+</ul>
+<p>Another polymer does it with <b>eight</b> states: all 40,320 orders, with A alone.</p>
+</div>
+</div>
+<p>Why this matters: all orders of five things form a group that can’t be built from circles. <a href="https://doi.org/10.1016/0022-0000%2889%2990037-8">Barrington showed in 1989</a> that a machine with such a part can work out any logical formula, if it’s fed the right word. And a transformer with a fixed number of layers <a href="https://arxiv.org/abs/2210.10749">can’t take a shortcut</a> around it, unless a widely believed conjecture is false. For stacks of circles and flip-flops, it can.</p>
+</section>
+
+<section>
+<h2>In slow motion, it’s logic</h2>
+<p>Delays blur what a machine is for. If every setting stays for a while, 11,396 of the finite machines are logic gates: only what comes in now counts. All 12 kinds of gates for two signals turn up. These are the smallest for each. The four lamps show whether it’s on for nothing, for A, for B, and for both:</p>
+<div class="gates"><div class="gate"><b>never</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="0" title="A"></i><i data-on="0" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="switch(A, on)"><code>switch(A, on)</code></button><br>4,527 polymers</div>
+<div class="gate"><b>always</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="1" title="A"></i><i data-on="1" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="mixer(A, on)"><code>mixer(A, on)</code></button><br>1,679 polymers</div>
+<div class="gate"><b>A</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="1" title="A"></i><i data-on="0" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="relay(A)"><code>relay(A)</code></button><br>2,876 polymers</div>
+<div class="gate"><b>not A</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="0" title="A"></i><i data-on="1" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="mixer(−A, on)"><code>mixer(−A, on)</code></button><br>752 polymers</div>
+<div class="gate"><b>A and B</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="0" title="A"></i><i data-on="0" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="mixer(−A, switch(A, B))"><code>mixer(−A, switch(A, B))</code></button><br>96 polymers</div>
+<div class="gate"><b>A or B</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="1" title="A"></i><i data-on="1" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="mixer(A, B)"><code>mixer(A, B)</code></button><br>358 polymers</div>
+<div class="gate"><b>A without B</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="1" title="A"></i><i data-on="0" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="switch(A, B)"><code>switch(A, B)</code></button><br>378 polymers</div>
+<div class="gate"><b>neither</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="0" title="A"></i><i data-on="0" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="switch(on, mixer(A, B))"><code>switch(on, mixer(A, B))</code></button><br>74 polymers</div>
+<div class="gate"><b>not both</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="1" title="A"></i><i data-on="1" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="mixer(A, mixer(A, −mixer(B, on)))"><code>mixer(A, mixer(A, −mixer(B, on)))</code></button><br>103 polymers</div>
+<div class="gate"><b>just one</b><span class="lamps"><i data-on="0" title="nothing"></i><i data-on="1" title="A"></i><i data-on="1" title="B"></i><i data-on="0" title="A and B"></i></span><button type="button" class="link" data-show="mixer(A, −B)"><code>mixer(A, −B)</code></button><br>211 polymers</div>
+<div class="gate"><b>both or neither</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="0" title="A"></i><i data-on="0" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="mixer(−on, mixer(A, B))"><code>mixer(−on, mixer(A, B))</code></button><br>73 polymers</div>
+<div class="gate"><b>not A, or B</b><span class="lamps"><i data-on="1" title="nothing"></i><i data-on="0" title="A"></i><i data-on="1" title="B"></i><i data-on="1" title="A and B"></i></span><button type="button" class="link" data-show="mixer(−A, mixer(B, on))"><code>mixer(−A, mixer(B, on))</code></button><br>269 polymers</div></div>
+<p>2,219 more tick while some signal is held. And 586 still know something about earlier signals. The smallest ones:</p>
+<ul><li><button type="button" class="link" data-show="switch(A, keeper(B))"><code>switch(A, keeper(B))</code></button></li><li><button type="button" class="link" data-show="keeper(switch(A, ↩keeper))"><code>keeper(switch(A, ↩keeper))</code></button></li><li><button type="button" class="link" data-show="switch(A, switch(B, ↩1st switch))"><code>switch(A, switch(B, ↩1st switch))</code></button></li><li><button type="button" class="link" data-show="mixer(A, −switch(B, ↩mixer))"><code>mixer(A, −switch(B, ↩mixer))</code></button></li><li><button type="button" class="link" data-show="switch(on, keeper(A))"><code>switch(on, keeper(A))</code></button></li></ul>
+</section>
+
+<section>
+<h2>Machines that never run out of states</h2>
+<p>How many different states come up within a number of steps? The faster, the more the polymer keeps.</p>
+<div class="pair">
+<div class="pane"><div id="growth" class="chart"></div><p class="note">States against steps. Both axes are logarithmic, so a power of time is a straight line.</p></div>
+<div class="pane"><ul id="growthkey" class="lines"></ul></div>
+</div>
+<table><thead><tr><th scope="col">States grow</th><th scope="col">Polymers</th></tr></thead><tbody>
+<tr><td>like t</td><td>1,731</td></tr>
+<tr><td>like t<sup>2</sup></td><td>4,279</td></tr>
+<tr><td>like t<sup>3</sup></td><td>1,037</td></tr>
+<tr><td>like t<sup>4</sup> or faster</td><td>345</td></tr>
+<tr><td>by a constant factor per step</td><td>2,129</td></tr>
+<tr><td>too slowly to be sure that there's no end</td><td>87</td></tr>
+</tbody></table>
+<p>The power tells how the counters are stacked. One plain counter gives 1. A turner has two numbers, so it gives 2. A keeper that adds up what another one counts gives 1 + 2 = 3, because the sum itself grows like the square of time.</p>
+</section>
+
+<section>
+<h2>What this says about real networks</h2>
+<ul>
+<li><b>Circles come from pushing back.</b> In 98% of the polymers with circles, a loop has a minus or a control in it, or a turner, which has a minus inside. That fits a theorem: in a cascade of recurrent neurons, loops that only add <a href="https://doi.org/10.1609/aaai.v38i9.28929">can’t count modulo anything</a>. With negative weights, they can.</li>
+<li><b>Holding on command takes a switch.</b> That’s a strong reason for gates in memory cells, and it follows from the wiring alone.</li>
+<li><b>Hard parts are rare, but small.</b> Three monomers are enough.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Two polymers with the same machine do the same, however different they look. Is that the right meaning of “the same family”?</li>
+<li>Should flip-flops and circles have a name of their own among the building blocks, as the smallest useful polymers?</li>
+<li>What makes the twelve hard ones hard? Each has a switch that hears itself twice, through its signal and through its control. But 1,710 polymers have that, so it can’t be all.</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. A switch is strictly on or off here. Of the finite machines, 12,974 are proved by listing all values of all neurons. The other 1,227 are right about 300 test words of 700 steps and 8 of 3,000. All code and tables are in the repository, on the branch <code>automata</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
+function drawPolymer(polymer, { labels = false, says = null } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does]) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, and `faint` numbers are drawn as rings. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? 4 : 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Where one setting sends every state: one arrow leaves each. States sit on a circle and keep their place in all four drawings. */
+const SETTING_NAMES = ["Nothing", "A", "B", "A and B"];
+
+function seats(count, { size = 200, edge = 31 } = {}) {
+  return [...Array(count).keys()].map((state) => {
+    const turn = (2 * Math.PI * state) / count - Math.PI / 2;
+    return [size / 2 + (size / 2 - edge) * Math.cos(turn), size / 2 + (size / 2 - edge) * Math.sin(turn)];
+  });
+}
+
+function arrow(from, to, center, radius) {
+  if (from === to) {
+    const away = [from[0] - center, from[1] - center];
+    const far = Math.hypot(...away) || 1;
+    const [x, y] = away.map((one) => one / far);
+    const at = (out, side) => [from[0] + x * out - y * side, from[1] + y * out + x * side];
+    const [start, end] = [at(radius * 0.8, 6), at(radius + 3, -6)];
+    return { path: `M${start}C${at(radius + 18, 14)} ${at(radius + 18, -14)} ${end}`, end, turn: Math.atan2(-y, -x) };
+  }
+  const middle = [0, 1].map((k) => (from[k] + to[k]) / 2 + (center - (from[k] + to[k]) / 2) * 0.35);
+  const toward = (point, distance) => {
+    const line = [middle[0] - point[0], middle[1] - point[1]];
+    const far = Math.hypot(...line) || 1;
+    return [point[0] + (line[0] / far) * distance, point[1] + (line[1] / far) * distance];
+  };
+  const [start, end] = [toward(from, radius), toward(to, radius + 3)];
+  return { path: `M${start}Q${middle} ${end}`, end, turn: Math.atan2(end[1] - middle[1], end[0] - middle[0]) };
+}
+
+const toneOf = (value) => (value > 0 ? "var(--pos)" : value < 0 ? "var(--neg)" : "var(--mute)");
+
+/* `now` gets a ring, and the arrow that was just used is bold. */
+function drawMoves({ leads, says }, setting, { now = -1, before = -1, size = 200, plain = false } = {}) {
+  const count = leads.length;
+  const radius = plain ? 5 : count > 16 ? 7 : count > 10 ? 9 : 11;
+  const places = seats(count, { size });
+  const arrows = leads.map((next, state) => {
+    const { path, end, turn } = arrow(places[state], places[next[setting]], size / 2, radius);
+    const used = state === before;
+    const tone = used ? "var(--pick)" : "var(--ink)";
+    return `<g opacity="${used ? 1 : 0.42}"><path d="${path}" fill="none" stroke="${tone}" stroke-width="${used ? 3.4 : 1.6}"/><path d="M3 0L-5 -4V4z" fill="${tone}" transform="translate(${end}) rotate(${(turn * 180) / Math.PI})"/></g>`;
+  });
+  const nodes = places.map(([x, y], state) => `${state === now ? `<circle cx="${x}" cy="${y}" r="${radius + 4}" fill="none" stroke="var(--pick)" stroke-width="3"/>` : ""}<circle cx="${x}" cy="${y}" r="${radius}" fill="${plain ? "var(--soft)" : toneOf(says[state])}"/>${count > 16 || plain ? "" : `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg);font-size:${count > 10 ? 10 : 12}px;font-weight:600">${minus(says[state])}</text>`}`);
+  const text = leads.map((next, state) => `${state} to ${next[setting]}`).join(", ");
+  return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${SETTING_NAMES[setting]}: state ${text}">${arrows.join("")}${nodes.join("")}</svg>`;
+}
+
+/* One polymer as a machine: its states, where each setting leads, and what it's made of. */
+const walk = { machine: null, state: 0, before: -1, setting: -1, count: 0, said: [], playing: null };
+const SHOWN = 24;
+
+function hear(setting) {
+  walk.before = walk.state;
+  walk.state = walk.machine.leads[walk.state][setting];
+  walk.setting = setting;
+  walk.count++;
+  walk.said.push(walk.machine.says[walk.state]);
+  if (walk.said.length > SHOWN) walk.said.shift();
+}
+
+function showWalk() {
+  byId("moves").innerHTML = SETTING_NAMES.map((name, setting) => `<button type="button" class="move" data-send="${setting}" data-active="${setting === walk.setting}"><b>${name}</b>${drawMoves(walk.machine, setting, { now: walk.state, before: setting === walk.setting ? walk.before : -1 })}</button>`).join("");
+  byId("trace").innerHTML = drawTrace([...walk.said, ...Array(SHOWN - walk.said.length).fill(0)]);
+}
+
+const listed = (words) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
+
+function partsOf({ forgets, circles, unbreakable }) {
+  if (forgets === 0) return "It never says anything new, so it’s a machine with one state.";
+  if (forgets) return `<b>Resets only.</b> After ${plural(forgets, "step")}, nothing is left of what came before.`;
+  if (unbreakable.length) return `<b>A part that can’t be taken apart.</b> Signals put some of its states in any order: a group with ${Math.max(...unbreakable).toLocaleString("en-US")} elements that isn’t made of circles.`;
+  if (circles.length) return `<b>Circles.</b> Some states take turns, and that never dies out by itself. ${circles.length > 1 ? `Their prime parts are circles of ${listed(circles)}.` : `Its prime part is a circle of ${circles[0]}.`}`;
+  return "<b>Holds.</b> Some states stay apart for as long as nothing wipes them out.";
+}
+
+function slowTable({ leads, says }) {
+  const text = (state) => (says[state].length > 1 ? `${minus(says[state].join(" "))} …` : minus(says[state][0]));
+  if (new Set(leads.map((one) => one.join())).size === 1 || leads.length === 1)
+    return `<table class="slow"><tbody>${SETTING_NAMES.map((name, setting) => `<tr><td>${name}</td><td><b>${text(leads[0][setting])}</b></td></tr>`).join("")}</tbody></table>`;
+  const head = `<tr><th>Situation</th>${SETTING_NAMES.map((name) => `<th>${name}</th>`).join("")}</tr>`;
+  const rows = leads.map((next, state) => `<tr><td>${state + 1}</td>${next.map((after) => `<td><b>${text(after)}</b> <small>${after === state ? "stays" : `→ ${after + 1}`}</small></td>`).join("")}</tr>`);
+  return `<table class="slow wide"><thead>${head}</thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
+function pick(number) {
+  const one = POLYMERS[(number + POLYMERS.length) % POLYMERS.length];
+  byId("polymer").value = String(POLYMERS.indexOf(one));
+  byId("drawing").innerHTML = drawPolymer(one, { labels: true });
+  Object.assign(walk, { machine: one, state: 0, before: -1, setting: -1, count: 0, said: [] });
+  byId("size").textContent = plural(one.leads.length, "state");
+  byId("parts").innerHTML = partsOf(one);
+  byId("slow").innerHTML = slowTable(one.slow);
+  byId("slowsays").textContent = one.slow.knows ? `It still knows what came before: ${one.slow.leads.length} situations.` : one.slow.says.some((said) => said.length > 1) ? "Only the present setting counts, and some settings make it tick." : "Only the present setting counts. It’s a logic gate.";
+  showWalk();
+}
+
+function play() {
+  clearInterval(walk.playing);
+  walk.playing = walk.playing ? null : setInterval(() => (hear(Math.floor(Math.random() * 4)), showWalk()), 600);
+  byId("play").textContent = walk.playing ? "Stop" : "Toss coins";
+}
+
+function startExplorer() {
+  const groups = new Map();
+  for (const one of POLYMERS) groups.set(one.group, [...(groups.get(one.group) ?? []), one]);
+  for (const [name, some] of groups) {
+    const group = document.createElement("optgroup");
+    group.label = name;
+    for (const one of some) group.append(new Option(one.name, POLYMERS.indexOf(one)));
+    byId("polymer").append(group);
+  }
+  byId("polymer").addEventListener("change", ({ target }) => pick(Number(target.value)));
+  byId("before").addEventListener("click", () => pick(Number(byId("polymer").value) - 1));
+  byId("after").addEventListener("click", () => pick(Number(byId("polymer").value) + 1));
+  byId("moves").addEventListener("click", ({ target }) => {
+    const button = target.closest("[data-send]");
+    if (button) (hear(Number(button.dataset.send)), showWalk());
+  });
+  byId("play").addEventListener("click", play);
+  byId("again").addEventListener("click", () => pick(Number(byId("polymer").value)));
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest("[data-show]");
+    if (!button) return;
+    pick(POLYMERS.findIndex(({ name }) => name === button.dataset.show));
+    byId("explorer").scrollIntoView({ behavior: "smooth" });
+  });
+  pick(Math.max(0, POLYMERS.findIndex(({ name }) => name === START)));
+  for (const setting of [1, 1, 1, 1, 1, 1, 1]) hear(setting);
+  showWalk();
+}
+
+/* Five copies of one polymer in five different states. All hear the same signal, and that puts them in any order. */
+const game = { at: [...SHUFFLE.home], line: [], done: [], timer: null };
+const COLORS = ["var(--pos)", "var(--neg)", "var(--keeper)", "var(--turner)", "var(--switch)"];
+const HOME = new Set(SHUFFLE.home);
+
+/* The shortest word that brings the copies from where they are to these states, or null. */
+function wordTo(goal) {
+  const key = (at) => at.join();
+  const [from, end] = [key(game.at), key(goal)];
+  const came = new Map([[from, null]]);
+  let layer = [game.at];
+  while (layer.length && !came.has(end)) {
+    const next = [];
+    for (const at of layer)
+      for (const setting of [0, 1]) {
+        const after = at.map((state) => SHUFFLE.leads[state][setting]);
+        if (new Set(after).size < after.length || came.has(key(after))) continue;
+        came.set(key(after), [key(at), setting]);
+        next.push(after);
+      }
+    layer = next;
+  }
+  if (!came.has(end)) return null;
+  const word = [];
+  for (let at = end; came.get(at); at = came.get(at)[0]) word.unshift(came.get(at)[1]);
+  return word;
+}
+
+function drawGame() {
+  const [size, places] = [340, seats(SHUFFLE.leads.length, { size: 340, edge: 40 })];
+  const rings = places.map(([x, y], state) => `<circle cx="${x}" cy="${y}" r="21" fill="${HOME.has(state) ? "var(--soft)" : "none"}" stroke="var(--soft)" stroke-width="2"/>`);
+  const tokens = COLORS.map((color, copy) => `<g class="token" data-copy="${copy}"><circle r="16" fill="${color}"/><text y="5.5" text-anchor="middle">${copy + 1}</text></g>`);
+  byId("game").innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Fourteen states, and five copies in different ones">${rings.join("")}${tokens.join("")}</svg>`;
+  moveTokens();
+}
+
+function moveTokens() {
+  const places = seats(SHUFFLE.leads.length, { size: 340, edge: 40 });
+  for (const token of byId("game").querySelectorAll(".token")) {
+    const [x, y] = places[game.at[token.dataset.copy]];
+    token.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  const home = SHUFFLE.home.map((state) => game.at.indexOf(state) + 1);
+  byId("order").textContent = home.every(Boolean) ? `Order: ${home.join(" ")}` : "On the way";
+  byId("word").innerHTML = [...game.done.map((setting) => [setting, 1]), ...game.line.map((setting) => [setting, 0])].map(([setting, past]) => `<i data-on="${setting}" data-past="${past}"></i>`).join("");
+}
+
+function tick() {
+  if (!game.line.length) return stopGame();
+  const setting = game.line.shift();
+  game.done.push(setting);
+  game.at = game.at.map((state) => SHUFFLE.leads[state][setting]);
+  moveTokens();
+}
+
+function stopGame() {
+  clearInterval(game.timer);
+  game.timer = null;
+}
+
+function send(word) {
+  stopGame();
+  Object.assign(game, { line: [...word], done: [] });
+  moveTokens();
+  game.timer = setInterval(tick, 260);
+}
+
+/* The order after a change of places: whoever sits in home seat i goes to home seat change[i]. */
+function changed(change) {
+  return game.at.map((state) => SHUFFLE.home[change[SHUFFLE.home.indexOf(state)]]);
+}
+
+function startShuffle() {
+  drawGame();
+  const isHome = () => game.at.every((state) => HOME.has(state));
+  const ready = (action) => () => {
+    if (game.timer) return;
+    if (!isHome()) return send(wordTo(SHUFFLE.home));
+    action();
+  };
+  byId("passon").addEventListener("click", ready(() => send(wordTo(changed(SHUFFLE.circle)))));
+  byId("swap").addEventListener("click", ready(() => send(wordTo(changed(SHUFFLE.swap)))));
+  byId("sort").addEventListener("click", ready(() => send(wordTo(SHUFFLE.home))));
+  byId("shuffle").addEventListener("click", () => {
+    stopGame();
+    game.at = [...SHUFFLE.home].sort(() => Math.random() - 0.5);
+    Object.assign(game, { line: [], done: [] });
+    moveTokens();
+  });
+}
+
+/* How many states come up within so many steps, on two logarithmic axes: a power of time is a straight line. */
+function drawGrowth() {
+  const [wide, tall, left, bottom] = [340, 250, 44, 30];
+  const [lastStep, most] = [60, 60000];
+  const x = (step) => left + (Math.log(step) / Math.log(lastStep)) * (wide - left - 12);
+  const y = (count) => tall - bottom - (Math.log(count) / Math.log(most)) * (tall - bottom - 14);
+  const tones = ["var(--mute)", "var(--keeper)", "var(--turner)", "var(--neg)", "var(--pos)"];
+  const lines = GROWTH.map(({ met }, place) => `<path d="M${met.map((count, step) => (step ? [x(step), y(count)] : null)).filter(Boolean).map((one) => one.map((part) => part.toFixed(1))).join("L")}" fill="none" stroke="${tones[place]}" stroke-width="3" stroke-linejoin="round"/>`);
+  const steps = [1, 3, 10, 30, 60].map((step) => `<text x="${x(step)}" y="${tall - 10}" text-anchor="middle">${step}</text>`);
+  const counts = [1, 10, 100, 1000, 10000].map((count) => `<text x="${left - 8}" y="${y(count) + 4}" text-anchor="end">${count >= 1000 ? `${count / 1000}k` : count}</text><path d="M${left} ${y(count)}H${wide - 8}" stroke="var(--soft)"/>`);
+  byId("growth").innerHTML = `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${GROWTH.map(({ name, met }) => `${name}: ${met.at(-1)} states after ${met.length - 1} steps`).join("; ")}">${counts.join("")}${steps.join("")}${lines.join("")}</svg>`;
+  byId("growthkey").innerHTML = GROWTH.map(({ name, label }, place) => `<li><i style="background:${tones[place]}"></i><span><b>${label}</b> ${name}</span></li>`).join("");
+}
+
+preparePage();
+startExplorer();
+startShuffle();
+drawGrowth();
+
+}
+</script>
+</body>
+</html>

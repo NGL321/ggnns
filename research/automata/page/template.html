@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polymers as machines</title>
+<meta name="claude:search" content="Interactive page on automata theory for small neural-network graphs: the smallest finite-state machine behind each polymer of up to three monomers, its Krohn-Rhodes parts (resets, holds, circles and simple groups up to A8), logic gates and latches in slow motion, and how fast endless machines grow.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1>Polymers as machines</h1>
+<p>At every step, a polymer hears nothing, A, B, or both, and says something. So it’s a machine with states. This page makes each one as small as it can be, and takes it apart.</p>
+</header>
+<main>
+<section id="explorer">
+<h2>Try it</h2>
+<div class="pickers" style="--columns:1"><label for="polymer">Polymer<span class="choose"><button type="button" id="before" aria-label="Previous polymer">‹</button><select id="polymer"></select><button type="button" id="after" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<div class="drawing" id="drawing"></div>
+<div id="trace" class="chart"></div>
+<div class="keys"><button type="button" id="play">Toss coins</button><button type="button" id="again" class="quiet">Start over</button></div>
+<h3>What it’s made of</h3>
+<p id="parts"></p>
+</div>
+<div class="pane">
+<h3>The same as a machine with <span id="size"></span></h3>
+<p class="note">Tap a setting to send it. The arrows show where it leads from every state. A disc shows what is said there, and the ring is where it is now.</p>
+<div class="moves" id="moves"></div>
+</div>
+<div class="pane">
+<h3>In slow motion</h3>
+<p class="note">Each setting stays until nothing changes any more, apart from a rhythm.</p>
+<div id="slow" class="scroll"></div>
+<p id="slowsays"></p>
+</div>
+</div>
+<ul class="legend"></ul>
+</section>
+
+<section>
+<h2>What came out</h2>
+<ul class="short">
+<li><b>{{FINITE}} of {{ALL}} polymers are machines with a fixed number of states.</b> But there are only {{MACHINES}} different ones, up to renaming. Apart from silence, the most common one is a plain delay.</li>
+<li><b>Without a switch, nothing can be held on command.</b> Such a machine forgets everything after at most {{WINDOW}} steps, or it ticks on its own and no signal can stop it.</li>
+<li><b>The monomers aren’t the primes.</b> Twelve polymers of three monomers hold parts that no stack of simpler machines can replace.</li>
+<li><b>The other {{ENDLESS}} never run out of states.</b> Most of them count.</li>
+</ul>
+</section>
+
+<section>
+<h2>Prime parts</h2>
+<p>Numbers are products of primes. In 1965, <a href="https://doi.org/10.1090/s0002-9947-1965-0188316-1">Krohn and Rhodes</a> proved something like that for machines: each one is a cascade, where every part listens to those before it, and just two kinds of parts are needed.</p>
+<div class="pair">
+<div class="pane"><h3>Flip-flops</h3><p>One bit that can be set, reset, or left alone. All forgetting and all plain storage is made of these.</p></div>
+<div class="pane"><h3>Simple groups</h3><p>Parts that move states around without ever merging two. The easy ones are circles with a prime number of steps. The hard ones can’t be split into circles at all.</p></div>
+</div>
+<p>Here’s what turns up with at most three monomers:</p>
+{{PRIMES}}
+<p>So the five monomers aren’t the primes of this theory. A relay, a mixer and a switch only pass things on: on their own, each forgets everything after one step. Holding and turning come from <b>loops</b>. A keeper and a turner have their loop built in, but they add up without end, so they aren’t finite machines at all.</p>
+</section>
+
+<section>
+<h2>Any order you like</h2>
+<p>This is the hard kind. Take <code>turner(switch(switch(A, 2nd of ↩turner), 2nd of ↩turner))</code>, a machine with 14 states. Put five copies of it into five different states, and let all of them hear the same signal.</p>
+<div class="pair">
+<div class="pane"><div id="game" class="game"></div><p id="order" class="order" aria-live="polite"></p><div id="word" class="word" aria-hidden="true"></div></div>
+<div class="pane">
+<div class="keys"><button type="button" id="passon">Pass everyone on</button><button type="button" id="swap">Swap two</button><button type="button" id="shuffle">Shuffle</button><button type="button" id="sort">Sort</button></div>
+<p>Each disc is one copy. All of them move at once, because they hear the same thing: A (gold) or nothing (gray).</p>
+<ul>
+<li>{{CIRCLE}} steps pass everyone on.</li>
+<li>{{SWAP}} steps swap just two, and leave the others.</li>
+<li>With these two, <b>all 120 orders</b> can be made. None takes more than {{FARTHEST}} steps.</li>
+</ul>
+<p>Another polymer does it with <b>eight</b> states: all 40,320 orders, with A alone.</p>
+</div>
+</div>
+<p>Why this matters: all orders of five things form a group that can’t be built from circles. <a href="https://doi.org/10.1016/0022-0000%2889%2990037-8">Barrington showed in 1989</a> that a machine with such a part can work out any logical formula, if it’s fed the right word. And a transformer with a fixed number of layers <a href="https://arxiv.org/abs/2210.10749">can’t take a shortcut</a> around it, unless a widely believed conjecture is false. For stacks of circles and flip-flops, it can.</p>
+</section>
+
+<section>
+<h2>In slow motion, it’s logic</h2>
+<p>Delays blur what a machine is for. If every setting stays for a while, {{GATES}} of the finite machines are logic gates: only what comes in now counts. All {{KINDS}} kinds of gates for two signals turn up. These are the smallest for each. The four lamps show whether it’s on for nothing, for A, for B, and for both:</p>
+<div class="gates">{{GATELIST}}</div>
+<p>{{RHYTHMS}} more tick while some signal is held. And {{KNOWS}} still know something about earlier signals. The smallest ones:</p>
+{{LATCHES}}
+</section>
+
+<section>
+<h2>Machines that never run out of states</h2>
+<p>How many different states come up within a number of steps? The faster, the more the polymer keeps.</p>
+<div class="pair">
+<div class="pane"><div id="growth" class="chart"></div><p class="note">States against steps. Both axes are logarithmic, so a power of time is a straight line.</p></div>
+<div class="pane"><ul id="growthkey" class="lines"></ul></div>
+</div>
+{{GROWTHTABLE}}
+<p>The power tells how the counters are stacked. One plain counter gives 1. A turner has two numbers, so it gives 2. A keeper that adds up what another one counts gives 1 + 2 = 3, because the sum itself grows like the square of time.</p>
+</section>
+
+<section>
+<h2>What this says about real networks</h2>
+<ul>
+<li><b>Circles come from pushing back.</b> In {{INHIBITED}}% of the polymers with circles, a loop has a minus or a control in it, or a turner, which has a minus inside. That fits a theorem: in a cascade of recurrent neurons, loops that only add <a href="https://doi.org/10.1609/aaai.v38i9.28929">can’t count modulo anything</a>. With negative weights, they can.</li>
+<li><b>Holding on command takes a switch.</b> That’s a strong reason for gates in memory cells, and it follows from the wiring alone.</li>
+<li><b>Hard parts are rare, but small.</b> Three monomers are enough.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Two polymers with the same machine do the same, however different they look. Is that the right meaning of “the same family”?</li>
+<li>Should flip-flops and circles have a name of their own among the building blocks, as the smallest useful polymers?</li>
+<li>What makes the twelve hard ones hard? Each has a switch that hears itself twice, through its signal and through its control. But {{DOUBLE}} polymers have that, so it can’t be all.</li>
+</ol>
+</section>
+</main>
+<footer><p>One of several looks at the same polymers. A switch is strictly on or off here. Of the finite machines, {{PROVED}} are proved by listing all values of all neurons. The other {{TESTED}} are right about 300 test words of 700 steps and 8 of 3,000. All code and tables are in the repository, on the branch <code>automata</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<script src="data.js"></script>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
