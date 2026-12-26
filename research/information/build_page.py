@@ -23,7 +23,7 @@ ALWAYS = (
     "mixer(switch(A, ↩mixer), switch(↩mixer, A))",
     "mixer(A, switch(↩mixer, mixer(-B, on)))",
     "keeper(switch(A, relay(↩keeper)))",
-    "switch(keeper(switch(A, ↩switch)), switch(A, ↩switch))",
+    "switch(keeper(switch(A, ↩1st switch)), the same 2nd switch)",
 )
 
 
