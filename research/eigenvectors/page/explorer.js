@@ -171,4 +171,4 @@ element("play").addEventListener("click", play);
 for (const button of document.querySelectorAll("[data-show]")) button.addEventListener("click", () => showByName(button.dataset.show));
 
 fillMenu();
-startWith(POLYMERS.findIndex((one) => one.name === "mixer(A, mixer(B, −↩mixer))"));
+startWith(POLYMERS.findIndex((one) => one.name === "mixer(A, mixer(B, −↩1st mixer))"));
