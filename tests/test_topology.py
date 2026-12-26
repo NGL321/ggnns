@@ -90,7 +90,7 @@ def test_linked_loops_are_found_with_their_delays(polymers):
 
 def test_the_chooser_has_three_resting_states_where_both_signals_are_on(polymers):
     pairs = pairs_of_signals()
-    rest = resting(named("switch(A, switch(B, ↩switch))", polymers), pairs)
+    rest = resting(named("switch(A, switch(B, ↩1st switch))", polymers), pairs)
     a, b = pairs.T
     both = (a > 0) & (b > 0) & (a < 20 * b) & (b < 20 * a)
     assert (rest.number == 1 + 2 * both).all()
