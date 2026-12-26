@@ -14,6 +14,7 @@ What a user would notice, newest first. The reasons are in the commit messages.
 - An experiment with the eigenvectors of all these polymers, for three ways to count degrees, with a page that draws each one. See [Eigenvectors](research/eigenvectors/README.md).
 - A page with what is known about polymers so far, across experiments. See [What we know so far](research/README.md).
 - The book, with its earlier versions in the history.
+- A page that links every exploration of simple polymers, with its write-up, page and state. See [Research on simple polymers](docs/polymer-research.md).
 
 ### Changed
 
