@@ -8,10 +8,9 @@ import numpy as np
 
 from research.compiled import compiled, pointer
 from research.control.worlds import episode
-from research.weights.weighted import weighted
 
 FAST = Path(__file__).parent / "fast"
-DRAWS, ROUNDS = 800, 400
+DRAWS, ROUNDS = 1500, 400
 SEGMENTS, STEPS = 4, 200
 CLOSE = 0.01
 EXACT = 1e-6
@@ -34,9 +33,9 @@ class Held:
     share: np.ndarray
 
 
-def find(polymers, world, push, seed=0):
-    bench = weighted(polymers)
-    count, signals = len(polymers), _signals(push, SEGMENTS, STEPS, seed)
+def find(bench, world, push, seed=0):
+    """Tries many random weights, and those that the polymers have. Then it improves the best of them."""
+    count, signals = len(bench), _signals(push, SEGMENTS, STEPS, seed)
     best = np.zeros_like(bench.weights)
     distance, worst, share = np.zeros(count), np.zeros(count), np.zeros(count)
     wires, numbers = np.ascontiguousarray(bench.wires, np.int32), world.packed()

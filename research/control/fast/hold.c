@@ -32,7 +32,8 @@ static double drive(const Weighted *p, const World *w, int steps, int segment, c
 
 /* wires      1 for every weight that's free
    world      eight numbers: see world_of
-   first      how many steps the draws are judged by. The best of them is then improved over all steps
+   first      how many steps the draws are judged by. The best of them, or the weights that the polymer already has if they're
+              better, are then improved over all steps
    best       the best weights
    distance   how far the world is off on average with them, and `worst` the largest distance at the ends of the segments
    share      the share of all draws with which the world ends up close to 0 */
@@ -44,7 +45,7 @@ void find_all(WEIGHTED, const int *wires, const double *world, int draws, int ro
         const int *free_wires = wires + (size_t)k * NEURONS * HEARD;
         Random r = random_for(k);
         Weighted top = plain;
-        double score = INFINITY, end;
+        double end, score = drive(&top, &w, first, segment, push, kick, &end);
         int good = 0;
         for (int d = 0; d < draws; d++) {
             Weighted p = plain;
