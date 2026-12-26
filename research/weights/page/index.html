@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From ±1 to any weight</title>
+<meta name="claude:search" content="Interactive page on small neural-network graphs (polymers of up to three monomers) with real-valued weights: bifurcation diagrams for one weight, maps for two, which combinations of weights matter, which families survive weights that are off, line attractors against flip-flops, chaos, and a first look at the loss landscape for learning.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--pane:light-dark(#fff,#0d3242);--soft:light-dark(#c3e2ec,#134255);--mute:light-dark(#3b5a67,#a5c4d0);--pos:light-dark(#e3176d,#ff5a9c);--neg:light-dark(#0b6fae,#52b7f2);--pick:light-dark(#d98e00,#ffbf3f);
+--relay:light-dark(#6f8d99,#8fb0bd);--mixer:light-dark(#0b6fae,#52b7f2);--keeper:light-dark(#d98e00,#ffbf3f);--switch:light-dark(#6b3fd1,#b99cff);--turner:light-dark(#0a8a68,#4fd6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1080px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:28px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+h2{font-size:clamp(23px,4.4vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+sub{font-size:.75em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{padding:34px 0 8px;border-top:2px solid var(--soft)}
+section:first-of-type{border:0}
+.scroll{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px}
+.pane{background:var(--pane);border-radius:12px;padding:14px;margin:0 0 14px}
+.pane>:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.pair{display:grid;gap:12px;margin:0 0 14px}
+.pair .pane{margin:0}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pair h3{margin-top:0}
+#legend,.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 14px;padding:0;font-size:14px;max-width:none}
+.legend li{margin:0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pickers{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.pickers{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr))}}
+.pickers label{font-weight:600;font-size:14px;display:block}
+select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;background:var(--pane);font-size:16px;margin-top:4px}
+.pane select{background:var(--soft)}
+.choose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:end}
+.choose button,.button{min-height:44px;border:0;border-radius:8px;background:var(--pane);cursor:pointer}
+.button{background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}
+.segments{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0 0 10px;padding:0}
+.segments legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.segments button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:0 14px;cursor:pointer;font-size:15px}
+.segments [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:4px 0 14px;font-size:15px}
+th{text-align:left;font-weight:600;vertical-align:top;padding:7px 6px}
+thead th{padding-bottom:2px;font-size:14px}
+td{background:var(--pane);border-radius:8px;padding:8px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+.pane td{background:var(--bg)}
+td small{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+@media(max-width:560px){table{font-size:14px;border-spacing:3px}th{padding:6px 2px}td{padding:7px}}
+.bars{display:grid;gap:7px;margin:4px 0 16px;max-width:700px}
+.bars div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--neg);width:var(--w)}
+.bars .best i{background:var(--pos)}
+.bars .plain i{background:var(--mute);opacity:.55}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.drawing svg{display:block;width:100%;height:auto;max-height:300px}
+.drawing text,.cards text{font:600 11px Inter,system-ui,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--pane);border-radius:10px;padding:10px;font-size:14px;line-height:1.35;border:0;text-align:left}
+button.card{cursor:pointer}
+.card svg{display:block;width:100%;height:auto}
+.card b{display:block;margin-bottom:2px}
+.pane .card{background:var(--bg)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.katex{font-size:1.06em;white-space:nowrap}
+.katex .pos{color:var(--pos)}.katex .neg{color:var(--neg)}.katex .pick{color:var(--pick)}.katex .gate{color:var(--switch)}
+@media(max-width:560px){.katex{font-size:.96em}}
+footer{padding-block:26px 50px;font-size:15px}
+.short{list-style:none;padding:0;display:grid;gap:8px;max-width:760px;margin-bottom:20px}
+.short li{background:var(--pane);border-radius:10px;padding:10px 14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--pos);display:block}
+.switches{display:grid;gap:10px}
+:root{--rest:light-dark(#fff,#0d3242);--away:light-dark(#a9bcc4,#2c4753);--back:light-dark(#cdeee2,#0f4238);--r2:#f6d743;--r3:#cde04a;--r4:#7fd36a;--r5:#3fc08f;--r6:#2aa5ad;--r8:#3a86c8;--r12:#5a68cf;--r99:light-dark(#4a2f96,#8a62d6)}
+#probe{display:none}
+canvas{display:block;width:100%;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+#map{touch-action:manipulation;border:2px solid var(--soft)}
+.pane .button,.pane .choose button{background:var(--soft)}
+.under{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:4px 0 12px}
+.colors{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:10px 0 0;padding:0;font-size:14px;max-width:none}
+.colors li{margin:0;display:flex;align-items:center;gap:6px}
+.colors i{width:14px;height:14px;border-radius:4px;border:1px solid var(--mute)}
+.lost td{background:color-mix(in srgb,var(--pos) calc(var(--lost)*.62),var(--pane));text-align:center}
+.pane .lost td{background:color-mix(in srgb,var(--pos) calc(var(--lost)*.62),var(--bg))}
+.lost th small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.lost thead th:not(:first-child){text-align:center}
+.narrow{max-width:420px}
+.found td{width:50%}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+label.slider{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.says{min-height:3.1em}
+@media(min-width:760px){.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header>
+<h1>From ±1 to any weight</h1>
+<p>So far, every wire had a strength of 1 or −1. Here, any number goes. Which findings were about the graph, and which were only about ±1?</p>
+</header>
+<main>
+<section>
+<h2>In short</h2>
+<ul class="short">
+<li><b>Most weights don’t matter.</b> Each monomer brings at most one number that counts: a mixer its dial, and a switch the level at which it closes. The rest is a choice of units.</li>
+<li><b>Most of what we found is about the graph.</b> With every weight off by up to 5%, polymers stay in their family in 88% of cases.</li>
+<li><b>An amount needs exact weights, a choice doesn’t.</b> A loop that holds an amount fails at an error of 1%. Two switches that hold each other shut don’t mind 20%.</li>
+<li><b>±1 is the most special choice there is.</b> It sits on the borders between behaviors, 15 times as often as other weights do.</li>
+<li><b>Something new appears.</b> Rhythms of almost any length, and chaos.</li>
+</ul>
+</section>
+
+<section id="onedial">
+<h2>Turn a dial</h2>
+<p>These polymers have one weight that matters, on the wire with the golden knob. Turn it, and see what the polymer ends up doing. For every strength, the chart shows all values that the readout keeps visiting.</p>
+<div class="pickers" style="--columns:1"><label for="dialpolymer">Polymer<span class="choose"><button type="button" data-dialstep="-1" aria-label="Previous polymer">‹</button><select id="dialpolymer" class="dialpolymer"></select><button type="button" data-dialstep="1" aria-label="Next polymer">›</button></span></label></div>
+<div class="pair wide-left">
+<div class="pane">
+<canvas id="visited" role="img" aria-label="All values that the readout keeps visiting, for every strength of the dial"></canvas>
+<div class="under"><span>One line: rest. Several: a rhythm. A cloud: chaos.</span><span>Shaded: runs away</span></div>
+<label class="slider" for="strength">Strength of the dial</label>
+<input type="range" id="strength" min="-3.2" max="3.2" step="0.01">
+<p id="dialsays" class="says" aria-live="polite"></p>
+<div id="dialtrace" class="chart"></div>
+</div>
+<div class="pane">
+<div class="drawing" id="dialdrawing"></div>
+<ul class="legend"></ul>
+<p id="dialnote"></p>
+<fieldset class="segments"><legend>What stays on</legend><button type="button" data-held="nothing">Nothing</button><button type="button" data-held="A">A</button><button type="button" data-held="B">B</button><button type="button" data-held="A and B">Both</button></fieldset>
+</div>
+</div>
+<p>The golden lines mark −1 and 1. Look how often something changes right there. Of the 8,883 polymers with one dial, 75% do the same for every strength from ¼ to 4. In the other 2,200, the behavior changes somewhere: in 985 of them at exactly 1, and in 857 at exactly ½, which is the level at which a control closes its switch.</p>
+<p>It also explains why we never met chaos before. With weights of 1 and −1, all values are whole numbers. If they stay within bounds, there are only so many of them, so sooner or later they have to repeat. Chaos <b>can’t</b> happen there.</p>
+</section>
+
+<section>
+<h2>Turn two</h2>
+<p>With two dials, behaviors have areas and borders, like countries on a map. Tap anywhere to run the polymer with these two strengths.</p>
+<div class="pickers" style="--columns:1"><label for="mappolymer">Polymer<span class="choose"><button type="button" id="mapbefore" aria-label="Previous map">‹</button><select id="mappolymer"></select><button type="button" id="mapafter" aria-label="Next map">›</button></span></label></div>
+<div class="pair">
+<div class="pane">
+<canvas id="map" tabindex="0" role="img" aria-label="Map of what the polymer ends up doing, for two strengths from −2.4 to 2.4"></canvas>
+<ul class="colors">
+<li><i style="background:var(--rest)"></i>rests</li><li><i style="background:var(--r2)"></i>rhythm of 2</li><li><i style="background:var(--r3)"></i>3</li><li><i style="background:var(--r4)"></i>4</li><li><i style="background:var(--r5)"></i>5</li><li><i style="background:var(--r6)"></i>6</li><li><i style="background:var(--r8)"></i>7 or 8</li><li><i style="background:var(--r12)"></i>9 to 12</li><li><i style="background:var(--r99)"></i>longer</li><li><i style="background:var(--pos)"></i>chaos</li><li><i style="background:var(--away)"></i>runs away</li>
+</ul>
+</div>
+<div class="pane">
+<div class="drawing" id="mapdrawing"></div>
+<p id="mapnote"></p>
+<p class="note" id="mapheld"></p>
+<p id="mapsays" class="says" aria-live="polite"></p>
+<div id="maptrace" class="chart"></div>
+</div>
+</div>
+<p>The four golden points are the only ones we had looked at so far, and they’re anything but typical. How often is a border close by?</p>
+<div class="scroll"><table class="narrow"><thead><tr><th>A border within 2%</th><th>±1</th><th>Any other weights</th></tr></thead><tbody><tr><th>One dial</th><td>10%</td><td>1%</td></tr><tr><th>Two dials</th><td>33%</td><td>2%</td></tr><tr><th>Three dials</th><td>50%</td><td>2%</td></tr></tbody></table></div>
+</section>
+
+<section id="which">
+<h2>Which weights matter?</h2>
+<p>Take a mixer that hears B, and also A through a relay. It has three wires, with the strengths <i>p</i> (A to relay), <i>q</i> (relay to mixer) and <i>r</i> (B to mixer).</p>
+<div class="scroll" data-tex="\text{mixer}(t+2)\;=\;\underbrace{q}_{\text{relay to mixer}}\;\underbrace{p\,A(t)}_{\text{relay at }t+1}\;+\;\underbrace{r}_{B\text{ to mixer}}B(t+1)\;=\;\overbrace{\;r\;}^{\text{units}}\Big(\;\overbrace{\frac{p\,q}{r}}^{\text{the dial}}A(t)\;+\;B(t+1)\Big)"></div>
+<p>Double what a neuron hears, and let everyone who listens to it listen half as hard. Nobody else notices. So each neuron comes with a free choice of units, which is a known symmetry of such networks (<a href="https://arxiv.org/abs/1506.02617">Neyshabur and others</a>). What’s left are the dials, one for each mixer. A switch that another monomer controls brings one more number, the level at which it closes. On this page, that’s one half. Relays, keepers and turners bring nothing.</p>
+<p>So <b>each monomer brings one number at most</b>. On average, a polymer has 4.4 wires with a strength, but only 1.9 numbers that count.</p>
+<div class="scroll"><table class="narrow"><thead><tr><th>Numbers that count</th><th>Polymers</th></tr></thead><tbody><tr><th>0</th><td>903</td></tr><tr><th>1</th><td>6,380</td></tr><tr><th>2</th><td>11,226</td></tr><tr><th>3</th><td>5,300</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>Who stays in the family?</h2>
+<p>Every weight gets a random size, again and again, and each time the polymer takes the tests of the atlas. Keepers and turners stay exact inside. The number tells how often it lands in the same family.</p>
+<div class="scroll"><table class="lost"><thead><tr><th>All weights off by up to</th><th>1%</th><th>5%</th><th>20%</th><th>⅓ to 3 times</th></tr></thead><tbody><tr><th>Combiners<small>6,300</small></th><td style="--lost:2%">98%</td><td style="--lost:3%">97%</td><td style="--lost:3%">97%</td><td style="--lost:8%">92%</td></tr><tr><th>Silent<small>4,690</small></th><td style="--lost:5%">95%</td><td style="--lost:5%">95%</td><td style="--lost:5%">95%</td><td style="--lost:8%">92%</td></tr><tr><th>Ringers<small>3,187</small></th><td style="--lost:12%">88%</td><td style="--lost:19%">81%</td><td style="--lost:21%">79%</td><td style="--lost:37%">63%</td></tr><tr><th>Run away<small>1,980</small></th><td style="--lost:0%">100%</td><td style="--lost:1%">99%</td><td style="--lost:3%">97%</td><td style="--lost:19%">81%</td></tr><tr><th>Clocks<small>1,955</small></th><td style="--lost:8%">92%</td><td style="--lost:15%">85%</td><td style="--lost:20%">80%</td><td style="--lost:42%">58%</td></tr><tr><th>Echoes<small>1,824</small></th><td style="--lost:25%">75%</td><td style="--lost:52%">48%</td><td style="--lost:73%">27%</td><td style="--lost:83%">17%</td></tr><tr><th>Gates<small>1,429</small></th><td style="--lost:3%">97%</td><td style="--lost:4%">96%</td><td style="--lost:4%">96%</td><td style="--lost:21%">79%</td></tr><tr><th>Change detectors<small>966</small></th><td style="--lost:40%">60%</td><td style="--lost:40%">60%</td><td style="--lost:40%">60%</td><td style="--lost:48%">52%</td></tr><tr><th>Holders<small>753</small></th><td style="--lost:9%">91%</td><td style="--lost:9%">91%</td><td style="--lost:9%">91%</td><td style="--lost:11%">89%</td></tr><tr><th>Growers<small>406</small></th><td style="--lost:1%">99%</td><td style="--lost:9%">91%</td><td style="--lost:29%">71%</td><td style="--lost:41%">59%</td></tr><tr><th>Gated holders<small>198</small></th><td style="--lost:3%">97%</td><td style="--lost:3%">97%</td><td style="--lost:3%">97%</td><td style="--lost:14%">86%</td></tr><tr><th>Choosers<small>121</small></th><td style="--lost:3%">97%</td><td style="--lost:5%">95%</td><td style="--lost:8%">92%</td><td style="--lost:43%">57%</td></tr><tr><th>All<small>23,809</small></th><td style="--lost:8%">92%</td><td style="--lost:12%">88%</td><td style="--lost:15%">85%</td><td style="--lost:25%">75%</td></tr></tbody></table></div>
+<ul>
+<li><b>Echoes</b> and <b>change detectors</b> lose the most. An echo that comes back forever needs a loop of exactly 1, and a change detector needs two routes that cancel exactly. The latter fail softly, though: with 5%, 34% of them leave more than a hundredth of their peak.</li>
+<li><b>Holders</b> look safe only because a keeper is exact by definition. Let its own loop be off by up to 5% as well, and 3% are left.</li>
+<li><b>A switch should have a level.</b> If anything above 0 closes it, tiny errors do too. Then only 73% of the choosers survive 5%, instead of 95%.</li>
+</ul>
+</section>
+
+<section>
+<h2>An amount or a choice</h2>
+<div class="pair">
+<div class="pane">
+<h3>Holding an amount</h3>
+<p>A loop that should keep a number has to pass on exactly all of it. The golden band shows how exact it has to be.</p>
+<label class="slider" for="steps">Steps to remember</label>
+<input type="range" id="steps" min="0.7" max="4" step="0.05" value="2">
+<div id="exact" class="chart"></div>
+<p class="note">What’s left of the amount, for loops with a strength from 0.9 to 1.1.</p>
+<p id="exactsays" aria-live="polite"></p>
+</div>
+<div class="pane">
+<h3>Holding a choice</h3>
+<p>Two switches that hold each other shut. Whichever opens first stays open, and the other can’t. It’s the flip-flop from electronics, and it takes just two monomers.</p>
+<div class="drawing" data-polymer='{"name":"switch(A, switch(B, ↩1st switch))","kinds":["switch","switch"],"wires":[["A",0,1],[[1,0],0,"control"],["B",1,1],[[0,0],1,"control"]]}'></div>
+<p>Nothing here needs an exact number. A switch that’s shut says 0, however strong its wires are, so errors are wiped out at every step.</p>
+</div>
+</div>
+<p>How often does a short tap of A or B still leave its mark for good? These are all polymers in which it does with ±1:</p>
+<div class="scroll"><table class="lost"><thead><tr><th>Where the memory sits</th><th>1% off</th><th>20% off</th><th>5% off, keepers and turners too</th></tr></thead><tbody><tr><th>In a loop alone<small>1,789</small></th><td style="--lost:100%">0%</td><td style="--lost:100%">0%</td><td style="--lost:100%">0%</td></tr><tr><th>In a loop with switches<small>1,600</small></th><td style="--lost:66%">34%</td><td style="--lost:68%">32%</td><td style="--lost:67%">33%</td></tr><tr><th>In a keeper or turner<small>1,818</small></th><td style="--lost:24%">76%</td><td style="--lost:19%">81%</td><td style="--lost:100%">0%</td></tr><tr><th>In a keeper or turner, with switches<small>1,893</small></th><td style="--lost:4%">96%</td><td style="--lost:3%">97%</td><td style="--lost:87%">13%</td></tr></tbody></table></div>
+<p>So the memory of an amount belongs to the weights, and the memory of a choice belongs to the graph. That loops have to be tuned this well is an old problem in models of how the brain holds the eyes still (<a href="https://doi.org/10.1073/pnas.93.23.13339">Seung</a>), and two-state units have been proposed as a way out (<a href="https://doi.org/10.1038/nn893">Koulakov and others</a>).</p>
+</section>
+
+<section>
+<h2>The earlier explorations, tried again</h2>
+<div class="scroll"><table class="found"><thead><tr><th>Found with ±1</th><th>With any weights</th></tr></thead><tbody>
+<tr><td>Eigenvalues tell what a tap leaves, if there’s no switch.</td><td>Still true, in 98% to 99.9% of cases.</td></tr>
+<tr><td>Every hole in the graph has a delay and a sign.</td><td>And a strength. There’s exactly one dial for every hole, if A, B and the push count as one place.</td></tr>
+<tr><td>A switch makes a polymer forget.</td><td>With a switch, only 17% remember something for good, and with weights from ⅓ to 3, 15%. That’s about the graph.</td></tr>
+<tr><td>Changing between calm networks never makes them grow. That takes four monomers.</td><td>Almost. In fewer than 1 in 2,000 draws, the matrices would allow it with three.</td></tr>
+<tr><td>Small readouts are whole numbers, so many polymers are finite machines.</td><td>With 5% off, 97% still round to the same numbers after 2,000 steps.</td></tr>
+<tr><td>One polymer can shuffle five states into any order.</td><td>It’s one of the sturdiest. With 20% off it still does the same in 99% of draws, because its switches keep wiping out errors. With ⅓ to 3 times, in 33%.</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>What this means for learning</h2>
+<p>Suppose everything about a polymer is right except for its one dial. The chart shows how far its answers are from the right ones, for every strength. Learning goes downhill. In the green part, small steps downhill lead home.</p>
+<div class="pickers" style="--columns:1"><label for="losspolymer">Polymer<span class="choose"><button type="button" data-dialstep="-1" aria-label="Previous polymer">‹</button><select id="losspolymer" class="dialpolymer"></select><button type="button" data-dialstep="1" aria-label="Next polymer">›</button></span></label></div>
+<div class="pane">
+<canvas id="loss" role="img" aria-label="How wrong the polymer is, for every strength of the dial"></canvas>
+<p class="note">Height: mean squared error on random signals, on a logarithmic scale.</p>
+<fieldset class="segments"><legend>Its switches</legend><button type="button" data-soft="0">On or off</button><button type="button" data-soft="0.1">Closing smoothly</button></fieldset>
+<p id="losssays" aria-live="polite"></p>
+</div>
+<div class="scroll"><table><thead><tr><th>Downhill leads home</th><th>from 20% off</th><th>from anywhere between ¼ and 4</th></tr></thead><tbody>
+<tr><th>Without a switch</th><td>100%</td><td>89%</td></tr>
+<tr><th>With a switch that’s on or off</th><td>62%</td><td>58%</td></tr>
+<tr><th>With one that closes smoothly</th><td>94%</td><td>88%</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>A switch that’s on or off can’t be learned by its slope.</b> In 30% of these polymers there are strengths at which the answers are wrong and the slope is exactly zero. With a smooth switch it’s 1%.</li>
+<li><b>Borders are cliffs.</b> Where the behavior changes, the error can jump. For recurrent networks of ReLU neurons, <a href="https://arxiv.org/abs/2310.17561">Eisenmann and others</a> proved that some borders make gradients vanish or explode.</li>
+<li><b>Hold amounts in keepers.</b> A loop that has to learn to be exactly 1 has a valley about 1/<i>T</i> wide for a memory of <i>T</i> steps, with a cliff on one side.</li>
+<li><b>Learn the dials, not the weights.</b> There’s one per mixer, and one level for each switch. Everything else only changes units.</li>
+</ul>
+</section>
+
+<section>
+<h2>Open questions</h2>
+<ol>
+<li>Which switch should learn: one that closes smoothly, or one that’s strict when it runs and only pretends to be smooth while it learns?</li>
+<li>Is a polymer the graph alone, or the graph with its place on the map? The same wiring can rest, swing, run away or go chaotic.</li>
+<li>Would brains and trained networks sit near these borders, or keep away from them?</li>
+</ol>
+</section>
+</main>
+<footer><p>All 23,809 wirings of up to three monomers. The shares for families and memories come from 16 draws of all weights. A and B are 0 or 1. Chaos means that small differences grow while everything stays within bounds. It turned up in 98 polymers in 100 draws from ⅓ to 3, all of them with three monomers. Code and tables are in the repository, on the branch <code>weights</code>.</p>
+<p>Read as summaries or abstracts, not in full: the papers linked on this page.</p></footer>
+<span id="probe"></span>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Small things that every page needs. */
+const byId = (id) => document.getElementById(id);
+const plural = (count, one, more = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+const minus = (value) => String(value).replace("-", "−");
+
+/* Marks the chosen one among buttons that share a data attribute. */
+function pressOne(buttons, isChosen) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(isChosen(button)));
+}
+
+/* The legend, typeset equations, and polymers that the page itself describes. */
+function preparePage() {
+  for (const list of document.querySelectorAll(".legend"))
+    list.innerHTML = ["relay", "mixer", "switch", "keeper", "turner"].map((kind) => `<li><i style="background:var(--${kind})"></i>${kind}</li>`).join("");
+  for (const box of document.querySelectorAll("[data-tex]"))
+    if (window.katex) katex.render(box.dataset.tex, box, { displayMode: true, throwOnError: false, trust: true, strict: false });
+  for (const box of document.querySelectorAll("[data-polymer]")) box.innerHTML = drawPolymer(JSON.parse(box.dataset.polymer), { labels: true });
+}
+
+/* Draws a polymer of up to three monomers. A polymer is {kinds, wires}, where a wire is [source, listener, does]:
+   a source is "A", "B", "on" or [monomer, output], and `does` is 1, -1 or "control". The first monomer is read out. */
+const DISC = 15;
+const wireColor = (does) => (does === "control" ? "var(--switch)" : does > 0 ? "var(--pos)" : "var(--neg)");
+const isSignal = (source) => typeof source === "string";
+
+/* How many wires each monomer is away from the readout. */
+function distances({ kinds, wires }) {
+  const far = kinds.map((_, place) => (place ? Infinity : 0));
+  for (let round = 0; round < kinds.length; round++)
+    for (const [source, listener] of wires)
+      if (!isSignal(source)) far[source[0]] = Math.min(far[source[0]], far[listener] + 1);
+  return far;
+}
+
+/* Where everything sits: signals on the left, the readout on the right. */
+function places(polymer) {
+  const far = distances(polymer);
+  const columns = Math.max(...far);
+  const spots = far.map((column, place) => {
+    const beside = far.map((one, other) => [one, other]).filter(([one]) => one === column).map(([, other]) => other);
+    const row = beside.length === 1 ? 0 : beside.indexOf(place) ? 1 : -1;
+    return [232 - column * (columns === 2 ? 72 : 92), 64 + row * 31];
+  });
+  const heard = ["A", "B", "on"].filter((name) => polymer.wires.some(([source]) => source === name));
+  const rows = { 1: [64], 2: [34, 94], 3: [22, 64, 106] }[heard.length] ?? [];
+  const signals = Object.fromEntries(heard.map((name, i) => [name, [24, rows[i]]]));
+  return { spots, signals };
+}
+
+const onCurve = (from, middle, to, t) => [0, 1].map((k) => (1 - t) ** 2 * from[k] + 2 * t * (1 - t) * middle[k] + t * t * to[k]);
+
+/* The gentlest curve between two places that runs into the fewest others. */
+function gentleCurve(start, end, others, bends) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  const side = [-(end[1] - start[1]) / length, (end[0] - start[0]) / length];
+  const tries = bends.map((bend) => {
+    const middle = [0, 1].map((k) => (start[k] + end[k]) / 2 + side[k] * bend);
+    const points = [...Array(29)].map((_, i) => onCurve(start, middle, end, (i + 1) / 30));
+    const hits = points.filter(([x, y]) => y < 4 || y > 124 || others.some((one) => Math.hypot(one[0] - x, one[1] - y) < DISC + 6)).length;
+    return [hits, middle];
+  });
+  return tries.reduce((best, one) => (one[0] < best[0] ? one : best))[1];
+}
+
+function wirePath(start, middle, end, does, startRadius) {
+  const toward = (point, far) => {
+    const [x, y] = [middle[0] - point[0], middle[1] - point[1]];
+    const away = Math.hypot(x, y) || 1;
+    return [point[0] + (x / away) * far, point[1] + (y / away) * far];
+  };
+  const [from, to] = [toward(start, startRadius), toward(end, DISC + 5)];
+  const line = `<path d="M${from}Q${middle} ${to}" fill="none" stroke="${wireColor(does)}" stroke-width="2"/>`;
+  if (does === "control") return line + `<circle cx="${to[0]}" cy="${to[1]}" r="4" fill="var(--switch)"/>`;
+  const turn = (Math.atan2(to[1] - middle[1], to[0] - middle[0]) * 180) / Math.PI;
+  return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
+}
+
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, `says` writes something in it, and `dials` are
+   the numbers of wires that get a round knob. */
+function drawPolymer(polymer, { labels = false, says = null, dials = [] } = {}) {
+  const { spots, signals } = places(polymer);
+  const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
+  const all = [...spots, ...Object.values(signals)];
+  const used = {};
+  const wires = polymer.wires.map(([source, listener, does], wire) => {
+    const [start, end] = [at(source), spots[listener]];
+    const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
+    const key = `${source[0]}-${listener}`;
+    const twin = !isSignal(source) && polymer.wires.filter(([other, to]) => !isSignal(other) && other[0] === source[0] && to === listener).length > 1;
+    const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
+    const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
+    const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    const knob = dials.includes(wire) ? onCurve(start, middle, end, 0.5) : null;
+    return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (knob ? `<circle cx="${knob[0]}" cy="${knob[1]}" r="7" fill="var(--pick)" stroke="var(--pane)" stroke-width="2"/><path d="M${knob}l3.6 -3.6" stroke="var(--pane)" stroke-width="2" stroke-linecap="round"/>` : "")
+      + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
+  });
+  const discs = polymer.kinds.map((kind, place) => {
+    const [x, y] = spots[place];
+    return (place ? "" : `<circle cx="${x}" cy="${y}" r="${DISC + 4.5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+      + `<circle cx="${x}" cy="${y}" r="${DISC}" fill="var(--${kind})"/>`
+      + (says ? `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--bg)">${says[place]}</text>` : "")
+      + (labels ? `<text x="${x}" y="${y + DISC + 16}" text-anchor="middle" style="font-weight:500;paint-order:stroke;stroke:var(--pane);stroke-width:4px">${kind}</text>` : "");
+  });
+  const names = Object.entries(signals).map(([name, [x, y]]) => `<text x="${x}" y="${y + 4}" text-anchor="middle">${name}</text>`);
+  const box = polymer.kinds.length > 1 ? "0 0 260 128" : "0 24 260 84";
+  return `<svg viewBox="${box}" role="img" aria-label="${polymer.name ?? polymer.kinds.join(", ")}">${wires.join("")}${discs.join("")}${names.join("")}</svg>`;
+}
+
+/* Runs a polymer: `signals` has one [A, B] per step. Gives every monomer's [first, second] output after each step. */
+const CONTROL = 20;
+
+function stepPolymer({ kinds, wires }, now, [a, b]) {
+  const outside = { A: a, B: b, on: 1 };
+  const heard = kinds.map(() => 0);
+  for (const [source, listener, does] of wires) {
+    const value = typeof source === "string" ? outside[source] : now[source[0]][source[1]];
+    heard[listener] += value * (does === "control" ? -CONTROL : does);
+  }
+  return kinds.map((kind, place) => {
+    const [first, second] = now[place];
+    if (kind === "keeper") return [first + heard[place], 0];
+    if (kind === "turner") return [heard[place] - second, first];
+    return [kind === "switch" ? Math.max(0, heard[place]) : heard[place], 0];
+  });
+}
+
+function runPolymer(polymer, signals) {
+  let now = polymer.kinds.map(() => [0, 0]);
+  return signals.map((one) => (now = stepPolymer(polymer, now, one)));
+}
+
+/* A line of numbers over time: a stem for every step, pink above zero and blue below.
+   `marks` puts a gold mark under every step with a signal, `faint` numbers are drawn as rings, and `dot` is the size of a dot. */
+function drawTrace(said, { marks = [], faint = [], name = "Readout", tall = 98, dot = 4 } = {}) {
+  const shown = [...said, ...faint];
+  const [low, high] = [Math.min(0, ...shown), Math.max(1, ...shown)];
+  const wide = 320;
+  const x = (step) => 10 + (step * (wide - 20)) / Math.max(1, said.length - 1);
+  const y = (value) => 20 + ((high - value) * (tall - 34)) / (high - low);
+  const tone = (value) => (value < 0 ? "var(--neg)" : value ? "var(--pos)" : "var(--mute)");
+  const stems = said.map((value, step) => `<path d="M${x(step)} ${y(0)}V${y(value)}" stroke="${tone(value)}" stroke-width="${0.75 * dot}" stroke-linecap="round"/><circle cx="${x(step)}" cy="${y(value)}" r="${value ? dot : dot / 2}" fill="${tone(value)}"/>`);
+  const rings = faint.map((value, step) => `<circle cx="${x(step)}" cy="${y(value)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`);
+  const signals = marks.map((on, step) => (on ? `<rect x="${x(step) - 4}" y="${tall - 7}" width="8" height="5" rx="2" fill="var(--pick)"/>` : ""));
+  const top = Math.max(...shown.map(Math.abs));
+  return `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${name}: ${said.slice(0, 40).join(", ")}"><path d="M8 ${y(0)}H${wide - 8}" stroke="var(--soft)" stroke-width="2"/>${stems.join("")}${rings.join("")}${signals.join("")}
+    <text x="${wide - 8}" y="10" text-anchor="end">${top > 1 ? `up to ${top.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}</text></svg>`;
+}
+
+/* Runs a polymer whose wires have any strength. A control closes its switch while it's above one half. */
+const HALFWAY = 0.5;
+const CEILING = 1e12;
+const NEURONS = 6; // after them come A, B and the steady push
+const HELD = { nothing: [0, 0], A: [1, 0], B: [0, 1], "A and B": [1, 1] };
+
+/* The polymer neuron by neuron: `links` are [listener, source, wire, fixed strength], and wire is -1 inside a keeper or turner. */
+function unfolded(polymer) {
+  const firsts = [];
+  let count = 0;
+  for (const kind of polymer.kinds) {
+    firsts.push(count);
+    count += kind === "turner" ? 2 : 1;
+  }
+  const place = (source) => (typeof source === "string" ? NEURONS + ["A", "B", "on"].indexOf(source) : firsts[source[0]] + source[1]);
+  const [links, controls, switches] = [[], [], []];
+  polymer.wires.forEach(([source, listener, does], wire) => (does === "control" ? controls.push([firsts[listener], place(source)]) : links.push([firsts[listener], place(source), wire, 0])));
+  polymer.kinds.forEach((kind, monomer) => {
+    const first = firsts[monomer];
+    if (kind === "keeper") links.push([first, first, -1, 1]);
+    if (kind === "turner") links.push([first, first + 1, -1, -1], [first + 1, first, -1, 1]);
+    if (kind === "switch") switches.push(first);
+  });
+  return { count, links, controls, switches };
+}
+
+/* Goes through a run step by step. `now` holds the values, and `slopes` how they change with the strength of the wire `dial`.
+   `softness` 0: a switch is on or off. Otherwise it closes smoothly around one half. */
+class Run {
+  constructor(polymer, strengths, { dial = -1, softness = 0 } = {}) {
+    Object.assign(this, unfolded(polymer), { strengths, dial, softness });
+    [this.now, this.next, this.slopes, this.nextSlopes, this.open, this.opens] = Array.from({ length: 6 }, () => new Float64Array(NEURONS + 3));
+    this.now[NEURONS + 2] = this.next[NEURONS + 2] = 1;
+  }
+
+  step([a, b]) {
+    const { now, next, slopes, nextSlopes, open, opens, softness } = this;
+    now[NEURONS] = next[NEURONS] = a;
+    now[NEURONS + 1] = next[NEURONS + 1] = b;
+    for (let i = 0; i < this.count; i++) next[i] = nextSlopes[i] = opens[i] = 0;
+    open.fill(1);
+    for (const [listener, source, wire, fixed] of this.links) {
+      const strength = wire < 0 ? fixed : this.strengths[wire];
+      next[listener] += strength * now[source];
+      nextSlopes[listener] += strength * slopes[source] + (wire >= 0 && wire === this.dial ? now[source] : 0);
+    }
+    for (const [listener, source] of this.controls) {
+      const one = softness ? 1 / (1 + Math.exp((now[source] - HALFWAY) / softness)) : now[source] > HALFWAY ? 0 : 1;
+      const steep = softness ? (-one * (1 - one)) / softness : 0;
+      opens[listener] = opens[listener] * one + open[listener] * steep * slopes[source];
+      open[listener] *= one;
+    }
+    for (const place of this.switches) {
+      const heard = Math.max(0, next[place]);
+      nextSlopes[place] = heard ? open[place] * nextSlopes[place] + opens[place] * heard : 0;
+      next[place] = open[place] * heard;
+    }
+    for (let i = 0; i < this.count; i++) next[i] = Math.max(-CEILING, Math.min(CEILING, next[i]));
+    [this.now, this.next, this.slopes, this.nextSlopes] = [next, now, nextSlopes, slopes];
+    return next[0];
+  }
+
+  largest() {
+    let most = 0;
+    for (let i = 0; i < this.count; i++) most = Math.max(most, Math.abs(this.now[i]));
+    return most;
+  }
+}
+
+/* The strengths that a polymer has by its name: 1 or -1. */
+const signs = (polymer) => polymer.wires.map(([, , does]) => (does === "control" ? 0 : does));
+
+/* By how much a tiny difference grows per step, as a logarithm. The slopes follow it, if no dial adds anything to them. */
+function growthOfDifferences(run, setting, steps = 4000) {
+  let total = 0;
+  for (let i = 0; i < run.count; i++) run.slopes[i] = 1 / (i + 2);
+  for (let step = 0; step < steps; step++) {
+    run.step(HELD[setting]);
+    const size = Math.hypot(...run.slopes.subarray(0, run.count));
+    if (size < 1e-200) return -Infinity;
+    total += Math.log(size);
+    for (let i = 0; i < run.count; i++) run.slopes[i] /= size;
+  }
+  return total / steps;
+}
+
+/* What it ends up doing while a setting is held: 1 rests, and 2 or more is the length of a rhythm. 0 is chaos, -1 runs away,
+   -2 swings on without an exact rhythm, and -3 grows slowly, like a count. */
+function endsUp(polymer, strengths, setting, { settle = 4000, watched = 1200, longest = 400 } = {}) {
+  const run = new Run(polymer, strengths);
+  const seen = [];
+  let [most, before] = [1, 0];
+  for (let step = 0; step < settle + watched; step++) {
+    run.step(HELD[setting]);
+    if (run.largest() > 1e9) return -1;
+    if (step === settle / 2) before = run.largest();
+    if (step < settle) continue;
+    seen.push(run.now.slice(0, run.count));
+    most = Math.max(most, run.largest());
+  }
+  if (most > 4 && most > 1.5 * Math.max(1, before) && most > 1.2 * Math.max(...seen.slice(0, 300).flatMap((values) => [...values].map(Math.abs)))) return -3;
+  const start = watched - 2 * longest;
+  const repeats = (length) => {
+    for (let step = start; step + length < watched; step++)
+      for (let i = 0; i < run.count; i++) if (Math.abs(seen[step][i] - seen[step + length][i]) > 1e-7 * most) return false;
+    return true;
+  };
+  for (let length = 1; length <= longest; length++) if (repeats(length)) return length;
+  return growthOfDifferences(run, setting) > 0.002 ? 0 : -2;
+}
+
+const ENDINGS = { 1: "comes to rest", 0: "never repeats, but stays within bounds", "-1": "runs away", "-2": "swings on without an exact rhythm", "-3": "counts on without end" };
+const inWords = (end) => ENDINGS[end] ?? `keeps a rhythm of ${end} steps`;
+
+/* What the readout says over some steps while a setting is held. It ends where the numbers get out of hand. */
+function saysWhile(polymer, strengths, setting, steps = 64) {
+  const run = new Run(polymer, strengths);
+  const said = [];
+  for (let step = 0; step < steps; step++) {
+    const value = run.step(HELD[setting]);
+    if (Math.abs(value) > 1e6) break;
+    said.push(Math.round(value * 1000) / 1000);
+  }
+  return said;
+}
+
+/* What the charts on a canvas share. */
+
+/* A canvas that fills its box, with sharp pixels. Gives its context, width and height. */
+function prepareCanvas(canvas, tall) {
+  const wide = canvas.clientWidth || 600;
+  const sharp = Math.min(2, devicePixelRatio || 1);
+  canvas.width = wide * sharp;
+  canvas.height = tall * sharp;
+  canvas.style.height = `${tall}px`;
+  const pen = canvas.getContext("2d");
+  pen.scale(sharp, sharp);
+  pen.font = "500 12px Inter, system-ui, sans-serif";
+  return [pen, wide, tall];
+}
+
+/* The value of a color from the style sheet, for light or dark. A canvas can't read it by itself. */
+function color(name) {
+  const probe = byId("probe");
+  probe.style.color = `var(${name})`;
+  return getComputedStyle(probe).color;
+}
+
+/* Neighbors for which something is true, as [from, to). Drawn as one area, they leave no seams. */
+function stretches(flags) {
+  const found = [];
+  flags.forEach((flag, place) => {
+    if (flag && flags[place - 1]) found.at(-1)[1] = place + 1;
+    else if (flag) found.push([place, place + 1]);
+  });
+  return found;
+}
+
+/* Remembers what a function gave for the same key, because sliders ask again and again. */
+function remembering(compute) {
+  const known = new Map();
+  return (key, ...rest) => {
+    if (!known.has(key)) known.set(key, compute(...rest));
+    return known.get(key);
+  };
+}
+
+/* Turn one dial: everything that the readout visits, for every strength. */
+const FAR = 3.2;
+const COLUMNS = 480;
+const chosen = { polymer: DIALS[0], strength: 1, setting: "A", softness: 0 };
+const turnedTo = (polymer, strength) => signs(polymer).map((sign, wire) => (wire === polymer.dial ? strength : sign));
+const strengthAt = (column) => ((column + 0.5) / COLUMNS) * 2 * FAR - FAR;
+
+/* For each strength: the readouts after it has settled. Empty if it runs away. */
+const visited = remembering((polymer, setting, settle = 700, shown = 110) =>
+  Array.from({ length: COLUMNS }, (_, column) => {
+    const run = new Run(polymer, turnedTo(polymer, strengthAt(column)));
+    const said = [];
+    for (let step = 0; step < settle + shown; step++) {
+      const value = run.step(HELD[setting]);
+      if (run.largest() > 1e5) return [];
+      if (step >= settle) said.push(value);
+    }
+    return said;
+  }));
+
+function drawVisited() {
+  const { polymer, setting, strength } = chosen;
+  const columns = visited(`${polymer.name} ${setting}`, polymer, setting);
+  const [low, high] = heights(columns);
+  const [pen, wide, tall] = prepareCanvas(byId("visited"), 260);
+  const floor = tall - 22;
+  const x = (value) => ((value + FAR) / (2 * FAR)) * wide;
+  const y = (value) => 8 + ((high - value) / (high - low)) * (floor - 14);
+  pen.fillStyle = color("--soft");
+  for (const [from, to] of stretches(columns.map((said) => !said.length))) pen.fillRect((from / COLUMNS) * wide, 0, ((to - from) / COLUMNS) * wide, floor);
+  pen.fillRect(0, y(0) - 0.75, wide, 1.5);
+  markOnes(pen, x, floor);
+  pen.fillStyle = color("--ink");
+  columns.forEach((said, column) => {
+    for (const row of new Set(said.map((value) => Math.round(y(value) * 2) / 2)))
+      if (row > 0 && row < floor) pen.fillRect((column / COLUMNS) * wide, row - 0.8, Math.max(1.2, wide / COLUMNS), 1.6);
+  });
+  markChosen(pen, x(strength), floor);
+  writeScale(pen, x, tall);
+}
+
+/* What the chart has room for. A few strengths lead to huge values, and those are cut off. */
+function heights(columns) {
+  const kept = columns.filter((said) => said.length);
+  const at = (values, share) => values.sort((one, other) => one - other)[Math.round(share * (values.length - 1))] ?? 0;
+  return [Math.min(-0.2, at(kept.map((said) => Math.min(...said)), 0.08) * 1.2), Math.max(0.5, at(kept.map((said) => Math.max(...said)), 0.92) * 1.2)];
+}
+
+function markOnes(pen, x, floor) {
+  pen.fillStyle = color("--pick");
+  for (const one of [-1, 1]) pen.fillRect(x(one) - 1.5, 0, 3, floor);
+}
+
+function markChosen(pen, place, floor) {
+  pen.fillStyle = color("--pos");
+  pen.fillRect(place - 1, 0, 2, floor);
+}
+
+function writeScale(pen, x, tall) {
+  pen.fillStyle = color("--mute");
+  pen.textAlign = "center";
+  for (const value of [-3, -2, -1, 0, 1, 2, 3]) pen.fillText(minus(value), x(value), tall - 6);
+}
+
+function describeDial() {
+  const { polymer, strength, setting } = chosen;
+  const strengths = turnedTo(polymer, strength);
+  byId("dialsays").innerHTML = `At <strong>${minus(strength.toFixed(2))}</strong> it <strong>${inWords(endsUp(polymer, strengths, setting))}</strong> while ${setting === "nothing" ? "nothing is on" : `${setting} ${setting === "A and B" ? "are" : "is"} on`}.`;
+  byId("dialtrace").innerHTML = drawTrace(saysWhile(polymer, strengths, setting), { name: "Readout over 64 steps", dot: 2.2 });
+}
+
+function showDial(changed = {}) {
+  Object.assign(chosen, changed);
+  if (changed.polymer) {
+    Object.assign(chosen, { setting: changed.polymer.setting, strength: changed.polymer.start });
+    byId("strength").value = chosen.strength;
+    byId("dialdrawing").innerHTML = drawPolymer(changed.polymer, { labels: true, dials: [changed.polymer.dial] });
+    byId("dialnote").textContent = changed.polymer.note;
+    for (const list of document.querySelectorAll(".dialpolymer")) list.value = DIALS.indexOf(changed.polymer);
+  }
+  pressOne(document.querySelectorAll("[data-held]"), (button) => button.dataset.held === chosen.setting);
+  pressOne(document.querySelectorAll("[data-soft]"), (button) => Number(button.dataset.soft) === chosen.softness);
+  drawVisited();
+  drawLoss();
+  describeDial();
+}
+
+function startDial() {
+  for (const list of document.querySelectorAll(".dialpolymer")) {
+    list.innerHTML = DIALS.map((one, place) => `<option value="${place}">${one.name}</option>`).join("");
+    list.addEventListener("change", () => showDial({ polymer: DIALS[list.value] }));
+  }
+  for (const button of document.querySelectorAll("[data-dialstep]"))
+    button.addEventListener("click", () => showDial({ polymer: DIALS[(DIALS.indexOf(chosen.polymer) + Number(button.dataset.dialstep) + DIALS.length) % DIALS.length] }));
+  byId("strength").addEventListener("input", (event) => showDial({ strength: Number(event.target.value) }));
+  for (const button of document.querySelectorAll("[data-held]")) button.addEventListener("click", () => showDial({ setting: button.dataset.held }));
+  for (const button of document.querySelectorAll("[data-soft]")) button.addEventListener("click", () => showDial({ softness: Number(button.dataset.soft) }));
+  for (const id of ["visited", "loss"])
+    byId(id).addEventListener("pointerdown", (event) => {
+      const box = event.currentTarget.getBoundingClientRect();
+      byId("strength").value = ((event.clientX - box.left) / box.width) * 2 * FAR - FAR;
+      showDial({ strength: Number(byId("strength").value) });
+    });
+  showDial({ polymer: DIALS[0] });
+}
+
+/* How far the polymer is from itself at its own strength, and whether the slope leads back there. */
+const WORDS = 8;
+const WORD_STEPS = 48;
+const TINY = 1e-9;
+
+/* The same random words every time. A and B stay on or off for one to five steps. */
+const testWords = (() => {
+  let seed = 7;
+  const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  const held = () => {
+    const signal = [];
+    while (signal.length < WORD_STEPS) signal.push(...Array(1 + Math.floor(random() * 5)).fill(random() < 0.5 ? 1 : 0));
+    return signal.slice(0, WORD_STEPS);
+  };
+  return Array.from({ length: WORDS }, () => {
+    const [a, b] = [held(), held()];
+    return a.map((value, step) => [value, b[step]]);
+  });
+})();
+
+const lossesOf = remembering((polymer, softness) => {
+  const said = (strength, dial) =>
+    testWords.map((word) => {
+      const run = new Run(polymer, turnedTo(polymer, strength), { dial, softness });
+      return word.map((signals) => [run.step(signals), run.slopes[0]]);
+    });
+  const right = said(polymer.start, -1);
+  return Array.from({ length: COLUMNS }, (_, column) => {
+    let [loss, slope] = [0, 0];
+    said(strengthAt(column), polymer.dial).forEach((word, i) =>
+      word.forEach(([value, moves], step) => {
+        const off = value - right[i][step][0];
+        loss += off * off;
+        slope += 2 * off * moves;
+      }));
+    return [loss / WORDS / WORD_STEPS, slope / WORDS / WORD_STEPS];
+  });
+});
+
+/* The columns from which small steps downhill lead to the polymer's own strength. */
+function leadingBack(losses, target) {
+  const back = Array(COLUMNS).fill(false);
+  const home = losses.findIndex((_, column) => strengthAt(column) > target);
+  for (let column = home; column < COLUMNS && losses[column][1] > 0; column++) back[column] = true;
+  for (let column = home - 1; column >= 0 && losses[column][1] < 0; column--) back[column] = true;
+  return back;
+}
+
+function drawLoss() {
+  const { polymer, softness, strength } = chosen;
+  const losses = lossesOf(`${polymer.name} ${softness}`, polymer, softness);
+  const back = leadingBack(losses, polymer.start);
+  const [pen, wide, tall] = prepareCanvas(byId("loss"), 190);
+  const floor = tall - 22;
+  const x = (value) => ((value + FAR) / (2 * FAR)) * wide;
+  const height = (loss) => Math.log10(Math.max(TINY, Math.min(1e4, loss)) / 1e-5) / 9;
+  const y = (loss) => floor - 6 - Math.max(0, height(loss)) * (floor - 16);
+  pen.fillStyle = color("--back");
+  for (const [from, to] of stretches(back)) pen.fillRect((from / COLUMNS) * wide, 0, ((to - from) / COLUMNS) * wide, floor);
+  pen.fillStyle = color("--pick");
+  pen.fillRect(x(polymer.start) - 1.5, 0, 3, floor);
+  losses.forEach(([loss, slope], column) => {
+    const nothing = loss > TINY && slope === 0;
+    pen.fillStyle = color(nothing ? "--switch" : "--ink");
+    pen.fillRect((column / COLUMNS) * wide, y(loss) - (nothing ? 2.5 : 1.2), wide / COLUMNS + 0.4, nothing ? 5 : 2.4);
+  });
+  markChosen(pen, x(strength), floor);
+  writeScale(pen, x, tall);
+  const share = Math.round((100 * back.filter(Boolean).length) / COLUMNS);
+  const blind = losses.some(([loss, slope]) => loss > TINY && slope === 0);
+  byId("losssays").textContent = `Downhill leads home from ${share}% of this range.${blind ? " Where the line is purple, the slope is exactly zero, so there’s no hint which way to go." : ""}`;
+}
+
+/* Two dials at once. Every square is a pair of strengths, colored by what the polymer ends up doing. */
+const shown = { map: MAPS[0], first: 1, second: 1 };
+
+/* Each row holds [what it ends up doing, how many squares], in the numbers of `endsUp`. */
+const readMap = remembering((map) => map.rows.map((row) => {
+  const cells = [];
+  for (const [end, count] of row) for (let i = 0; i < count; i++) cells.push(end);
+  return cells;
+}));
+
+const RAMP = [[2, "--r2"], [3, "--r3"], [4, "--r4"], [5, "--r5"], [6, "--r6"], [8, "--r8"], [12, "--r12"], [Infinity, "--r99"]];
+const TONES = { 1: "--rest", 0: "--pos", "-1": "--away", "-2": "--r99", "-3": "--away" };
+const toneOf = (end) => TONES[end] ?? RAMP.find(([most]) => end <= most)[1];
+
+/* The map with one pixel for each square. Enlarged afterwards, it has no seams. */
+function smallMap(cells) {
+  const small = document.createElement("canvas");
+  small.width = small.height = cells.length;
+  const pen = small.getContext("2d");
+  const colors = {};
+  cells.forEach((row, j) =>
+    row.forEach((end, i) => {
+      const name = toneOf(end);
+      pen.fillStyle = colors[name] ??= color(name);
+      pen.fillRect(i, cells.length - 1 - j, 1, 1);
+    }));
+  return small;
+}
+
+function drawMap() {
+  const { map, first, second } = shown;
+  const canvas = byId("map");
+  const [pen, wide] = prepareCanvas(canvas, canvas.clientWidth || 400);
+  pen.imageSmoothingEnabled = false;
+  pen.drawImage(smallMap(readMap(map.name, map)), 0, 0, wide, wide);
+  const spot = (value) => ((value + map.reach) / (2 * map.reach)) * wide;
+  pen.lineWidth = 3;
+  for (const one of [-1, 1])
+    for (const other of [-1, 1]) {
+      pen.strokeStyle = color("--ink");
+      pen.fillStyle = color("--pick");
+      pen.beginPath();
+      pen.arc(spot(one), wide - spot(other), 6, 0, 7);
+      pen.stroke();
+      pen.fill();
+    }
+  pen.strokeStyle = color("--ink");
+  pen.lineWidth = 2;
+  pen.beginPath();
+  pen.arc(spot(first), wide - spot(second), 11, 0, 7);
+  pen.stroke();
+}
+
+function describeMap() {
+  const { map, first, second } = shown;
+  const strengths = signs(map);
+  [strengths[map.dials[0]], strengths[map.dials[1]]] = [first, second];
+  const end = endsUp(map, strengths, map.setting);
+  byId("mapsays").innerHTML = `Across <strong>${minus(first.toFixed(2))}</strong>, up <strong>${minus(second.toFixed(2))}</strong>: it <strong>${inWords(end)}</strong>.`;
+  byId("maptrace").innerHTML = drawTrace(saysWhile(map, strengths, map.setting), { name: "Readout over 64 steps", dot: 2.2 });
+}
+
+function showMap(changed) {
+  Object.assign(shown, changed);
+  if (changed.map) {
+    [shown.first, shown.second] = changed.map.start;
+    byId("mapdrawing").innerHTML = drawPolymer(changed.map, { labels: true, dials: changed.map.dials });
+    byId("mapnote").textContent = changed.map.note;
+    byId("mapheld").textContent = changed.map.setting === "nothing" ? "Nothing is on, apart from the steady push." : `${changed.map.setting} stays on.`;
+  }
+  drawMap();
+  describeMap();
+}
+
+function startMap() {
+  const list = byId("mappolymer");
+  list.innerHTML = MAPS.map((one, place) => `<option value="${place}">${one.name}</option>`).join("");
+  list.addEventListener("change", () => showMap({ map: MAPS[list.value] }));
+  for (const [id, step] of [["mapbefore", -1], ["mapafter", 1]])
+    byId(id).addEventListener("click", () => {
+      list.value = (Number(list.value) + step + MAPS.length) % MAPS.length;
+      showMap({ map: MAPS[list.value] });
+    });
+  const canvas = byId("map");
+  const point = (event) => {
+    const box = canvas.getBoundingClientRect();
+    const place = (share) => Math.max(-1, Math.min(1, share * 2 - 1)) * shown.map.reach;
+    showMap({ first: place((event.clientX - box.left) / box.width), second: place(1 - (event.clientY - box.top) / box.height) });
+  };
+  canvas.addEventListener("pointerdown", point);
+  canvas.addEventListener("pointermove", (event) => event.buttons && event.pointerType === "mouse" && point(event));
+  canvas.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const inside = (value) => Math.max(-shown.map.reach, Math.min(shown.map.reach, value));
+    showMap({ first: inside(shown.first + step[0] * 0.05), second: inside(shown.second + step[1] * 0.05) });
+  });
+  showMap({ map: MAPS[0] });
+}
+
+/* What a loop still holds of a 1 after a number of steps, for strengths close to 1. */
+function drawExact() {
+  const steps = Math.round(10 ** Number(byId("steps").value));
+  const [wide, tall] = [340, 190];
+  const x = (strength) => ((strength - 0.9) / 0.2) * (wide - 20) + 10;
+  const y = (left) => 158 - Math.min(2.3, left) * 62;
+  const points = Array.from({ length: 401 }, (_, i) => 0.9 + (0.2 * i) / 400);
+  const line = points.map((strength) => [x(strength), y(strength ** steps)]).filter(([, height], i, all) => height > y(2.29) || (all[i - 1] && all[i - 1][1] > y(2.29)));
+  const [low, high] = [0.9 ** (1 / steps), 1.1 ** (1 / steps)];
+  const slack = (Math.min(high - 1, 1 - low) * 100).toPrecision(1);
+  byId("exact").innerHTML = `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="What is left after ${steps} steps">
+    <rect x="${x(low)}" y="8" width="${Math.max(0.8, x(high) - x(low))}" height="150" fill="var(--pick)" opacity=".55"/>
+    <path d="M10 ${y(0)}H${wide - 10}M10 ${y(1)}H${wide - 10}" stroke="var(--soft)" stroke-width="2"/>
+    <path d="M${line.map((point) => point.join(" ")).join("L")}" fill="none" stroke="var(--pos)" stroke-width="3" stroke-linejoin="round"/>
+    <text x="10" y="${y(1) - 6}">all of it</text><text x="10" y="${y(0) - 6}">nothing</text>
+    ${[0.9, 0.95, 1, 1.05, 1.1].map((value) => `<text x="${x(value)}" y="178" text-anchor="middle">${value}</text>`).join("")}</svg>`;
+  byId("exactsays").innerHTML = `To keep an amount within 10% for <strong>${steps.toLocaleString("en-US")} steps</strong>, the loop has to be exact to about <strong>${Number(slack)}%</strong>.`;
+}
+
+function startExact() {
+  byId("steps").addEventListener("input", drawExact);
+  drawExact();
+}
+
+preparePage();
+startDial();
+startMap();
+startExact();
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (width === innerWidth) return; // phones resize while they scroll
+  width = innerWidth;
+  showDial();
+  drawMap();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => (showDial(), drawMap()));
+
+}
+</script>
+</body>
+</html>

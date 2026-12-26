@@ -56,13 +56,14 @@ function wirePath(start, middle, end, does, startRadius) {
   return line + `<path d="M5 0L-4 -4.2V4.2z" fill="${wireColor(does)}" transform="translate(${to}) rotate(${turn})"/>`;
 }
 
-/* An SVG of the polymer. `labels` writes the name of each monomer under it, and `says` writes something in it. */
-function drawPolymer(polymer, { labels = false, says = null } = {}) {
+/* An SVG of the polymer. `labels` writes the name of each monomer under it, `says` writes something in it, and `dials` are
+   the numbers of wires that get a round knob. */
+function drawPolymer(polymer, { labels = false, says = null, dials = [] } = {}) {
   const { spots, signals } = places(polymer);
   const at = (source) => (isSignal(source) ? signals[source] : spots[source[0]]);
   const all = [...spots, ...Object.values(signals)];
   const used = {};
-  const wires = polymer.wires.map(([source, listener, does]) => {
+  const wires = polymer.wires.map(([source, listener, does], wire) => {
     const [start, end] = [at(source), spots[listener]];
     const back = !isSignal(source) && polymer.wires.some(([other, to]) => !isSignal(other) && other[0] === listener && to === source[0]);
     const key = `${source[0]}-${listener}`;
@@ -70,7 +71,9 @@ function drawPolymer(polymer, { labels = false, says = null } = {}) {
     const bends = twin ? [(used[key] = (used[key] ?? 0) + 1) > 1 ? 26 : -26] : back ? [20, 32, 48, 64] : [0, -22, 22, -44, 44, -66, 66];
     const middle = gentleCurve(start, end, all.filter((one) => one !== start && one !== end), bends);
     const port = !isSignal(source) && source[1] ? onCurve(start, middle, end, 0.36) : null;
+    const knob = dials.includes(wire) ? onCurve(start, middle, end, 0.5) : null;
     return wirePath(start, middle, end, does, isSignal(source) ? 11 : DISC + 1)
+      + (knob ? `<circle cx="${knob[0]}" cy="${knob[1]}" r="7" fill="var(--pick)" stroke="var(--pane)" stroke-width="2"/><path d="M${knob}l3.6 -3.6" stroke="var(--pane)" stroke-width="2" stroke-linecap="round"/>` : "")
       + (port ? `<circle cx="${port[0]}" cy="${port[1]}" r="7" fill="var(--pane)"/><text x="${port[0]}" y="${port[1] + 4}" text-anchor="middle" style="font-size:10px">2</text>` : "");
   });
   const discs = polymer.kinds.map((kind, place) => {

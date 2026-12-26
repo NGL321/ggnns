@@ -1,0 +1,19 @@
+:root{--rest:light-dark(#fff,#0d3242);--away:light-dark(#a9bcc4,#2c4753);--back:light-dark(#cdeee2,#0f4238);--r2:#f6d743;--r3:#cde04a;--r4:#7fd36a;--r5:#3fc08f;--r6:#2aa5ad;--r8:#3a86c8;--r12:#5a68cf;--r99:light-dark(#4a2f96,#8a62d6)}
+#probe{display:none}
+canvas{display:block;width:100%;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+#map{touch-action:manipulation;border:2px solid var(--soft)}
+.pane .button,.pane .choose button{background:var(--soft)}
+.under{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:4px 0 12px}
+.colors{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:10px 0 0;padding:0;font-size:14px;max-width:none}
+.colors li{margin:0;display:flex;align-items:center;gap:6px}
+.colors i{width:14px;height:14px;border-radius:4px;border:1px solid var(--mute)}
+.lost td{background:color-mix(in srgb,var(--pos) calc(var(--lost)*.62),var(--pane));text-align:center}
+.pane .lost td{background:color-mix(in srgb,var(--pos) calc(var(--lost)*.62),var(--bg))}
+.lost th small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.lost thead th:not(:first-child){text-align:center}
+.narrow{max-width:420px}
+.found td{width:50%}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+label.slider{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.says{min-height:3.1em}
+@media(min-width:760px){.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
