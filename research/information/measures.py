@@ -1,4 +1,7 @@
-"""The measures of this exploration, for many polymers at once. Signals are tosses of a fair coin."""
+"""The measures of this exploration, for many polymers at once. Signals are tosses of a fair coin.
+
+A switch is on or off. With as_weight, a control pushes with -20 instead, as in the first two experiments.
+"""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -6,10 +9,9 @@ from pathlib import Path
 import numpy as np
 
 from research.compiled import compiled, pointer
-from research.given import weights
+from research.packed import NEURONS, packed
 
 FAST = Path(__file__).parent / "fast" / "information.c"
-NEURONS = 6  # as in fast/polymer.h
 EXACT = 8  # steps for which every history is played
 
 
@@ -29,55 +31,54 @@ class Readouts:
     difference: np.ndarray
 
 
-def readouts(polymers, steps=EXACT):
+def readouts(polymers, steps=EXACT, as_weight=False):
     """Exact, over all 4 ** steps histories."""
     count = len(polymers)
     same, bits = np.zeros((count, 2), np.uint64), np.zeros((count, 3))
     read, difference = np.zeros((count, 2, steps)), np.zeros((count, 2, steps))
-    compiled(FAST).describe_all(*_packed(polymers), steps, *map(pointer, (same, bits, read, difference)))
+    compiled(FAST).describe_all(*packed(polymers, as_weight), steps, *map(pointer, (same, bits, read, difference)))
     return Readouts(same.min(axis=1), bits[:, 0], bits[:, 1:], read, difference)
 
 
-def situations(polymers, steps=20, ahead=5, most=1500):
-    """How many situations have to be told apart after each number of steps, and their entropy in bits.
+@dataclass
+class Situations:
+    """Two histories are one situation if no future tells them apart.
 
-    Two histories are one situation if no future of up to `ahead` steps makes the readouts differ.
-    -1 from the step on at which there are more than `most`.
+    number   [polymer, step]: how many situations there can be after so many steps
+    bits     [polymer, step]: how many bits it takes to say which one it is
+             Both are -1 once too many have come up
+    effect   how many steps one signal can matter at most, -1 if there's no limit, and -2 if that wasn't tried because
+             the number keeps growing
     """
-    shape = len(polymers), steps + 1
-    number, bits = np.zeros(shape, np.int32), np.zeros(shape)
-    compiled(FAST).count_situations_of_all(*_packed(polymers), steps, ahead, most, *map(pointer, (number, bits)))
-    return number, bits
+
+    number: np.ndarray
+    bits: np.ndarray
+    effect: np.ndarray
 
 
-def flip_long_ago(polymers, steps=20, histories=1000):
+def situations(polymers, steps=20, most=4000, as_weight=False):
+    count = len(polymers)
+    number, bits = np.zeros((count, steps + 1), np.int32), np.zeros((count, steps + 1))
+    effect = np.zeros(count, np.int32)
+    compiled(FAST).count_situations_of_all(
+        *packed(polymers, as_weight), steps, most, *map(pointer, (number, bits, effect))
+    )
+    return Situations(number, bits, effect)
+
+
+def flip_long_ago(polymers, steps=20, histories=1000, as_weight=False):
     """[polymer, signal, steps back]: how often a flip still changes the readout. A sample, right to about 3 points."""
     difference = np.zeros((len(polymers), 2, steps))
-    compiled(FAST).flip_long_ago_in_all(*_packed(polymers), steps, histories, pointer(difference))
+    compiled(FAST).flip_long_ago_in_all(*packed(polymers, as_weight), steps, histories, pointer(difference))
     return difference
 
 
-def strengths(polymers, steps=6):
+def strengths(polymers, steps=6, as_weight=False):
     """For every switch: the bits its two wires carry, and the bits lost when one of them carries something else.
 
     [polymer, neuron, signal or control]. 0 for neurons that aren't switches: what goes into those is never lost.
     """
     shape = len(polymers), NEURONS, 2
     carried, through = np.zeros(shape), np.zeros(shape)
-    compiled(FAST).strengths_of_all(*_packed(polymers), steps, *map(pointer, (carried, through)))
+    compiled(FAST).strengths_of_all(*packed(polymers, as_weight), steps, *map(pointer, (carried, through)))
     return carried, through
-
-
-def _packed(polymers):
-    neurons = np.zeros(len(polymers), np.int32)
-    matrices = np.zeros((len(polymers), NEURONS, NEURONS + 3), np.int64)
-    switches = np.zeros((len(polymers), NEURONS), np.int32)
-    hears = np.zeros(len(polymers), np.int32)
-    for number, polymer in enumerate(polymers):
-        matrix, is_switch = weights(polymer)
-        size = neurons[number] = len(is_switch)
-        matrices[number, :size, : size + 3] = matrix
-        switches[number, :size] = is_switch
-        sources = {source for sources in polymer.sources for source in sources}
-        hears[number] = ("A" in sources) + 2 * ("B" in sources)
-    return len(polymers), *map(pointer, (neurons, matrices, switches, hears))
